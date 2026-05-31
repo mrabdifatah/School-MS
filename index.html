@@ -250,8 +250,8 @@
             <span>Hargeisa: --:--:--</span>
           </div>
           
-          <!-- Theme toggle (moon 🌙 / sun ☀️) -->
-          <button id="theme-toggle" class="rounded-full p-2.5 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-school-cyan transition-all text-white/80 hover:text-white cursor-pointer flex items-center justify-center" onclick="toggleTheme()" title="Toggle Visual System Theme">
+          <!-- Theme toggle Control Center style (circular glass button 44x44px) -->
+          <button id="theme-toggle" class="w-11 h-11 rounded-full bg-white/10 dark:bg-white/5 border border-white/20 hover:border-white/40 transition-all text-white/80 hover:text-white cursor-pointer flex items-center justify-center active:scale-95" onclick="toggleTheme()" title="Toggle Visual System Theme">
             <i class="fas fa-moon text-base text-school-cyan"></i>
           </button>
 
@@ -1289,6 +1289,30 @@
         <span data-lang="footer_text">© 2026 Abaarso School · Hargiesa, Somaliland</span>
       </footer>
 
+      <!-- Bottom Tab Bar (mobile only) -->
+      <nav id="admin-mobile-tabbar" class="md:hidden fixed bottom-0 left-0 right-0 h-[83px] bg-white/72 dark:bg-[#0f0f14]/80 backdrop-blur-[30px] border-t border-black/8 dark:border-white/8 z-[49] flex justify-around items-center px-4 pb-[env(safe-area-inset-bottom)] no-print">
+        <button onclick="showSection('dashboard')" class="mobile-tab-item flex flex-col items-center justify-center gap-1 cursor-pointer text-white/40 active:scale-95" data-tab="dashboard">
+          <i class="fa-solid fa-house text-lg"></i>
+          <span class="text-[10px] font-medium">Home</span>
+        </button>
+        <button onclick="showSection('students')" class="mobile-tab-item flex flex-col items-center justify-center gap-1 cursor-pointer text-white/40 active:scale-95" data-tab="students">
+          <i class="fa-solid fa-graduation-cap text-lg"></i>
+          <span class="text-[10px] font-medium">Students</span>
+        </button>
+        <button onclick="showSection('attendance')" class="mobile-tab-item flex flex-col items-center justify-center gap-1 cursor-pointer text-white/40 active:scale-95" data-tab="attendance">
+          <i class="fa-solid fa-calendar-check text-lg"></i>
+          <span class="text-[10px] font-medium">Attendance</span>
+        </button>
+        <button onclick="showSection('exams')" class="mobile-tab-item flex flex-col items-center justify-center gap-1 cursor-pointer text-white/40 active:scale-95" data-tab="exams">
+          <i class="fa-solid fa-file-signature text-lg"></i>
+          <span class="text-[10px] font-medium">Exams</span>
+        </button>
+        <button onclick="toggleSidebar()" class="mobile-tab-item flex flex-col items-center justify-center gap-1 cursor-pointer text-white/40 active:scale-95">
+          <i class="fa-solid fa-ellipsis text-lg"></i>
+          <span class="text-[10px] font-medium">More</span>
+        </button>
+      </nav>
+
     </div>
   </div>
 
@@ -1396,6 +1420,11 @@
             <i class="fa-regular fa-clock text-school-cyan"></i>
             <span>Hargeisa Clock</span>
           </div>
+          
+          <!-- Theme toggle Control Center style (circular glass button 44x44px) -->
+          <button class="w-11 h-11 rounded-full bg-white/10 dark:bg-white/5 border border-white/20 hover:border-white/40 transition-all text-white/80 hover:text-white cursor-pointer flex items-center justify-center active:scale-95" onclick="toggleTheme()" title="Toggle Visual System Theme">
+            <i class="fas fa-moon text-base text-school-cyan"></i>
+          </button>
         </div>
       </header>
 
@@ -1406,6 +1435,31 @@
       <footer class="p-6 border-t border-white/10 text-center text-xs text-white/40 font-semibold tracking-wider bg-black/10 no-print select-none">
         <span>© 2026 Abaarso School · Hargiesa, Somaliland</span>
       </footer>
+
+      <!-- Bottom Tab Bar (mobile only) -->
+      <nav id="teacher-mobile-tabbar" class="md:hidden fixed bottom-0 left-0 right-0 h-[83px] bg-white/72 dark:bg-[#0f0f14]/80 backdrop-blur-[30px] border-t border-black/8 dark:border-white/8 z-[49] flex justify-around items-center px-4 pb-[env(safe-area-inset-bottom)] no-print">
+        <button onclick="showSection('dashboard')" class="mobile-tab-item flex flex-col items-center justify-center gap-1 cursor-pointer text-white/40 active:scale-95" data-tab="dashboard">
+          <i class="fa-solid fa-house text-lg"></i>
+          <span class="text-[10px] font-medium">Home</span>
+        </button>
+        <button onclick="showSection('classes')" class="mobile-tab-item flex flex-col items-center justify-center gap-1 cursor-pointer text-white/40 active:scale-95" data-tab="classes">
+          <i class="fa-solid fa-school text-lg"></i>
+          <span class="text-[10px] font-medium">Classes</span>
+        </button>
+        <button onclick="showSection('attendance')" class="mobile-tab-item flex flex-col items-center justify-center gap-1 cursor-pointer text-white/40 active:scale-95" data-tab="attendance">
+          <i class="fa-solid fa-calendar-check text-lg"></i>
+          <span class="text-[10px] font-medium">Attendance</span>
+        </button>
+        <button onclick="showSection('exams')" class="mobile-tab-item flex flex-col items-center justify-center gap-1 cursor-pointer text-white/40 active:scale-95" data-tab="exams">
+          <i class="fa-solid fa-file-signature text-lg"></i>
+          <span class="text-[10px] font-medium">Grades</span>
+        </button>
+        <button onclick="showSection('profile')" class="mobile-tab-item flex flex-col items-center justify-center gap-1 cursor-pointer text-white/40 active:scale-95" data-tab="profile">
+          <i class="fa-solid fa-sliders text-lg"></i>
+          <span class="text-[10px] font-medium">Profile</span>
+        </button>
+      </nav>
+
     </div>
   </div>
 
@@ -1513,6 +1567,11 @@
             <i class="fa-regular fa-clock text-school-cyan"></i>
             <span>Hargeisa Clock</span>
           </div>
+          
+          <!-- Theme toggle Control Center style (circular glass button 44x44px) -->
+          <button class="w-11 h-11 rounded-full bg-white/10 dark:bg-white/5 border border-white/20 hover:border-white/40 transition-all text-white/80 hover:text-white cursor-pointer flex items-center justify-center active:scale-95" onclick="toggleTheme()" title="Toggle Visual System Theme">
+            <i class="fas fa-moon text-base text-school-cyan"></i>
+          </button>
         </div>
       </header>
 
@@ -1523,6 +1582,31 @@
       <footer class="p-6 border-t border-white/10 text-center text-xs text-white/40 font-semibold tracking-wider bg-black/10 no-print select-none">
         <span>© 2026 Abaarso School · Hargiesa, Somaliland</span>
       </footer>
+
+      <!-- Bottom Tab Bar (mobile only) -->
+      <nav id="student-mobile-tabbar" class="md:hidden fixed bottom-0 left-0 right-0 h-[83px] bg-white/72 dark:bg-[#0f0f14]/80 backdrop-blur-[30px] border-t border-black/8 dark:border-white/8 z-[49] flex justify-around items-center px-4 pb-[env(safe-area-inset-bottom)] no-print">
+        <button onclick="showSection('dashboard')" class="mobile-tab-item flex flex-col items-center justify-center gap-1 cursor-pointer text-white/40 active:scale-95" data-tab="dashboard">
+          <i class="fa-solid fa-house text-lg"></i>
+          <span class="text-[10px] font-medium">Home</span>
+        </button>
+        <button onclick="showSection('attendance')" class="mobile-tab-item flex flex-col items-center justify-center gap-1 cursor-pointer text-white/40 active:scale-95" data-tab="attendance">
+          <i class="fa-solid fa-calendar-check text-lg"></i>
+          <span class="text-[10px] font-medium">Attendance</span>
+        </button>
+        <button onclick="showSection('results')" class="mobile-tab-item flex flex-col items-center justify-center gap-1 cursor-pointer text-white/40 active:scale-95" data-tab="results">
+          <i class="fa-solid fa-file-signature text-lg"></i>
+          <span class="text-[10px] font-medium">Results</span>
+        </button>
+        <button onclick="showSection('fees')" class="mobile-tab-item flex flex-col items-center justify-center gap-1 cursor-pointer text-white/40 active:scale-95" data-tab="fees">
+          <i class="fa-solid fa-wallet text-lg"></i>
+          <span class="text-[10px] font-medium">Fees</span>
+        </button>
+        <button onclick="showSection('profile')" class="mobile-tab-item flex flex-col items-center justify-center gap-1 cursor-pointer text-white/40 active:scale-95" data-tab="profile">
+          <i class="fa-solid fa-sliders text-lg"></i>
+          <span class="text-[10px] font-medium">Profile</span>
+        </button>
+      </nav>
+
     </div>
   </div>
 
@@ -1533,6 +1617,7 @@
   <!-- STUDENT ENROLLMENT ADD/EDIT MODAL -->
   <div id="modal-add-student" class="modal-overlay">
     <div class="glass modal-box w-full max-w-md overflow-hidden relative shadow-[0_0_50px_rgba(0,0,0,0.5)] border border-white/15" tabindex="-1">
+      <div class="w-9 h-1 bg-black/15 dark:bg-white/25 rounded-full mx-auto mt-2.5"></div>
       <div class="px-6 py-4 border-b border-white/10 flex justify-between items-center">
         <h3 id="student-modal-title" class="font-bold text-white text-lg font-headings">Enroll Student</h3>
         <button class="text-white/45 hover:text-red-500 text-2xl font-bold cursor-pointer" onclick="closeModal('modal-add-student')">&times;</button>
@@ -1596,6 +1681,7 @@
   <!-- TEACHER PROFILE REGISTRATION MODAL -->
   <div id="modal-add-teacher" class="modal-overlay">
     <div class="glass modal-box w-full max-w-md overflow-hidden relative shadow-[0_0_50px_rgba(0,0,0,0.5)] border border-white/15" tabindex="-1">
+      <div class="w-9 h-1 bg-black/15 dark:bg-white/25 rounded-full mx-auto mt-2.5"></div>
       <div class="px-6 py-4 border-b border-white/10 flex justify-between items-center">
         <h3 id="teacher-modal-title" class="font-bold text-white text-lg font-headings">Add Teacher</h3>
         <button class="text-white/45 hover:text-red-500 text-2xl font-bold cursor-pointer" onclick="closeModal('modal-add-teacher')">&times;</button>
@@ -1790,6 +1876,7 @@
   <!-- USER ACCOUNTS MANAGER ADD/EDIT MODAL -->
   <div id="modal-add-user" class="modal-overlay">
     <div class="glass modal-box w-full max-w-md overflow-hidden relative shadow-[0_0_50px_rgba(0,0,0,0.5)] border border-white/15 animate-fade" tabindex="-1">
+      <div class="w-9 h-1 bg-black/15 dark:bg-white/25 rounded-full mx-auto mt-2.5"></div>
       <div class="px-6 py-4 border-b border-white/10 flex justify-between items-center">
         <h3 id="user-modal-title" class="font-bold text-white text-lg font-headings">Create User Account</h3>
         <button class="text-white/45 hover:text-red-500 text-2xl font-bold cursor-pointer" onclick="closeModal('modal-add-user')">&times;</button>

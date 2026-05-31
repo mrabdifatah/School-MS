@@ -420,8 +420,12 @@ function showAdminSection(sectionId) {
     mainEl.querySelectorAll(':scope > section').forEach(sec => {
       if (sec.id === `admin-${sectionId}`) {
         sec.classList.remove('hidden');
+        sec.classList.remove('animate-section');
+        void sec.offsetWidth; // trigger reflow
+        sec.classList.add('animate-section');
       } else {
         sec.classList.add('hidden');
+        sec.classList.remove('animate-section');
       }
     });
   }
@@ -437,6 +441,21 @@ function showAdminSection(sectionId) {
       }
     });
   }
+
+  // Update active links in mobile tab bar
+  const tabbarEl = document.getElementById('admin-mobile-tabbar');
+  if (tabbarEl) {
+    tabbarEl.querySelectorAll('.mobile-tab-item').forEach(btn => {
+      if (btn.getAttribute('data-tab') === sectionId) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+  }
+
+  // Close sidebar drawer on mobile after navigation
+  closeSidebar();
 
   // Update page heading title in admin header navbar
   const currentLang = settings.language || 'en';
@@ -2054,21 +2073,21 @@ function showToast(message, type = 'success') {
   if (!container) return;
   
   const toast = document.createElement('div');
-  toast.className = `toast toast-${type} p-4 flex items-center gap-3 rounded-xl border border-white/10 shadow-2xl`;
+  toast.className = `toast toast-${type}`;
   
   let icon = 'fa-circle-check text-green-400';
   if (type === 'error') icon = 'fa-circle-exclamation text-red-400';
-  if (type === 'info') icon = 'fa-circle-info text-school-cyan';
+  if (type === 'info') icon = 'fa-circle-info text-blue-400';
 
   toast.innerHTML = `
     <i class="fa-solid ${icon} text-lg shrink-0"></i>
-    <div class="text-xs font-bold text-white/90 leading-tight">${message}</div>
+    <div class="text-xs font-bold leading-tight">${message}</div>
   `;
 
   container.appendChild(toast);
 
   setTimeout(() => {
-    toast.style.transform = 'translateX(120%)';
+    toast.style.transform = 'translateY(-20px) scale(0.9)';
     toast.style.opacity = '0';
     setTimeout(() => toast.remove(), 300);
   }, 3500);
@@ -3043,6 +3062,7 @@ function showTeacherSection(sectionId) {
   if (mainEl) {
     // Hide all sections first
     mainEl.innerHTML = '';
+    mainEl.classList.remove('animate-section');
   }
 
   // Update active links in teacher sidebar
@@ -3056,6 +3076,21 @@ function showTeacherSection(sectionId) {
       }
     });
   }
+
+  // Update active links in mobile tab bar
+  const tabbarEl = document.getElementById('teacher-mobile-tabbar');
+  if (tabbarEl) {
+    tabbarEl.querySelectorAll('.mobile-tab-item').forEach(btn => {
+      if (btn.getAttribute('data-tab') === sectionId) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+  }
+
+  // Close sidebar drawer
+  closeSidebar();
 
   // Update page heading title
   const currentLang = settings.language || 'en';
@@ -3076,6 +3111,11 @@ function showTeacherSection(sectionId) {
     renderTeacherAnnouncements();
   } else if (sectionId === 'profile') {
     renderTeacherProfile();
+  }
+
+  if (mainEl) {
+    void mainEl.offsetWidth; // trigger reflow
+    mainEl.classList.add('animate-section');
   }
 }
 
@@ -4039,6 +4079,7 @@ function showStudentSection(sectionId) {
   const mainEl = document.getElementById('student-main');
   if (mainEl) {
     mainEl.innerHTML = '';
+    mainEl.classList.remove('animate-section');
   }
 
   // Update links in student sidebar
@@ -4052,6 +4093,21 @@ function showStudentSection(sectionId) {
       }
     });
   }
+
+  // Update active links in mobile tab bar
+  const tabbarEl = document.getElementById('student-mobile-tabbar');
+  if (tabbarEl) {
+    tabbarEl.querySelectorAll('.mobile-tab-item').forEach(btn => {
+      if (btn.getAttribute('data-tab') === sectionId) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+  }
+
+  // Close sidebar drawer
+  closeSidebar();
 
   // Update page heading title
   const currentLang = settings.language || 'en';
@@ -4072,6 +4128,11 @@ function showStudentSection(sectionId) {
     renderStudentAnnouncements();
   } else if (sectionId === 'profile') {
     renderStudentProfile();
+  }
+
+  if (mainEl) {
+    void mainEl.offsetWidth; // trigger reflow
+    mainEl.classList.add('animate-section');
   }
 }
 
