@@ -250,8 +250,8 @@
             <span>Hargeisa: --:--:--</span>
           </div>
           
-          <!-- Theme toggle Control Center style (circular glass button 44x44px) -->
-          <button id="theme-toggle" class="w-11 h-11 rounded-full bg-white/10 dark:bg-white/5 border border-white/20 hover:border-white/40 transition-all text-white/80 hover:text-white cursor-pointer flex items-center justify-center active:scale-95" onclick="toggleTheme()" title="Toggle Visual System Theme">
+          <!-- Theme toggle (moon 🌙 / sun ☀️) -->
+          <button id="theme-toggle" class="rounded-full p-2.5 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-school-cyan transition-all text-white/80 hover:text-white cursor-pointer flex items-center justify-center" onclick="toggleTheme()" title="Toggle Visual System Theme">
             <i class="fas fa-moon text-base text-school-cyan"></i>
           </button>
 
@@ -522,22 +522,57 @@
           <div class="glass overflow-hidden shadow-xl">
             <div class="p-6 border-b border-white/10 flex flex-wrap justify-between items-center gap-4">
               <h3 class="text-xl font-bold text-school-gold font-serif" data-lang="student_ledger">Student Registry</h3>
-              <button class="px-4 py-2 btn-primary text-white font-bold rounded text-xs tracking-wider transition-all shadow-lg cursor-pointer uppercase" onclick="openModal('modal-add-student')">
-                <i class="fa-solid fa-plus mr-1"></i> <span data-lang="add_stud_btn">Add Student</span>
-              </button>
+              <div class="flex gap-2 no-print">
+                <button class="px-3.5 py-2 bg-gradient-to-r from-school-gold to-amber-500 text-gray-950 font-bold rounded-lg text-[10px] tracking-wider uppercase shadow-lg cursor-pointer" onclick="printStudentReport()"><i class="fa-solid fa-print mr-1"></i> Print Report</button>
+                <button class="px-3.5 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold rounded-lg text-[10px] tracking-wider uppercase cursor-pointer" onclick="exportStudentsCSV()"><i class="fa-solid fa-file-csv mr-1"></i> Export CSV</button>
+                <button class="px-3.5 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold rounded-lg text-[10px] tracking-wider uppercase cursor-pointer" onclick="copyStudentsTable()"><i class="fa-solid fa-copy mr-1"></i> Copy Table</button>
+                <button class="px-4 py-2 btn-primary text-white font-bold rounded text-xs tracking-wider transition-all shadow-lg cursor-pointer uppercase ml-2" onclick="openModal('modal-add-student')">
+                  <i class="fa-solid fa-plus mr-1"></i> Add Student
+                </button>
+              </div>
             </div>
             
             <div class="p-6">
-              <!-- Search and Filter Panel -->
+              <!-- Search, Filter & Sort Panel -->
               <div class="flex flex-wrap gap-4 items-center justify-between mb-6">
-                <div class="flex items-center gap-3 w-full md:max-w-xl">
-                  <div class="relative flex-grow">
+                <div class="flex flex-wrap items-center gap-3 w-full lg:max-w-4xl">
+                  <div class="relative flex-grow min-w-[200px]">
                     <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40 text-sm"></i>
                     <input type="text" id="search-students" class="glass-input w-full pl-10 pr-4 py-2.5 rounded-lg text-sm focus:outline-none placeholder-white/20" placeholder="Search student by name or code..." oninput="renderStudents()">
                   </div>
-                  <select id="filter-students-class" class="py-2.5 px-3 glass-input rounded-lg text-sm focus:outline-none max-w-[180px]" onchange="renderStudents()">
+                  <select id="filter-students-class" class="py-2.5 px-3 glass-input rounded-lg text-sm focus:outline-none min-w-[130px]" onchange="renderStudents()">
                     <option value="">All Classes</option>
                   </select>
+                  <select id="filter-students-gender" class="py-2.5 px-3 glass-input rounded-lg text-sm focus:outline-none min-w-[120px]" onchange="renderStudents()">
+                    <option value="">All Genders</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                  </select>
+                  <select id="filter-students-status" class="py-2.5 px-3 glass-input rounded-lg text-sm focus:outline-none min-w-[120px]" onchange="renderStudents()">
+                    <option value="">All Statuses</option>
+                    <option value="Active">Active</option>
+                    <option value="Suspended">Suspended</option>
+                  </select>
+                  <select id="sort-students-by" class="py-2.5 px-3 glass-input rounded-lg text-sm focus:outline-none min-w-[130px]" onchange="renderStudents()">
+                    <option value="name">Sort by: Name</option>
+                    <option value="id">Sort by: ID</option>
+                    <option value="enrollmentDate">Sort by: Enroll Date</option>
+                  </select>
+                  <select id="sort-students-dir" class="py-2.5 px-3 glass-input rounded-lg text-sm focus:outline-none min-w-[100px]" onchange="renderStudents()">
+                    <option value="asc">Ascending</option>
+                    <option value="desc">Descending</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Bulk Actions Bar -->
+              <div id="bulk-actions-students" class="hidden glass p-3 mb-4 bg-school-cyan/10 border-school-cyan/20 flex justify-between items-center gap-4 animate-fade">
+                <div class="text-xs font-bold text-white"><i class="fa-solid fa-circle-check text-school-cyan mr-1.5"></i><span id="selected-students-count" class="font-extrabold text-school-cyan">0</span> students selected</div>
+                <div class="flex gap-3 no-print">
+                  <select id="bulk-change-class-select" class="py-1.5 px-3 glass-input rounded text-xs focus:outline-none" onchange="applyBulkChangeClass()">
+                    <option value="">Move to Class...</option>
+                  </select>
+                  <button class="px-4 py-1.5 bg-red-955/40 hover:bg-school-red/40 border border-red-500/20 text-red-300 hover:text-white rounded text-xs font-bold uppercase tracking-wider transition-all" onclick="applyBulkDeleteStudents()">Delete Selected</button>
                 </div>
               </div>
 
@@ -545,14 +580,17 @@
               <div class="overflow-x-auto border border-white/10 rounded-xl bg-black/10">
                 <table class="w-full text-left text-sm border-collapse text-white/90">
                   <thead>
-                    <tr class="bg-white/5 border-b border-white/10">
-                      <th class="px-6 py-4 font-bold text-school-cyan uppercase text-xs tracking-wider">ID</th>
-                      <th class="px-6 py-4 font-bold text-school-cyan uppercase text-xs tracking-wider">Name</th>
-                      <th class="px-6 py-4 font-bold text-school-cyan uppercase text-xs tracking-wider">Class</th>
-                      <th class="px-6 py-4 font-bold text-school-cyan uppercase text-xs tracking-wider">Gender</th>
-                      <th class="px-6 py-4 font-bold text-school-cyan uppercase text-xs tracking-wider">Age</th>
-                      <th class="px-6 py-4 font-bold text-school-cyan uppercase text-xs tracking-wider">Status</th>
-                      <th class="px-6 py-4 font-bold text-school-cyan uppercase text-xs tracking-wider no-print">Actions</th>
+                    <tr class="bg-white/5 border-b border-white/10 text-school-cyan text-xs font-bold uppercase tracking-wider select-none">
+                      <th class="px-4 py-4 w-10 text-center no-print">
+                        <input type="checkbox" id="check-all-students" onclick="toggleSelectAllStudents(this)" class="w-4 h-4 rounded border-white/20 bg-transparent text-school-cyan focus:ring-school-cyan cursor-pointer">
+                      </th>
+                      <th class="px-6 py-4">ID</th>
+                      <th class="px-6 py-4">Name</th>
+                      <th class="px-6 py-4">Class</th>
+                      <th class="px-6 py-4">Gender</th>
+                      <th class="px-6 py-4">Parent Phone</th>
+                      <th class="px-6 py-4">Status</th>
+                      <th class="px-6 py-4 text-center no-print">Actions</th>
                     </tr>
                   </thead>
                   <tbody id="students-table-body">
@@ -562,8 +600,8 @@
               </div>
 
               <!-- Pagination Info and Toggles -->
-              <div class="flex justify-between items-center mt-6">
-                <div class="text-xs text-white/50 font-semibold" id="students-pagination-info">Showing 1-10 of 12 entries</div>
+              <div class="flex justify-between items-center mt-6 select-none font-semibold">
+                <div class="text-xs text-white/50" id="students-pagination-info">Showing 1-10 of 12 entries</div>
                 <div class="flex gap-2">
                   <button class="px-3 py-1.5 bg-white/5 border border-white/15 hover:border-school-cyan rounded-lg text-xs font-bold text-white/80 hover:text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer" id="btn-students-prev" onclick="prevStudentsPage()">Prev</button>
                   <button class="px-3 py-1.5 bg-white/5 border border-white/15 hover:border-school-cyan rounded-lg text-xs font-bold text-white/80 hover:text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer" id="btn-students-next" onclick="nextStudentsPage()">Next</button>
@@ -577,18 +615,53 @@
         <!-- VIEW 3: TEACHERS -->
         <!-- ======================================== -->
         <section id="admin-teachers" class="hidden space-y-6 animate-fade">
+          <div class="glass p-6 overflow-hidden shadow-xl border border-white/10 flex flex-wrap justify-between items-center gap-4">
+            <h3 class="text-xl font-bold text-school-gold font-serif">Teachers Directory</h3>
+            <div class="flex flex-wrap gap-2 items-center no-print">
+              <div class="flex gap-1 items-center bg-white/5 p-1 rounded-lg border border-white/10 mr-2 text-[10px] font-bold">
+                <button id="btn-teach-view-grid" onclick="toggleTeacherView('grid')" class="px-2.5 py-1.5 rounded bg-school-cyan text-gray-950 uppercase tracking-wider transition-all"><i class="fa-solid fa-grip mr-1"></i> Grid</button>
+                <button id="btn-teach-view-list" onclick="toggleTeacherView('list')" class="px-2.5 py-1.5 rounded text-white uppercase tracking-wider transition-all"><i class="fa-solid fa-list mr-1"></i> Table</button>
+              </div>
+              <button class="px-3.5 py-2 bg-gradient-to-r from-school-gold to-amber-500 text-gray-950 font-bold rounded-lg text-[10px] tracking-wider uppercase shadow-lg cursor-pointer" onclick="printTeacherReport()"><i class="fa-solid fa-print mr-1"></i> Print Report</button>
+              <button class="px-3.5 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold rounded-lg text-[10px] tracking-wider uppercase cursor-pointer" onclick="exportTeachersCSV()"><i class="fa-solid fa-file-csv mr-1"></i> Export CSV</button>
+              <button class="px-3.5 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold rounded-lg text-[10px] tracking-wider uppercase cursor-pointer" onclick="copyTeachersTable()"><i class="fa-solid fa-copy mr-1"></i> Copy Table</button>
+              <button class="px-4 py-2 btn-primary text-white font-bold rounded text-xs tracking-wider transition-all shadow-lg cursor-pointer uppercase ml-2" onclick="openModal('modal-add-teacher')">
+                <i class="fa-solid fa-plus mr-1"></i> Add Teacher
+              </button>
+            </div>
+          </div>
+
           <div class="flex flex-wrap items-center justify-between gap-4">
             <div class="relative w-full max-w-sm">
               <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40 text-sm"></i>
               <input type="text" id="search-teachers" class="glass-input w-full pl-10 pr-4 py-2.5 rounded-lg text-sm placeholder-white/20 focus:outline-none" placeholder="Search teacher by name or subject..." oninput="renderTeachers()">
             </div>
-            <button class="px-4 py-2 btn-primary text-white font-bold rounded text-xs tracking-wider transition-all shadow-lg cursor-pointer uppercase" onclick="openModal('modal-add-teacher')">
-              <i class="fa-solid fa-plus mr-1"></i> <span data-lang="add_teach_btn">Add Teacher</span>
-            </button>
           </div>
 
+          <!-- Grid Container -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="teachers-grid">
             <!-- Injected Teacher Cards -->
+          </div>
+
+          <!-- Table Container -->
+          <div class="overflow-x-auto border border-white/10 rounded-xl bg-black/10 hidden shadow-xl" id="teachers-table-container">
+            <table class="w-full text-left text-sm border-collapse text-white/90">
+              <thead>
+                <tr class="bg-white/5 border-b border-white/10 text-school-cyan text-xs font-bold uppercase tracking-wider select-none">
+                  <th class="px-6 py-4">ID</th>
+                  <th class="px-6 py-4">Name</th>
+                  <th class="px-6 py-4">Subject(s)</th>
+                  <th class="px-6 py-4">Class(es)</th>
+                  <th class="px-6 py-4">Phone</th>
+                  <th class="px-6 py-4">Salary</th>
+                  <th class="px-6 py-4">Status</th>
+                  <th class="px-6 py-4 text-center no-print">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="teachers-table-body">
+                <!-- Injected Teacher Rows -->
+              </tbody>
+            </table>
           </div>
         </section>
 
@@ -596,14 +669,24 @@
         <!-- VIEW 4: CLASSES -->
         <!-- ======================================== -->
         <section id="admin-classes" class="hidden space-y-6 animate-fade">
-          <div class="flex justify-end">
-            <button class="px-4 py-2 btn-primary text-white font-bold rounded text-xs tracking-wider transition-all shadow-lg cursor-pointer uppercase" onclick="openModal('modal-add-class')">
-              <i class="fa-solid fa-plus mr-1"></i> <span data-lang="add_class_btn">Add Class</span>
-            </button>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="classes-grid">
-            <!-- Injected Classes Cards -->
+          <div class="glass overflow-hidden shadow-xl border border-white/10">
+            <div class="p-6 border-b border-white/10 flex flex-wrap justify-between items-center gap-4">
+              <h3 class="text-xl font-bold text-school-gold font-serif">Class Sections Directory</h3>
+              <div class="flex gap-2 no-print">
+                <button class="px-3.5 py-2 bg-gradient-to-r from-school-gold to-amber-500 text-gray-950 font-bold rounded-lg text-[10px] tracking-wider uppercase shadow-lg cursor-pointer" onclick="printClassesReport()"><i class="fa-solid fa-print mr-1"></i> Print Report</button>
+                <button class="px-3.5 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold rounded-lg text-[10px] tracking-wider uppercase cursor-pointer" onclick="exportClassesCSV()"><i class="fa-solid fa-file-csv mr-1"></i> Export CSV</button>
+                <button class="px-3.5 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold rounded-lg text-[10px] tracking-wider uppercase cursor-pointer" onclick="copyClassesTable()"><i class="fa-solid fa-copy mr-1"></i> Copy Table</button>
+                <button class="px-4 py-2 btn-primary text-white font-bold rounded text-xs tracking-wider transition-all shadow-lg cursor-pointer uppercase ml-2 animate-fade" onclick="openModal('modal-add-class')">
+                  <i class="fa-solid fa-plus mr-1"></i> Add Class
+                </button>
+              </div>
+            </div>
+            
+            <div class="p-6">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="classes-grid">
+                <!-- Injected Classes Cards -->
+              </div>
+            </div>
           </div>
         </section>
 
@@ -761,9 +844,12 @@
             <div class="glass overflow-hidden shadow-xl border border-white/10">
               <div class="p-6 border-b border-white/10 flex flex-wrap justify-between items-center gap-4">
                 <h4 class="font-bold text-white text-base font-headings">Attendance Logs</h4>
-                <button onclick="exportAttendanceCSV()" class="px-4 py-2 bg-gradient-to-r from-school-gold to-amber-500 text-gray-950 font-bold rounded-lg text-[10px] tracking-wider uppercase shadow-lg cursor-pointer">
-                  <i class="fa-solid fa-file-csv mr-1"></i> Export CSV
-                </button>
+                <div class="flex gap-2 no-print">
+                  <button onclick="printAttendanceReport()" class="px-3.5 py-2 bg-gradient-to-r from-school-gold to-amber-500 text-gray-950 font-bold rounded-lg text-[10px] tracking-wider uppercase shadow-lg cursor-pointer"><i class="fa-solid fa-print mr-1"></i> Print Report</button>
+                  <button onclick="exportAttendanceCSV()" class="px-3.5 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold rounded-lg text-[10px] tracking-wider uppercase cursor-pointer"><i class="fa-solid fa-file-csv mr-1"></i> Export CSV</button>
+                  <button onclick="copyAttendanceTable()" class="px-3.5 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold rounded-lg text-[10px] tracking-wider uppercase cursor-pointer"><i class="fa-solid fa-copy mr-1"></i> Copy Table</button>
+                  <button onclick="purgeSessionAttendance()" class="px-4 py-2 bg-red-955/20 hover:bg-school-red/40 border border-red-500/25 text-red-300 hover:text-white rounded-lg text-[10px] tracking-wider uppercase shadow-lg cursor-pointer ml-2"><i class="fa-solid fa-trash-can mr-1"></i> Bulk Delete Session</button>
+                </div>
               </div>
               <div class="p-6 overflow-x-auto">
                 <div class="border border-white/10 rounded-xl bg-black/10">
@@ -777,6 +863,7 @@
                         <th class="px-6 py-4 w-28">Status</th>
                         <th class="px-6 py-4">Reason / Note</th>
                         <th class="px-6 py-4 w-32">Marked By</th>
+                        <th class="px-6 py-4 text-center w-28 no-print">Actions</th>
                       </tr>
                     </thead>
                     <tbody id="att-rec-table-body">
@@ -912,9 +999,12 @@
           <div class="glass overflow-hidden shadow-xl">
             <div class="p-6 border-b border-white/10 flex justify-between items-center">
               <h3 class="text-xl font-bold text-school-gold font-serif" data-lang="weekly_grid">Weekly Grid Schedule</h3>
-              <button class="px-4 py-2 bg-gradient-to-r from-school-gold to-amber-500 text-gray-950 font-bold rounded text-xs tracking-wider transition-all shadow-lg cursor-pointer uppercase no-print" onclick="printTimetable()">
-                <i class="fa-solid fa-print mr-1"></i> <span data-lang="print_btn">Print Timetable</span>
-              </button>
+              <div class="flex gap-2">
+                <button class="px-4 py-2 bg-red-955/20 hover:bg-school-red/40 border border-red-500/25 text-red-300 hover:text-white rounded text-xs font-bold tracking-wider transition-all shadow-lg cursor-pointer uppercase no-print" onclick="clearAllTimetableSchedules()"><i class="fa-solid fa-trash-can mr-1"></i> Clear Class Schedule</button>
+                <button class="px-4 py-2 bg-gradient-to-r from-school-gold to-amber-500 text-gray-950 font-bold rounded text-xs tracking-wider transition-all shadow-lg cursor-pointer uppercase no-print" onclick="printTimetable()">
+                  <i class="fa-solid fa-print mr-1"></i> <span data-lang="print_btn">Print Timetable</span>
+                </button>
+              </div>
             </div>
             
             <div class="p-6">
@@ -962,23 +1052,32 @@
           <!-- PANE A: SCHEDULES -->
           <div id="pane-exam-schedules" class="space-y-6">
             <div class="glass overflow-hidden shadow-xl">
-              <div class="p-6 border-b border-white/10 flex justify-between items-center">
+              <div class="p-6 border-b border-white/10 flex flex-wrap justify-between items-center gap-4">
                 <h3 class="text-xl font-bold text-school-gold font-serif" data-lang="exam_schedule">Exam Schedule</h3>
-                <button class="px-4 py-2 btn-primary text-white font-bold rounded text-xs tracking-wider transition-all shadow-lg cursor-pointer uppercase" onclick="openModal('modal-add-exam')">
-                  <i class="fa-solid fa-plus mr-1"></i> <span data-lang="add_exam_btn">Add Exam</span>
-                </button>
+                <div class="flex gap-2 no-print">
+                  <button class="px-3.5 py-2 bg-gradient-to-r from-school-gold to-amber-500 text-gray-950 font-bold rounded-lg text-[10px] tracking-wider uppercase shadow-lg cursor-pointer" onclick="printExamsReport()"><i class="fa-solid fa-print mr-1"></i> Print Report</button>
+                  <button class="px-3.5 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold rounded-lg text-[10px] tracking-wider uppercase cursor-pointer" onclick="exportExamsCSV()"><i class="fa-solid fa-file-csv mr-1"></i> Export CSV</button>
+                  <button class="px-3.5 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold rounded-lg text-[10px] tracking-wider uppercase cursor-pointer" onclick="copyExamsTable()"><i class="fa-solid fa-copy mr-1"></i> Copy Table</button>
+                  <button class="px-4 py-2 btn-primary text-white font-bold rounded text-xs tracking-wider transition-all shadow-lg cursor-pointer uppercase ml-2 animate-fade" onclick="openModal('modal-add-exam')">
+                    <i class="fa-solid fa-plus mr-1"></i> <span data-lang="add_exam_btn">Add Exam</span>
+                  </button>
+                </div>
               </div>
               
               <div class="p-6 overflow-x-auto">
                 <div class="border border-white/10 rounded-xl bg-black/10">
                   <table class="w-full text-left text-sm border-collapse text-white/95">
                     <thead>
-                      <tr class="bg-white/5 border-b border-white/10">
-                        <th class="px-6 py-4 font-bold text-school-cyan uppercase text-xs tracking-wider">Subject</th>
-                        <th class="px-6 py-4 font-bold text-school-cyan uppercase text-xs tracking-wider">Date</th>
-                        <th class="px-6 py-4 font-bold text-school-cyan uppercase text-xs tracking-wider">Time</th>
-                        <th class="px-6 py-4 font-bold text-school-cyan uppercase text-xs tracking-wider">Room</th>
-                        <th class="px-6 py-4 font-bold text-school-cyan uppercase text-xs tracking-wider no-print">Actions</th>
+                      <tr class="bg-white/5 border-b border-white/10 text-school-cyan text-xs font-bold uppercase tracking-wider">
+                        <th class="px-6 py-4">Title</th>
+                        <th class="px-6 py-4">Subject</th>
+                        <th class="px-6 py-4">Class</th>
+                        <th class="px-6 py-4">Date</th>
+                        <th class="px-6 py-4">Time</th>
+                        <th class="px-6 py-4">Duration</th>
+                        <th class="px-6 py-4">Marks (Total/Pass)</th>
+                        <th class="px-6 py-4">Room</th>
+                        <th class="px-6 py-4 no-print">Actions</th>
                       </tr>
                     </thead>
                     <tbody id="exams-table-body">
@@ -993,11 +1092,14 @@
           <!-- PANE B: RESULTS LEDGER -->
           <div id="pane-exam-results" class="hidden space-y-6">
             <div class="glass overflow-hidden shadow-xl">
-              <div class="p-6 border-b border-white/10 flex justify-between items-center flex-wrap gap-4">
+              <div class="p-6 border-b border-white/10 flex flex-wrap justify-between items-center gap-4">
                 <h3 class="text-xl font-bold text-school-gold font-serif" data-lang="exam_results">Results Ledger</h3>
-                <div class="flex gap-2">
-                  <button class="px-4 py-2 bg-gradient-to-r from-school-gold to-amber-500 text-gray-950 font-bold rounded text-xs tracking-wider transition-all shadow-lg cursor-pointer uppercase" onclick="exportExamsResultsCSV()">
-                    <i class="fa-solid fa-file-csv mr-1"></i> <span data-lang="export_csv_btn">Export CSV</span>
+                <div class="flex gap-2 no-print">
+                  <button class="px-3.5 py-2 bg-gradient-to-r from-school-gold to-amber-500 text-gray-950 font-bold rounded-lg text-[10px] tracking-wider uppercase shadow-lg cursor-pointer" onclick="printExamsResultsReport()"><i class="fa-solid fa-print mr-1"></i> Print Report</button>
+                  <button class="px-3.5 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold rounded-lg text-[10px] tracking-wider uppercase cursor-pointer" onclick="exportExamsResultsCSV()"><i class="fa-solid fa-file-csv mr-1"></i> Export CSV</button>
+                  <button class="px-3.5 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold rounded-lg text-[10px] tracking-wider uppercase cursor-pointer" onclick="copyExamsResultsTable()"><i class="fa-solid fa-copy mr-1"></i> Copy Table</button>
+                  <button class="px-4 py-2 bg-gradient-to-r from-school-cyan to-blue-500 text-gray-950 font-bold rounded text-xs tracking-wider transition-all shadow-lg cursor-pointer uppercase ml-2 animate-fade" onclick="openGridResultsModal()">
+                    <i class="fa-solid fa-table mr-1"></i> Enter Class Results
                   </button>
                   <button class="px-4 py-2 btn-primary text-white font-bold rounded text-xs tracking-wider transition-all shadow-lg cursor-pointer uppercase" onclick="openModal('modal-add-result')">
                     <i class="fa-solid fa-plus mr-1"></i> <span data-lang="enter_score_btn">Enter Score</span>
@@ -1083,35 +1185,115 @@
             </div>
           </div>
 
-          <div class="glass overflow-hidden shadow-xl">
-            <div class="p-6 border-b border-white/10 flex justify-between items-center">
-              <h3 class="text-xl font-bold text-school-gold font-serif" data-lang="fees_summary">Fees Management Accounts</h3>
-              <button class="px-4 py-2 btn-primary text-white font-bold rounded text-xs tracking-wider transition-all shadow-lg cursor-pointer uppercase" onclick="openModal('modal-add-payment')">
-                <i class="fa-solid fa-plus mr-1"></i> <span data-lang="record_pay_btn">Record Payment</span>
-              </button>
-            </div>
-            
-            <div class="p-6 overflow-x-auto">
-              <div class="border border-white/10 rounded-xl bg-black/10">
-                <table class="w-full text-left text-sm border-collapse text-white/95">
-                  <thead>
-                    <tr class="bg-white/5 border-b border-white/10">
-                      <th class="px-6 py-4 font-bold text-school-cyan uppercase text-xs tracking-wider">Student Name</th>
-                      <th class="px-6 py-4 font-bold text-school-cyan uppercase text-xs tracking-wider">Class</th>
-                      <th class="px-6 py-4 font-bold text-school-cyan uppercase text-xs tracking-wider">Amount Due</th>
-                      <th class="px-6 py-4 font-bold text-school-cyan uppercase text-xs tracking-wider">Amount Paid</th>
-                      <th class="px-6 py-4 font-bold text-school-cyan uppercase text-xs tracking-wider">Balance</th>
-                      <th class="px-6 py-4 font-bold text-school-cyan uppercase text-xs tracking-wider">Status</th>
-                      <th class="px-6 py-4 font-bold text-school-cyan uppercase text-xs tracking-wider no-print">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody id="fees-table-body">
-                    <!-- JS Injected Fees lists -->
-                  </tbody>
-                </table>
+          <div class="border-b border-white/10 no-print">
+            <nav class="flex gap-6 text-sm font-semibold select-none">
+              <button id="tab-fee-balances" class="py-3 border-b-2 border-school-cyan text-school-cyan hover:text-white transition-all focus:outline-none cursor-pointer font-headings text-base font-bold" onclick="switchFeesTab('balances')">Student Balances</button>
+              <button id="tab-fee-invoices" class="py-3 border-b-2 border-transparent text-white/50 hover:text-school-cyan transition-all focus:outline-none cursor-pointer font-headings text-base font-bold" onclick="switchFeesTab('invoices')">Fee Invoices</button>
+              <button id="tab-fee-payments" class="py-3 border-b-2 border-transparent text-white/50 hover:text-school-cyan transition-all focus:outline-none cursor-pointer font-headings text-base font-bold" onclick="switchFeesTab('payments')">Payment History</button>
+            </nav>
+          </div>
+
+          <!-- PANE 1: BALANCES -->
+          <div id="pane-fee-balances" class="space-y-6">
+            <div class="glass overflow-hidden shadow-xl">
+              <div class="p-6 border-b border-white/10 flex flex-wrap justify-between items-center gap-4">
+                <h3 class="text-xl font-bold text-school-gold font-serif">Fees Balance Summary</h3>
+                <div class="flex gap-2 no-print">
+                  <button class="px-3.5 py-2 bg-gradient-to-r from-school-gold to-amber-500 text-gray-950 font-bold rounded-lg text-[10px] tracking-wider uppercase shadow-lg cursor-pointer" onclick="printFeesReport()"><i class="fa-solid fa-print mr-1"></i> Print Report</button>
+                  <button class="px-3.5 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold rounded-lg text-[10px] tracking-wider uppercase cursor-pointer" onclick="exportFeesCSV()"><i class="fa-solid fa-file-csv mr-1"></i> Export CSV</button>
+                  <button class="px-3.5 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold rounded-lg text-[10px] tracking-wider uppercase cursor-pointer" onclick="copyFeesTable()"><i class="fa-solid fa-copy mr-1"></i> Copy Table</button>
+                  <button class="px-4 py-2 btn-primary text-white font-bold rounded text-xs tracking-wider transition-all shadow-lg cursor-pointer uppercase ml-2 animate-fade" onclick="openModal('modal-add-payment')">
+                    <i class="fa-solid fa-plus mr-1"></i> Record Payment
+                  </button>
+                  <button class="px-4 py-2 bg-gradient-to-r from-green-500 to-emerald-600 text-white font-bold rounded text-xs tracking-wider transition-all shadow-lg cursor-pointer uppercase" onclick="openModal('modal-add-fee')">
+                    <i class="fa-solid fa-file-invoice-dollar mr-1"></i> Create Invoice
+                  </button>
+                </div>
+              </div>
+              
+              <div class="p-6 overflow-x-auto">
+                <div class="border border-white/10 rounded-xl bg-black/10">
+                  <table class="w-full text-left text-sm border-collapse text-white/95">
+                    <thead>
+                      <tr class="bg-white/5 border-b border-white/10 text-school-cyan text-xs font-bold uppercase tracking-wider">
+                        <th class="px-6 py-4">Student Name</th>
+                        <th class="px-6 py-4">Class</th>
+                        <th class="px-6 py-4">Amount Due</th>
+                        <th class="px-6 py-4">Amount Paid</th>
+                        <th class="px-6 py-4">Balance</th>
+                        <th class="px-6 py-4">Status</th>
+                        <th class="px-6 py-4 text-center no-print">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="fees-table-body">
+                      <!-- JS Injected Fees lists -->
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </div>
           </div>
+
+          <!-- PANE 2: FEE INVOICES -->
+          <div id="pane-fee-invoices" class="hidden space-y-6">
+            <div class="glass overflow-hidden shadow-xl">
+              <div class="p-6 border-b border-white/10 flex justify-between items-center">
+                <h3 class="text-xl font-bold text-school-gold font-serif">Fee Invoices Ledger</h3>
+              </div>
+              <div class="p-6 overflow-x-auto">
+                <div class="border border-white/10 rounded-xl bg-black/10">
+                  <table class="w-full text-left text-sm border-collapse text-white/95">
+                    <thead>
+                      <tr class="bg-white/5 border-b border-white/10 text-school-cyan text-xs font-bold uppercase tracking-wider">
+                        <th class="px-6 py-4">Invoice ID</th>
+                        <th class="px-6 py-4">Student Name</th>
+                        <th class="px-6 py-4">Class</th>
+                        <th class="px-6 py-4">Fee Type</th>
+                        <th class="px-6 py-4">Amount Due</th>
+                        <th class="px-6 py-4">Due Date</th>
+                        <th class="px-6 py-4">Status</th>
+                        <th class="px-6 py-4 text-center no-print">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="fee-invoices-tbody">
+                      <!-- JS Injected Invoices -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANE 3: PAYMENT HISTORY -->
+          <div id="pane-fee-payments" class="hidden space-y-6">
+            <div class="glass overflow-hidden shadow-xl">
+              <div class="p-6 border-b border-white/10 flex justify-between items-center">
+                <h3 class="text-xl font-bold text-school-gold font-serif">Transactions Payment History</h3>
+              </div>
+              <div class="p-6 overflow-x-auto">
+                <div class="border border-white/10 rounded-xl bg-black/10">
+                  <table class="w-full text-left text-sm border-collapse text-white/95">
+                    <thead>
+                      <tr class="bg-white/5 border-b border-white/10 text-school-cyan text-xs font-bold uppercase tracking-wider">
+                        <th class="px-6 py-4">Receipt No</th>
+                        <th class="px-6 py-4">Student Name</th>
+                        <th class="px-6 py-4">Class</th>
+                        <th class="px-6 py-4">Invoice ID</th>
+                        <th class="px-6 py-4">Amount Paid</th>
+                        <th class="px-6 py-4">Payment Date</th>
+                        <th class="px-6 py-4">Method</th>
+                        <th class="px-6 py-4 text-center no-print">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="fee-payments-tbody">
+                      <!-- JS Injected Transactions -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </section>
 
         <!-- ======================================== -->
@@ -1130,6 +1312,7 @@
               <h3 class="text-lg font-bold text-school-gold border-b border-white/10 pb-3 mb-4 uppercase tracking-wider" data-lang="post_ann">Draft Announcement</h3>
               
               <form id="announcement-form" onsubmit="saveAnnouncementForm(event)" novalidate class="space-y-4">
+                <input type="hidden" id="ann-edit-id">
                 <div>
                   <label class="block text-xs font-bold text-white/50 uppercase mb-2">Title</label>
                   <input type="text" id="ann-title" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" required>
@@ -1140,21 +1323,36 @@
                   <input type="date" id="ann-date" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" required>
                   <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Date is required.</div>
                 </div>
-                <div>
-                  <label class="block text-xs font-bold text-white/50 uppercase mb-2">Category</label>
-                  <select id="ann-category" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none">
-                    <option value="Academic">Academic</option>
-                    <option value="Event">Event</option>
-                    <option value="General">General</option>
-                  </select>
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-white/50 uppercase mb-2">Category</label>
+                    <select id="ann-category" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none">
+                      <option value="Academic">Academic</option>
+                      <option value="Event">Event</option>
+                      <option value="General">General</option>
+                      <option value="Urgent">Urgent Alert</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-white/50 uppercase mb-2">Audience</label>
+                    <select id="ann-audience" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none">
+                      <option value="All">All Roles</option>
+                      <option value="Teachers">Teachers Only</option>
+                      <option value="Students">Students Only</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 select-none py-1">
+                  <input type="checkbox" id="ann-pinned" class="rounded border-white/20 bg-transparent text-school-cyan focus:ring-school-cyan cursor-pointer w-4 h-4">
+                  <label for="ann-pinned" class="text-xs font-bold text-white/70 cursor-pointer">Pin to top of bulletin board</label>
                 </div>
                 <div>
                   <label class="block text-xs font-bold text-white/50 uppercase mb-2">Message</label>
-                  <textarea id="ann-message" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" rows="5" required></textarea>
+                  <textarea id="ann-message" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" rows="4" required></textarea>
                   <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Fariinta details are required.</div>
                 </div>
 
-                <button type="submit" class="w-full py-3 btn-primary text-white font-bold rounded text-xs uppercase tracking-wider transition-all shadow-lg cursor-pointer">
+                <button type="submit" id="ann-submit-btn" class="w-full py-3 btn-primary text-white font-bold rounded text-xs uppercase tracking-wider transition-all shadow-lg cursor-pointer">
                   <i class="fa-solid fa-paper-plane mr-1"></i> Publish Notice
                 </button>
               </form>
@@ -1167,11 +1365,16 @@
         <!-- ======================================== -->
         <section id="admin-users" class="hidden space-y-6 animate-fade">
           <div class="glass overflow-hidden shadow-xl border border-white/10">
-            <div class="p-6 border-b border-white/10 flex justify-between items-center">
+            <div class="p-6 border-b border-white/10 flex flex-wrap justify-between items-center gap-4">
               <h3 class="text-xl font-bold text-school-gold font-serif">User Management Accounts</h3>
-              <button class="px-4 py-2 btn-primary text-white font-bold rounded text-xs tracking-wider transition-all shadow-lg cursor-pointer uppercase font-headings" onclick="openModal('modal-add-user')">
-                <i class="fa-solid fa-user-plus mr-1"></i> Add User
-              </button>
+              <div class="flex gap-2 no-print">
+                <button class="px-3.5 py-2 bg-gradient-to-r from-school-gold to-amber-500 text-gray-950 font-bold rounded-lg text-[10px] tracking-wider uppercase shadow-lg cursor-pointer" onclick="printUserLogsReport()"><i class="fa-solid fa-print mr-1"></i> Print Report</button>
+                <button class="px-3.5 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold rounded-lg text-[10px] tracking-wider uppercase cursor-pointer" onclick="exportUsersCSV()"><i class="fa-solid fa-file-csv mr-1"></i> Export CSV</button>
+                <button class="px-3.5 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold rounded-lg text-[10px] tracking-wider uppercase cursor-pointer" onclick="copyUsersTable()"><i class="fa-solid fa-copy mr-1"></i> Copy Table</button>
+                <button class="px-4 py-2 btn-primary text-white font-bold rounded text-xs tracking-wider transition-all shadow-lg cursor-pointer uppercase ml-2 font-headings" onclick="openModal('modal-add-user')">
+                  <i class="fa-solid fa-user-plus mr-1"></i> Add User
+                </button>
+              </div>
             </div>
             
             <div class="p-6">
@@ -1289,30 +1492,6 @@
         <span data-lang="footer_text">© 2026 Abaarso School · Hargiesa, Somaliland</span>
       </footer>
 
-      <!-- Bottom Tab Bar (mobile only) -->
-      <nav id="admin-mobile-tabbar" class="md:hidden fixed bottom-0 left-0 right-0 h-[83px] bg-white/72 dark:bg-[#0f0f14]/80 backdrop-blur-[30px] border-t border-black/8 dark:border-white/8 z-[49] flex justify-around items-center px-4 pb-[env(safe-area-inset-bottom)] no-print">
-        <button onclick="showSection('dashboard')" class="mobile-tab-item flex flex-col items-center justify-center gap-1 cursor-pointer text-white/40 active:scale-95" data-tab="dashboard">
-          <i class="fa-solid fa-house text-lg"></i>
-          <span class="text-[10px] font-medium">Home</span>
-        </button>
-        <button onclick="showSection('students')" class="mobile-tab-item flex flex-col items-center justify-center gap-1 cursor-pointer text-white/40 active:scale-95" data-tab="students">
-          <i class="fa-solid fa-graduation-cap text-lg"></i>
-          <span class="text-[10px] font-medium">Students</span>
-        </button>
-        <button onclick="showSection('attendance')" class="mobile-tab-item flex flex-col items-center justify-center gap-1 cursor-pointer text-white/40 active:scale-95" data-tab="attendance">
-          <i class="fa-solid fa-calendar-check text-lg"></i>
-          <span class="text-[10px] font-medium">Attendance</span>
-        </button>
-        <button onclick="showSection('exams')" class="mobile-tab-item flex flex-col items-center justify-center gap-1 cursor-pointer text-white/40 active:scale-95" data-tab="exams">
-          <i class="fa-solid fa-file-signature text-lg"></i>
-          <span class="text-[10px] font-medium">Exams</span>
-        </button>
-        <button onclick="toggleSidebar()" class="mobile-tab-item flex flex-col items-center justify-center gap-1 cursor-pointer text-white/40 active:scale-95">
-          <i class="fa-solid fa-ellipsis text-lg"></i>
-          <span class="text-[10px] font-medium">More</span>
-        </button>
-      </nav>
-
     </div>
   </div>
 
@@ -1420,11 +1599,6 @@
             <i class="fa-regular fa-clock text-school-cyan"></i>
             <span>Hargeisa Clock</span>
           </div>
-          
-          <!-- Theme toggle Control Center style (circular glass button 44x44px) -->
-          <button class="w-11 h-11 rounded-full bg-white/10 dark:bg-white/5 border border-white/20 hover:border-white/40 transition-all text-white/80 hover:text-white cursor-pointer flex items-center justify-center active:scale-95" onclick="toggleTheme()" title="Toggle Visual System Theme">
-            <i class="fas fa-moon text-base text-school-cyan"></i>
-          </button>
         </div>
       </header>
 
@@ -1435,31 +1609,6 @@
       <footer class="p-6 border-t border-white/10 text-center text-xs text-white/40 font-semibold tracking-wider bg-black/10 no-print select-none">
         <span>© 2026 Abaarso School · Hargiesa, Somaliland</span>
       </footer>
-
-      <!-- Bottom Tab Bar (mobile only) -->
-      <nav id="teacher-mobile-tabbar" class="md:hidden fixed bottom-0 left-0 right-0 h-[83px] bg-white/72 dark:bg-[#0f0f14]/80 backdrop-blur-[30px] border-t border-black/8 dark:border-white/8 z-[49] flex justify-around items-center px-4 pb-[env(safe-area-inset-bottom)] no-print">
-        <button onclick="showSection('dashboard')" class="mobile-tab-item flex flex-col items-center justify-center gap-1 cursor-pointer text-white/40 active:scale-95" data-tab="dashboard">
-          <i class="fa-solid fa-house text-lg"></i>
-          <span class="text-[10px] font-medium">Home</span>
-        </button>
-        <button onclick="showSection('classes')" class="mobile-tab-item flex flex-col items-center justify-center gap-1 cursor-pointer text-white/40 active:scale-95" data-tab="classes">
-          <i class="fa-solid fa-school text-lg"></i>
-          <span class="text-[10px] font-medium">Classes</span>
-        </button>
-        <button onclick="showSection('attendance')" class="mobile-tab-item flex flex-col items-center justify-center gap-1 cursor-pointer text-white/40 active:scale-95" data-tab="attendance">
-          <i class="fa-solid fa-calendar-check text-lg"></i>
-          <span class="text-[10px] font-medium">Attendance</span>
-        </button>
-        <button onclick="showSection('exams')" class="mobile-tab-item flex flex-col items-center justify-center gap-1 cursor-pointer text-white/40 active:scale-95" data-tab="exams">
-          <i class="fa-solid fa-file-signature text-lg"></i>
-          <span class="text-[10px] font-medium">Grades</span>
-        </button>
-        <button onclick="showSection('profile')" class="mobile-tab-item flex flex-col items-center justify-center gap-1 cursor-pointer text-white/40 active:scale-95" data-tab="profile">
-          <i class="fa-solid fa-sliders text-lg"></i>
-          <span class="text-[10px] font-medium">Profile</span>
-        </button>
-      </nav>
-
     </div>
   </div>
 
@@ -1567,11 +1716,6 @@
             <i class="fa-regular fa-clock text-school-cyan"></i>
             <span>Hargeisa Clock</span>
           </div>
-          
-          <!-- Theme toggle Control Center style (circular glass button 44x44px) -->
-          <button class="w-11 h-11 rounded-full bg-white/10 dark:bg-white/5 border border-white/20 hover:border-white/40 transition-all text-white/80 hover:text-white cursor-pointer flex items-center justify-center active:scale-95" onclick="toggleTheme()" title="Toggle Visual System Theme">
-            <i class="fas fa-moon text-base text-school-cyan"></i>
-          </button>
         </div>
       </header>
 
@@ -1582,31 +1726,6 @@
       <footer class="p-6 border-t border-white/10 text-center text-xs text-white/40 font-semibold tracking-wider bg-black/10 no-print select-none">
         <span>© 2026 Abaarso School · Hargiesa, Somaliland</span>
       </footer>
-
-      <!-- Bottom Tab Bar (mobile only) -->
-      <nav id="student-mobile-tabbar" class="md:hidden fixed bottom-0 left-0 right-0 h-[83px] bg-white/72 dark:bg-[#0f0f14]/80 backdrop-blur-[30px] border-t border-black/8 dark:border-white/8 z-[49] flex justify-around items-center px-4 pb-[env(safe-area-inset-bottom)] no-print">
-        <button onclick="showSection('dashboard')" class="mobile-tab-item flex flex-col items-center justify-center gap-1 cursor-pointer text-white/40 active:scale-95" data-tab="dashboard">
-          <i class="fa-solid fa-house text-lg"></i>
-          <span class="text-[10px] font-medium">Home</span>
-        </button>
-        <button onclick="showSection('attendance')" class="mobile-tab-item flex flex-col items-center justify-center gap-1 cursor-pointer text-white/40 active:scale-95" data-tab="attendance">
-          <i class="fa-solid fa-calendar-check text-lg"></i>
-          <span class="text-[10px] font-medium">Attendance</span>
-        </button>
-        <button onclick="showSection('results')" class="mobile-tab-item flex flex-col items-center justify-center gap-1 cursor-pointer text-white/40 active:scale-95" data-tab="results">
-          <i class="fa-solid fa-file-signature text-lg"></i>
-          <span class="text-[10px] font-medium">Results</span>
-        </button>
-        <button onclick="showSection('fees')" class="mobile-tab-item flex flex-col items-center justify-center gap-1 cursor-pointer text-white/40 active:scale-95" data-tab="fees">
-          <i class="fa-solid fa-wallet text-lg"></i>
-          <span class="text-[10px] font-medium">Fees</span>
-        </button>
-        <button onclick="showSection('profile')" class="mobile-tab-item flex flex-col items-center justify-center gap-1 cursor-pointer text-white/40 active:scale-95" data-tab="profile">
-          <i class="fa-solid fa-sliders text-lg"></i>
-          <span class="text-[10px] font-medium">Profile</span>
-        </button>
-      </nav>
-
     </div>
   </div>
 
@@ -1616,28 +1735,27 @@
 
   <!-- STUDENT ENROLLMENT ADD/EDIT MODAL -->
   <div id="modal-add-student" class="modal-overlay">
-    <div class="glass modal-box w-full max-w-md overflow-hidden relative shadow-[0_0_50px_rgba(0,0,0,0.5)] border border-white/15" tabindex="-1">
-      <div class="w-9 h-1 bg-black/15 dark:bg-white/25 rounded-full mx-auto mt-2.5"></div>
+    <div class="glass modal-box w-full max-w-md overflow-hidden relative shadow-[0_0_50px_rgba(0,0,0,0.5)] border border-white/15 animate-fade" tabindex="-1">
       <div class="px-6 py-4 border-b border-white/10 flex justify-between items-center">
         <h3 id="student-modal-title" class="font-bold text-white text-lg font-headings">Enroll Student</h3>
-        <button class="text-white/45 hover:text-red-500 text-2xl font-bold cursor-pointer" onclick="closeModal('modal-add-student')">&times;</button>
+        <button class="text-white/45 hover:text-red-500 text-2xl font-bold cursor-pointer font-headings" onclick="closeModal('modal-add-student')">&times;</button>
       </div>
       <form id="student-form" onsubmit="saveStudentForm(event)" novalidate class="space-y-4">
         <input type="hidden" id="stud-edit-id">
-        <div class="p-6 space-y-4 max-h-[60vh] overflow-y-auto">
+        <div class="p-6 space-y-4 max-h-[60vh] overflow-y-auto text-left">
           <div>
-            <label class="block text-xs font-bold text-white/50 uppercase mb-1">Student Full Name</label>
+            <label class="block text-[10px] font-bold text-white/50 uppercase mb-1 tracking-wider">Student Full Name *</label>
             <input type="text" id="stud-name" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" required>
-            <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Name values are required.</div>
+            <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Full Name is required.</div>
           </div>
           <div class="grid grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold text-white/50 uppercase mb-1">Age</label>
-              <input type="number" id="stud-age" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" min="5" max="30" required>
-              <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Age needs valid limits.</div>
+              <label class="block text-[10px] font-bold text-white/50 uppercase mb-1 tracking-wider">Date of Birth *</label>
+              <input type="date" id="stud-dob" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" required>
+              <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">DOB is required.</div>
             </div>
             <div>
-              <label class="block text-xs font-bold text-white/50 uppercase mb-1">Gender</label>
+              <label class="block text-[10px] font-bold text-white/50 uppercase mb-1 tracking-wider">Gender</label>
               <select id="stud-gender" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none">
                 <option value="Male">Male</option>
                 <option value="Female">Female</option>
@@ -1646,33 +1764,41 @@
           </div>
           <div class="grid grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold text-white/50 uppercase mb-1">Class Section</label>
+              <label class="block text-[10px] font-bold text-white/50 uppercase mb-1 tracking-wider">Class/Grade *</label>
               <select id="stud-class" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none">
                 <!-- Populated by JS -->
               </select>
             </div>
             <div>
-              <label class="block text-xs font-bold text-white/50 uppercase mb-1">Parent/Guardian Name</label>
+              <label class="block text-[10px] font-bold text-white/50 uppercase mb-1 tracking-wider">Parent Full Name *</label>
               <input type="text" id="stud-parent" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" required>
               <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Parent name is required.</div>
             </div>
           </div>
           <div class="grid grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold text-white/50 uppercase mb-1">Phone</label>
+              <label class="block text-[10px] font-bold text-white/50 uppercase mb-1 tracking-wider">Parent Phone *</label>
               <input type="text" id="stud-phone" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" required>
-              <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Phone coordinates required.</div>
+              <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Phone number is required.</div>
             </div>
             <div>
-              <label class="block text-xs font-bold text-white/50 uppercase mb-1">Residential Address</label>
-              <input type="text" id="stud-address" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" required>
-              <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Address values required.</div>
+              <label class="block text-[10px] font-bold text-white/50 uppercase mb-1 tracking-wider">Enrollment Date *</label>
+              <input type="date" id="stud-enroll" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" required>
+              <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Enrollment Date is required.</div>
             </div>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-white/50 uppercase mb-1 tracking-wider">Residential Address</label>
+            <input type="text" id="stud-address" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" placeholder="Hargeisa, Somaliland">
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-white/50 uppercase mb-1 tracking-wider">Photo URL (Optional)</label>
+            <input type="text" id="stud-photo" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" placeholder="https://example.com/avatar.jpg">
           </div>
         </div>
         <div class="px-6 py-4 border-t border-white/10 flex justify-end gap-2 bg-black/10">
-          <button type="button" class="px-4 py-2 border border-white/15 rounded text-xs font-bold text-white/80 hover:bg-white/5 transition-all cursor-pointer" onclick="closeModal('modal-add-student')">CANCEL</button>
-          <button type="submit" class="px-4 py-2 btn-primary text-white font-bold rounded text-xs transition-colors cursor-pointer">SAVE STUDENT</button>
+          <button type="button" class="px-4 py-2 border border-white/15 rounded text-xs font-bold text-white/80 hover:bg-white/5 transition-all cursor-pointer font-headings" onclick="closeModal('modal-add-student')">CANCEL</button>
+          <button type="submit" class="px-4 py-2 btn-primary text-white font-bold rounded text-xs transition-colors cursor-pointer font-headings">SAVE STUDENT</button>
         </div>
       </form>
     </div>
@@ -1680,65 +1806,79 @@
 
   <!-- TEACHER PROFILE REGISTRATION MODAL -->
   <div id="modal-add-teacher" class="modal-overlay">
-    <div class="glass modal-box w-full max-w-md overflow-hidden relative shadow-[0_0_50px_rgba(0,0,0,0.5)] border border-white/15" tabindex="-1">
-      <div class="w-9 h-1 bg-black/15 dark:bg-white/25 rounded-full mx-auto mt-2.5"></div>
+    <div class="glass modal-box w-full max-w-md overflow-hidden relative shadow-[0_0_50px_rgba(0,0,0,0.5)] border border-white/15 animate-fade" tabindex="-1">
       <div class="px-6 py-4 border-b border-white/10 flex justify-between items-center">
-        <h3 id="teacher-modal-title" class="font-bold text-white text-lg font-headings">Add Teacher</h3>
-        <button class="text-white/45 hover:text-red-500 text-2xl font-bold cursor-pointer" onclick="closeModal('modal-add-teacher')">&times;</button>
+        <h3 id="teacher-modal-title" class="font-bold text-white text-lg font-headings">Add Teacher Profile</h3>
+        <button class="text-white/45 hover:text-red-500 text-2xl font-bold cursor-pointer font-headings" onclick="closeModal('modal-add-teacher')">&times;</button>
       </div>
       <form id="teacher-form" onsubmit="saveTeacherForm(event)" novalidate class="space-y-4">
         <input type="hidden" id="teach-edit-id">
-        <div class="p-6 space-y-4 max-h-[60vh] overflow-y-auto">
+        <div class="p-6 space-y-4 max-h-[60vh] overflow-y-auto text-left">
           <div class="grid grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold text-white/50 uppercase mb-1">Full Name</label>
+              <label class="block text-[10px] font-bold text-white/50 uppercase mb-1 tracking-wider">Full Name *</label>
               <input type="text" id="teach-name" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" required>
-              <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Teacher name required.</div>
+              <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Teacher name is required.</div>
             </div>
             <div>
-              <label class="block text-xs font-bold text-white/50 uppercase mb-1">Subject Specialization</label>
-              <select id="teach-subject" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none">
-                <option value="Mathematics">Mathematics</option>
-                <option value="English">English</option>
-                <option value="Science">Science</option>
-                <option value="History">History</option>
-                <option value="Somali">Somali</option>
-                <option value="Art">Art</option>
-              </select>
+              <label class="block text-[10px] font-bold text-white/50 uppercase mb-1 tracking-wider">Salary ($) *</label>
+              <input type="number" id="teach-salary" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" min="0" required>
+              <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Salary is required.</div>
             </div>
           </div>
+          
+          <div>
+            <label class="block text-[10px] font-bold text-white/50 uppercase mb-2 tracking-wider">Subject Specialization(s) *</label>
+            <div class="grid grid-cols-3 gap-2 bg-white/5 p-3 rounded-lg border border-white/10" id="teach-subjects-checkboxes">
+              <label class="flex items-center gap-2 text-xs text-white/80 cursor-pointer select-none"><input type="checkbox" value="Mathematics" class="teach-subject-cb rounded border-white/20 bg-transparent text-school-cyan focus:ring-school-cyan cursor-pointer"> Math</label>
+              <label class="flex items-center gap-2 text-xs text-white/80 cursor-pointer select-none"><input type="checkbox" value="English" class="teach-subject-cb rounded border-white/20 bg-transparent text-school-cyan focus:ring-school-cyan cursor-pointer"> English</label>
+              <label class="flex items-center gap-2 text-xs text-white/80 cursor-pointer select-none"><input type="checkbox" value="Science" class="teach-subject-cb rounded border-white/20 bg-transparent text-school-cyan focus:ring-school-cyan cursor-pointer"> Science</label>
+              <label class="flex items-center gap-2 text-xs text-white/80 cursor-pointer select-none"><input type="checkbox" value="History" class="teach-subject-cb rounded border-white/20 bg-transparent text-school-cyan focus:ring-school-cyan cursor-pointer"> History</label>
+              <label class="flex items-center gap-2 text-xs text-white/80 cursor-pointer select-none"><input type="checkbox" value="Somali" class="teach-subject-cb rounded border-white/20 bg-transparent text-school-cyan focus:ring-school-cyan cursor-pointer"> Somali</label>
+              <label class="flex items-center gap-2 text-xs text-white/80 cursor-pointer select-none"><input type="checkbox" value="Art" class="teach-subject-cb rounded border-white/20 bg-transparent text-school-cyan focus:ring-school-cyan cursor-pointer"> Art</label>
+            </div>
+            <div id="teach-subject-error-msg" class="text-[10px] text-red-500 font-bold mt-1 hidden">At least one subject must be selected.</div>
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-bold text-white/50 uppercase mb-2 tracking-wider">Assigned Classes</label>
+            <div class="grid grid-cols-2 gap-2 bg-white/5 p-3 rounded-lg border border-white/10" id="teach-classes-checkboxes">
+              <!-- Populated dynamically via app.js classes roster list -->
+            </div>
+          </div>
+
           <div class="grid grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold text-white/50 uppercase mb-1">Experience Badge</label>
+              <label class="block text-[10px] font-bold text-white/50 uppercase mb-1 tracking-wider">Experience Level</label>
               <input type="text" id="teach-exp" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" placeholder="e.g. 5 Years" required>
-              <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Experience metadata required.</div>
+              <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Experience level is required.</div>
             </div>
             <div>
-              <label class="block text-xs font-bold text-white/50 uppercase mb-1">Academic Qualification</label>
+              <label class="block text-[10px] font-bold text-white/50 uppercase mb-1 tracking-wider">Academic Qualification *</label>
               <input type="text" id="teach-qual" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" placeholder="e.g. MSc in Physics" required>
-              <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Qualification values required.</div>
+              <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Qualification is required.</div>
             </div>
           </div>
           <div class="grid grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold text-white/50 uppercase mb-1">Phone</label>
+              <label class="block text-[10px] font-bold text-white/50 uppercase mb-1 tracking-wider">Phone Number *</label>
               <input type="text" id="teach-phone" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" required>
-              <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Phone values required.</div>
+              <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Phone number is required.</div>
             </div>
             <div>
-              <label class="block text-xs font-bold text-white/50 uppercase mb-1">Email Address</label>
+              <label class="block text-[10px] font-bold text-white/50 uppercase mb-1 tracking-wider">Email Address *</label>
               <input type="email" id="teach-email" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" required>
-              <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Valid Email is required.</div>
+              <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Valid email is required.</div>
             </div>
           </div>
           <div class="grid grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold text-white/50 uppercase mb-1">Joining Date</label>
+              <label class="block text-[10px] font-bold text-white/50 uppercase mb-1 tracking-wider">Joining Date</label>
               <input type="date" id="teach-join" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" required>
-              <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Joining Date is required.</div>
+              <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Joining date is required.</div>
             </div>
             <div>
-              <label class="block text-xs font-bold text-white/50 uppercase mb-1">Status</label>
+              <label class="block text-[10px] font-bold text-white/50 uppercase mb-1 tracking-wider">Status</label>
               <select id="teach-status" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none">
                 <option value="Active">Active</option>
                 <option value="On Leave">On Leave</option>
@@ -1747,8 +1887,8 @@
           </div>
         </div>
         <div class="px-6 py-4 border-t border-white/10 flex justify-end gap-2 bg-black/10">
-          <button type="button" class="px-4 py-2 border border-white/15 rounded text-xs font-bold text-white/80 hover:bg-white/5 transition-all cursor-pointer" onclick="closeModal('modal-add-teacher')">CANCEL</button>
-          <button type="submit" class="px-4 py-2 btn-primary text-white font-bold rounded text-xs transition-colors cursor-pointer">SAVE TEACHER</button>
+          <button type="button" class="px-4 py-2 border border-white/15 rounded text-xs font-bold text-white/80 hover:bg-white/5 transition-all cursor-pointer font-headings" onclick="closeModal('modal-add-teacher')">CANCEL</button>
+          <button type="submit" class="px-4 py-2 btn-primary text-white font-bold rounded text-xs transition-colors cursor-pointer font-headings">SAVE TEACHER</button>
         </div>
       </form>
     </div>
@@ -1763,11 +1903,26 @@
       </div>
       <form id="class-form" onsubmit="saveClassForm(event)" novalidate class="space-y-4">
         <input type="hidden" id="cls-edit-id">
-        <div class="p-6 space-y-4">
+        <div class="p-6 space-y-4 max-h-[60vh] overflow-y-auto text-left">
           <div>
-            <label class="block text-xs font-bold text-white/50 uppercase mb-1">Class Name</label>
+            <label class="block text-xs font-bold text-white/50 uppercase mb-1">Class Name *</label>
             <input type="text" id="cls-name" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" placeholder="e.g. Grade 10-A" required>
             <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Class Name required.</div>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-white/50 uppercase mb-1">Grade Level *</label>
+              <select id="cls-grade" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none">
+                <option value="10">Grade 10</option>
+                <option value="11">Grade 11</option>
+                <option value="12">Grade 12</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-white/50 uppercase mb-1">Max Students *</label>
+              <input type="number" id="cls-max" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" min="1" max="100" value="30" required>
+              <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Max students count required.</div>
+            </div>
           </div>
           <div>
             <label class="block text-xs font-bold text-white/50 uppercase mb-1">Assigned Tutor</label>
@@ -1776,9 +1931,20 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-white/50 uppercase mb-1">Room Code / Number</label>
+            <label class="block text-xs font-bold text-white/50 uppercase mb-1">Room Code / Number *</label>
             <input type="text" id="cls-room" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" placeholder="e.g. Room 204" required>
             <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Room code is required.</div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-white/50 uppercase mb-2">Weekly Schedule Days</label>
+            <div class="grid grid-cols-3 gap-2 bg-white/5 p-3 rounded-lg border border-white/10" id="class-schedule-checkboxes">
+              <label class="flex items-center gap-1.5 text-xs text-white/80 cursor-pointer select-none"><input type="checkbox" value="Saturday" class="cls-schedule-cb rounded border-white/20 bg-transparent text-school-cyan focus:ring-school-cyan cursor-pointer" checked> Sat</label>
+              <label class="flex items-center gap-1.5 text-xs text-white/80 cursor-pointer select-none"><input type="checkbox" value="Sunday" class="cls-schedule-cb rounded border-white/20 bg-transparent text-school-cyan focus:ring-school-cyan cursor-pointer" checked> Sun</label>
+              <label class="flex items-center gap-1.5 text-xs text-white/80 cursor-pointer select-none"><input type="checkbox" value="Monday" class="cls-schedule-cb rounded border-white/20 bg-transparent text-school-cyan focus:ring-school-cyan cursor-pointer" checked> Mon</label>
+              <label class="flex items-center gap-1.5 text-xs text-white/80 cursor-pointer select-none"><input type="checkbox" value="Tuesday" class="cls-schedule-cb rounded border-white/20 bg-transparent text-school-cyan focus:ring-school-cyan cursor-pointer" checked> Tue</label>
+              <label class="flex items-center gap-1.5 text-xs text-white/80 cursor-pointer select-none"><input type="checkbox" value="Wednesday" class="cls-schedule-cb rounded border-white/20 bg-transparent text-school-cyan focus:ring-school-cyan cursor-pointer" checked> Wed</label>
+              <label class="flex items-center gap-1.5 text-xs text-white/80 cursor-pointer select-none"><input type="checkbox" value="Thursday" class="cls-schedule-cb rounded border-white/20 bg-transparent text-school-cyan focus:ring-school-cyan cursor-pointer" checked> Thu</label>
+            </div>
           </div>
         </div>
         <div class="px-6 py-4 border-t border-white/10 flex justify-end gap-2 bg-black/10">
@@ -1791,34 +1957,66 @@
 
   <!-- EXAM SCHEDULE ADD MODAL -->
   <div id="modal-add-exam" class="modal-overlay">
-    <div class="glass modal-box w-full max-w-md overflow-hidden relative shadow-[0_0_50px_rgba(0,0,0,0.5)] border border-white/15" tabindex="-1">
+    <div class="glass modal-box w-full max-w-md overflow-hidden relative shadow-[0_0_50px_rgba(0,0,0,0.5)] border border-white/15 animate-fade" tabindex="-1">
       <div class="px-6 py-4 border-b border-white/10 flex justify-between items-center">
         <h3 id="exam-modal-title" class="font-bold text-white text-lg font-headings">Schedule Exam</h3>
         <button class="text-white/45 hover:text-red-500 text-2xl font-bold cursor-pointer" onclick="closeModal('modal-add-exam')">&times;</button>
       </div>
       <form id="exam-form" onsubmit="saveExamForm(event)" novalidate class="space-y-4">
         <input type="hidden" id="ex-edit-id">
-        <div class="p-6 space-y-4">
+        <div class="p-6 space-y-4 max-h-[60vh] overflow-y-auto">
           <div>
-            <label class="block text-xs font-bold text-white/50 uppercase mb-1">Subject</label>
-            <select id="ex-subject" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none">
-              <option value="Mathematics">Mathematics</option>
-              <option value="English">English</option>
-              <option value="Science">Science</option>
-              <option value="History">History</option>
-              <option value="Somali">Somali</option>
-              <option value="Art">Art</option>
-            </select>
+            <label class="block text-xs font-bold text-white/50 uppercase mb-1">Exam Title</label>
+            <input type="text" id="ex-title" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" placeholder="e.g. End of Term Geometry Exam" required>
+            <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Exam Title is required.</div>
           </div>
-          <div>
-            <label class="block text-xs font-bold text-white/50 uppercase mb-1">Exam Date</label>
-            <input type="date" id="ex-date" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" required>
-            <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Exam Date required.</div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-white/50 uppercase mb-1">Subject</label>
+              <select id="ex-subject" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none">
+                <option value="Mathematics">Mathematics</option>
+                <option value="English">English</option>
+                <option value="Science">Science</option>
+                <option value="History">History</option>
+                <option value="Somali">Somali</option>
+                <option value="Art">Art</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-white/50 uppercase mb-1">Class Section</label>
+              <select id="ex-class" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none">
+                <!-- Dynamically populated from classes list -->
+              </select>
+            </div>
           </div>
-          <div>
-            <label class="block text-xs font-bold text-white/50 uppercase mb-1">Start Time</label>
-            <input type="text" id="ex-time" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" placeholder="e.g. 09:00 AM" required>
-            <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Time properties required.</div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-white/50 uppercase mb-1">Exam Date</label>
+              <input type="date" id="ex-date" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" required>
+              <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Exam Date required.</div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-white/50 uppercase mb-1">Start Time</label>
+              <input type="text" id="ex-time" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" placeholder="e.g. 09:00 AM" required>
+              <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Time properties required.</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[10px] font-bold text-white/50 uppercase mb-1">Duration (mins)</label>
+              <input type="number" id="ex-duration" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" min="1" placeholder="90" required>
+              <div class="text-[9px] text-red-500 font-bold mt-1 form-error-msg hidden">Required.</div>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-white/50 uppercase mb-1">Total Marks</label>
+              <input type="number" id="ex-total-marks" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" min="1" placeholder="100" required>
+              <div class="text-[9px] text-red-500 font-bold mt-1 form-error-msg hidden">Required.</div>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-white/50 uppercase mb-1">Passing Marks</label>
+              <input type="number" id="ex-passing-marks" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" min="1" placeholder="50" required>
+              <div class="text-[9px] text-red-500 font-bold mt-1 form-error-msg hidden">Required.</div>
+            </div>
           </div>
           <div>
             <label class="block text-xs font-bold text-white/50 uppercase mb-1">Room / Hall</label>
@@ -1871,12 +2069,62 @@
           <button type="button" class="px-4 py-2 border border-white/15 rounded text-xs font-bold text-white/80 hover:bg-white/5 transition-all cursor-pointer" onclick="closeModal('modal-add-result')">CANCEL</button>
           <button type="submit" class="px-4 py-2 btn-primary text-white font-bold rounded text-xs transition-colors cursor-pointer">SAVE SCORE</button>
         </div>
-      </form>
     </div>
+  </div>
+
+  <!-- MULTI-STUDENT INLINE RESULTS SCORE ENTRY MODAL -->
+  <div id="modal-enter-results" class="modal-overlay">
+    <div class="glass modal-box w-full max-w-3xl overflow-hidden relative shadow-[0_0_50px_rgba(0,0,0,0.5)] border border-white/15 flex flex-col max-h-[85vh] animate-fade" tabindex="-1">
+      <div class="px-6 py-4 border-b border-white/10 flex justify-between items-center no-print">
+        <h3 class="font-bold text-white text-lg font-headings">Enter Class Results Grid</h3>
+        <button class="text-white/45 hover:text-red-500 text-2xl font-bold cursor-pointer font-extrabold" onclick="closeModal('modal-enter-results')">&times;</button>
+      </div>
+      <div class="p-6 border-b border-white/10 flex flex-wrap gap-4 items-center bg-white/5 no-print">
+        <div class="flex-grow min-w-[200px]">
+          <label class="block text-[10px] font-bold text-white/50 uppercase mb-1">Select Exam Session</label>
+          <select id="grid-exam-select" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" onchange="loadGridExamStudents()">
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+        <div class="w-40">
+          <label class="block text-[10px] font-bold text-white/50 uppercase mb-1">Total Marks</label>
+          <input type="text" id="grid-total-marks" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none bg-white/5" readonly>
+        </div>
+        <div class="w-40">
+          <label class="block text-[10px] font-bold text-white/50 uppercase mb-1">Passing Marks</label>
+          <input type="text" id="grid-passing-marks" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none bg-white/5" readonly>
+        </div>
+      </div>
+      <div class="flex-grow p-6 overflow-y-auto">
+        <div class="border border-white/10 rounded-xl bg-black/10 overflow-hidden">
+          <table class="w-full text-left text-sm border-collapse text-white/95">
+            <thead>
+              <tr class="bg-white/5 border-b border-white/10 text-school-cyan text-xs font-bold uppercase tracking-wider">
+                <th class="px-6 py-3">Student Name</th>
+                <th class="px-6 py-3 w-32">Score Obtained</th>
+                <th class="px-6 py-3 text-center w-24">Percentage</th>
+                <th class="px-6 py-3 text-center w-20">Grade</th>
+                <th class="px-6 py-3 text-center w-20">GPA</th>
+              </tr>
+            </thead>
+            <tbody id="grid-results-tbody">
+              <tr>
+                <td colspan="5" class="px-6 py-8 text-center text-sm text-white/40 italic">Please select an exam session above.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="px-6 py-4 border-t border-white/10 flex justify-end gap-2 bg-black/10 no-print">
+        <button type="button" class="px-4 py-2 border border-white/15 rounded text-xs font-bold text-white/80 hover:bg-white/5 transition-all cursor-pointer" onclick="closeModal('modal-enter-results')">CANCEL</button>
+        <button type="button" class="px-4 py-2 btn-primary text-white font-bold rounded text-xs transition-colors cursor-pointer" onclick="saveGridResultsForm()">SAVE ALL SCORES</button>
+      </div>
+    </div>
+  </div>
+
   <!-- USER ACCOUNTS MANAGER ADD/EDIT MODAL -->
   <div id="modal-add-user" class="modal-overlay">
     <div class="glass modal-box w-full max-w-md overflow-hidden relative shadow-[0_0_50px_rgba(0,0,0,0.5)] border border-white/15 animate-fade" tabindex="-1">
-      <div class="w-9 h-1 bg-black/15 dark:bg-white/25 rounded-full mx-auto mt-2.5"></div>
       <div class="px-6 py-4 border-b border-white/10 flex justify-between items-center">
         <h3 id="user-modal-title" class="font-bold text-white text-lg font-headings">Create User Account</h3>
         <button class="text-white/45 hover:text-red-500 text-2xl font-bold cursor-pointer" onclick="closeModal('modal-add-user')">&times;</button>
@@ -1942,28 +2190,159 @@
 
   <!-- RECORD PAYMENT TRANSACTION MODAL -->
   <div id="modal-add-payment" class="modal-overlay">
-    <div class="glass modal-box w-full max-w-sm overflow-hidden relative shadow-[0_0_50px_rgba(0,0,0,0.5)] border border-white/15" tabindex="-1">
-      <div class="px-6 py-4 border-b border-white/10 flex justify-between items-center">
+    <div class="glass modal-box w-full max-w-md overflow-hidden relative shadow-[0_0_50px_rgba(0,0,0,0.5)] border border-white/15 animate-fade" tabindex="-1">
+      <div class="px-6 py-4 border-b border-white/10 flex justify-between items-center no-print">
         <h3 class="font-bold text-white text-lg font-headings">Record Payment</h3>
-        <button class="text-white/45 hover:text-red-500 text-2xl font-bold cursor-pointer" onclick="closeModal('modal-add-payment')">&times;</button>
+        <button class="text-white/45 hover:text-red-500 text-2xl font-bold cursor-pointer font-extrabold" onclick="closeModal('modal-add-payment')">&times;</button>
       </div>
       <form id="payment-form" onsubmit="savePaymentForm(event)" novalidate class="space-y-4">
         <div class="p-6 space-y-4">
           <div>
             <label class="block text-xs font-bold text-white/50 uppercase mb-1">Student Account</label>
-            <select id="pay-student" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none">
+            <select id="pay-student" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" onchange="filterOutstandingInvoices()">
               <!-- Populate dynamically -->
             </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-white/50 uppercase mb-1">Select Outstanding Invoice</label>
+            <select id="pay-invoice" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" required>
+              <!-- Populate dynamically based on selected student -->
+            </select>
+            <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Outstanding invoice is required.</div>
           </div>
           <div>
             <label class="block text-xs font-bold text-white/50 uppercase mb-1">Amount Paid ($)</label>
             <input type="number" id="pay-amount" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" min="1" required>
             <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Valid payment amount required.</div>
           </div>
+          <div>
+            <label class="block text-xs font-bold text-white/50 uppercase mb-1">Payment Date</label>
+            <input type="date" id="pay-date" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" required>
+            <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Payment Date is required.</div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-white/50 uppercase mb-1">Payment Method</label>
+            <select id="pay-method" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none">
+              <option value="Cash">Cash</option>
+              <option value="Bank">Bank Transfer</option>
+              <option value="Mobile Money">Mobile Money (Zaad / Sahal)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-white/50 uppercase mb-1">Notes / Remarks</label>
+            <textarea id="pay-notes" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" placeholder="e.g. Reference number, late payment reason..." rows="2"></textarea>
+          </div>
         </div>
-        <div class="px-6 py-4 border-t border-white/10 flex justify-end gap-2 bg-black/10">
+        <div class="px-6 py-4 border-t border-white/10 flex justify-end gap-2 bg-black/10 no-print">
           <button type="button" class="px-4 py-2 border border-white/15 rounded text-xs font-bold text-white/80 hover:bg-white/5 transition-all cursor-pointer" onclick="closeModal('modal-add-payment')">CANCEL</button>
           <button type="submit" class="px-4 py-2 btn-primary text-white font-bold rounded text-xs transition-colors cursor-pointer">LOG TRANSACTION</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CREATE FEE INVOICE MODAL -->
+  <div id="modal-add-fee" class="modal-overlay">
+    <div class="glass modal-box w-full max-w-md overflow-hidden relative shadow-[0_0_50px_rgba(0,0,0,0.5)] border border-white/15 animate-fade" tabindex="-1">
+      <div class="px-6 py-4 border-b border-white/10 flex justify-between items-center">
+        <h3 class="font-bold text-white text-lg font-headings">Create Fee Invoice</h3>
+        <button class="text-white/45 hover:text-red-500 text-2xl font-bold cursor-pointer font-extrabold" onclick="closeModal('modal-add-fee')">&times;</button>
+      </div>
+      <form id="fee-form" onsubmit="saveFeeForm(event)" novalidate class="space-y-4">
+        <div class="p-6 space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-white/50 uppercase mb-1">Student Account</label>
+            <select id="fee-student" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none">
+              <!-- Dynamically populated -->
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-white/50 uppercase mb-1">Fee Type</label>
+            <select id="fee-type" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none">
+              <option value="Tuition">Tuition</option>
+              <option value="Exam">Exam</option>
+              <option value="Library">Library</option>
+              <option value="Activity">Activity</option>
+              <option value="Transport">Transport</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-white/50 uppercase mb-1">Amount Due ($)</label>
+            <input type="number" id="fee-amount" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" min="1" required>
+            <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Amount due must be positive.</div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-white/50 uppercase mb-1">Due Date</label>
+            <input type="date" id="fee-due-date" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" required>
+            <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Due Date is required.</div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-white/50 uppercase mb-1">Academic Year</label>
+            <input type="text" id="fee-academic-year" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" placeholder="e.g. 2025-2026" required>
+            <div class="text-[10px] text-red-500 font-bold mt-1 form-error-msg hidden">Academic Year is required.</div>
+          </div>
+        </div>
+        <div class="px-6 py-4 border-t border-white/10 flex justify-end gap-2 bg-black/10">
+          <button type="button" class="px-4 py-2 border border-white/15 rounded text-xs font-bold text-white/80 hover:bg-white/5 transition-all cursor-pointer" onclick="closeModal('modal-add-fee')">CANCEL</button>
+          <button type="submit" class="px-4 py-2 btn-primary text-white font-bold rounded text-xs transition-colors cursor-pointer">CREATE INVOICE</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PRINTABLE RECEIPT POPUP MODAL -->
+  <div id="modal-print-receipt" class="modal-overlay">
+    <div class="glass modal-box w-full max-w-md overflow-hidden relative shadow-[0_0_50px_rgba(0,0,0,0.5)] border border-white/15 text-left animate-fade" tabindex="-1">
+      <div class="px-6 py-4 border-b border-white/10 flex justify-between items-center no-print">
+        <h3 class="font-bold text-white text-lg font-headings">Payment Receipt</h3>
+        <button class="text-white/45 hover:text-red-500 text-2xl font-bold cursor-pointer font-extrabold" onclick="closeModal('modal-print-receipt')">&times;</button>
+      </div>
+      <div class="p-6 bg-white text-black font-mono text-xs rounded-b shadow-inner leading-relaxed" id="printable-receipt-content">
+        <!-- Receipt Content Injected Dynamically -->
+      </div>
+      <div class="px-6 py-4 border-t border-white/10 flex justify-end gap-2 bg-black/10 no-print">
+        <button type="button" class="px-4 py-2 border border-white/15 rounded text-xs font-bold text-white/80 hover:bg-white/5 transition-all cursor-pointer" onclick="closeModal('modal-print-receipt')">CLOSE</button>
+        <button type="button" class="px-4 py-2 btn-primary text-white font-bold rounded text-xs transition-colors cursor-pointer" onclick="printReceiptContents()"><i class="fa-solid fa-print mr-1"></i> PRINT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT ATTENDANCE MODAL -->
+  <div id="modal-edit-attendance" class="modal-overlay">
+    <div class="glass modal-box w-full max-w-sm overflow-hidden relative shadow-[0_0_50px_rgba(0,0,0,0.5)] border border-white/15" tabindex="-1">
+      <div class="px-6 py-4 border-b border-white/10 flex justify-between items-center">
+        <h3 class="font-bold text-white text-lg font-headings">Edit Attendance Mark</h3>
+        <button class="text-white/45 hover:text-red-500 text-2xl font-bold cursor-pointer" onclick="closeModal('modal-edit-attendance')">&times;</button>
+      </div>
+      <form id="edit-attendance-form" onsubmit="saveEditAttendanceForm(event)" class="space-y-4">
+        <input type="hidden" id="att-edit-id">
+        <div class="p-6 space-y-4 text-left">
+          <div>
+            <label class="block text-xs font-bold text-white/50 uppercase mb-1">Student</label>
+            <input type="text" id="att-edit-student" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" readonly>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-white/50 uppercase mb-1">Date & Subject</label>
+            <input type="text" id="att-edit-date-sub" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none font-mono" readonly>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-white/50 uppercase mb-1">Attendance Status</label>
+            <select id="att-edit-status" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none">
+              <option value="present">✅ Present</option>
+              <option value="absent">❌ Absent</option>
+              <option value="late">🕐 Late</option>
+              <option value="excused">🏥 Excused</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-white/50 uppercase mb-1">Reason / Note</label>
+            <input type="text" id="att-edit-note" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none" placeholder="Reason for absence or delay...">
+          </div>
+        </div>
+        <div class="px-6 py-4 border-t border-white/10 flex justify-end gap-2 bg-black/10">
+          <button type="button" class="px-4 py-2 border border-white/15 rounded text-xs font-bold text-white/80 hover:bg-white/5 transition-all cursor-pointer" onclick="closeModal('modal-edit-attendance')">CANCEL</button>
+          <button type="submit" class="px-4 py-2 btn-primary text-white font-bold rounded text-xs transition-colors cursor-pointer">UPDATE MARK</button>
         </div>
       </form>
     </div>
@@ -1985,7 +2364,7 @@
           </div>
           <div>
             <label class="block text-xs font-bold text-white/50 uppercase mb-1">Subject</label>
-            <select id="tt-subject" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none">
+            <select id="tt-subject" onchange="filterTimetableTeachersBySubject()" class="glass-input w-full p-2.5 rounded text-sm focus:outline-none">
               <option value="Mathematics">Mathematics</option>
               <option value="English">English</option>
               <option value="Science">Science</option>
@@ -2036,6 +2415,19 @@
       </div>
       <div class="px-6 py-4 border-t border-white/10 flex justify-end bg-black/10">
         <button class="px-4 py-2 btn-primary text-white font-bold rounded text-xs transition-colors cursor-pointer" onclick="closeModal('modal-class-roster')">CLOSE ROSTER</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- iOS STYLE CONFIRMATION BOTTOM SHEET -->
+  <div id="delete-confirmation-sheet" class="fixed inset-x-0 bottom-0 z-[9999] p-4 translate-y-full transition-transform duration-300 pointer-events-none flex justify-center no-print">
+    <div class="glass w-full max-w-sm p-5 shadow-[0_-10px_40px_rgba(0,0,0,0.5)] border border-white/15 text-center pointer-events-auto flex flex-col items-center">
+      <i class="fa-solid fa-triangle-exclamation text-[#ff4f4f] text-3xl mb-2 animate-bounce"></i>
+      <h4 class="font-headings text-sm font-bold text-white mb-1">Confirm Deletion</h4>
+      <p id="delete-confirmation-msg" class="text-xs text-white/70 mb-5 leading-relaxed">Are you sure you want to delete this record?</p>
+      <div class="flex gap-3 w-full font-bold text-xs">
+        <button class="flex-grow py-2.5 border border-white/15 hover:bg-white/5 rounded text-white/80 transition-colors uppercase font-headings cursor-pointer" onclick="closeConfirmSheet()">Cancel</button>
+        <button id="delete-confirm-btn" class="flex-grow py-2.5 bg-red-600 hover:bg-red-700 text-white rounded transition-colors uppercase font-headings cursor-pointer">Delete</button>
       </div>
     </div>
   </div>

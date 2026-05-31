@@ -3,39 +3,39 @@
    ========================================================================== */
 const SEEDS = {
   teachers: [
-    { id: 'TCH001', name: 'Mr. Hassan Ahmed', subject: 'Mathematics', qualification: 'PhD in Math', phone: '528630', email: 'teacher@abaarso.edu', joiningDate: '2022-09-01', experience: '8 Years', status: 'Active' },
-    { id: 'TCH002', name: 'Mariam Muse', subject: 'English', qualification: 'MA in Applied Linguistics', phone: '528631', email: 'mariam@abaarsotechuniversity.org', joiningDate: '2023-01-15', experience: '5 Years', status: 'Active' },
-    { id: 'TCH003', name: 'Mohamed Duale', subject: 'Science', qualification: 'MSc in Physics', phone: '528632', email: 'm.duale@abaarsotechuniversity.org', joiningDate: '2020-08-10', experience: '12 Years', status: 'Active' },
-    { id: 'TCH004', name: 'Mustafe Gedi', subject: 'Somali', qualification: 'BA in Somali Literature', phone: '528633', email: 'gedi@abaarsotechuniversity.org', joiningDate: '2019-10-01', experience: '15 Years', status: 'Active' },
-    { id: 'TCH005', name: 'Sarah Jenkins', subject: 'History', qualification: 'BA in World History', phone: '528634', email: 'sarah.j@abaarsotechuniversity.org', joiningDate: '2024-02-18', experience: '3 Years', status: 'On Leave' },
-    { id: 'TCH006', name: 'Ayan Elmi', subject: 'Art', qualification: 'MA in Fine Arts', phone: '528635', email: 'ayan@abaarsotechuniversity.org', joiningDate: '2021-05-12', experience: '6 Years', status: 'Active' }
+    { id: 'TCH001', name: 'Mr. Hassan Ahmed', subject: 'Mathematics', subjects: ['Mathematics'], classes: ['Grade 10-A'], qualification: 'PhD in Math', phone: '528630', email: 'teacher@abaarso.edu', joiningDate: '2022-09-01', experience: '8 Years', salary: 3500, status: 'Active' },
+    { id: 'TCH002', name: 'Mariam Muse', subject: 'English', subjects: ['English'], classes: ['Grade 10-B'], qualification: 'MA in Applied Linguistics', phone: '528631', email: 'mariam@abaarsotechuniversity.org', joiningDate: '2023-01-15', experience: '5 Years', salary: 2800, status: 'Active' },
+    { id: 'TCH003', name: 'Mohamed Duale', subject: 'Science', subjects: ['Science'], classes: ['Grade 11-A'], qualification: 'MSc in Physics', phone: '528632', email: 'm.duale@abaarsotechuniversity.org', joiningDate: '2020-08-10', experience: '12 Years', salary: 4000, status: 'Active' },
+    { id: 'TCH004', name: 'Mustafe Gedi', subject: 'Somali', subjects: ['Somali'], classes: ['Grade 11-B'], qualification: 'BA in Somali Literature', phone: '528633', email: 'gedi@abaarsotechuniversity.org', joiningDate: '2019-10-01', experience: '15 Years', salary: 2500, status: 'Active' },
+    { id: 'TCH005', name: 'Sarah Jenkins', subject: 'History', subjects: ['History'], classes: ['Grade 12-A'], qualification: 'BA in World History', phone: '528634', email: 'sarah.j@abaarsotechuniversity.org', joiningDate: '2024-02-18', experience: '3 Years', salary: 2200, status: 'On Leave' },
+    { id: 'TCH006', name: 'Ayan Elmi', subject: 'Art', subjects: ['Art'], classes: [], qualification: 'MA in Fine Arts', phone: '528635', email: 'ayan@abaarsotechuniversity.org', joiningDate: '2021-05-12', experience: '6 Years', salary: 2300, status: 'Active' }
   ],
   classes: [
-    { id: 'CLS001', name: 'Grade 10-A', teacherId: 'TCH001', room: 'Room 204' },
-    { id: 'CLS002', name: 'Grade 10-B', teacherId: 'TCH002', room: 'Room 205' },
-    { id: 'CLS003', name: 'Grade 11-A', teacherId: 'TCH003', room: 'Science Lab 1' },
-    { id: 'CLS004', name: 'Grade 11-B', teacherId: 'TCH004', room: 'Room 102' },
-    { id: 'CLS005', name: 'Grade 12-A', teacherId: 'TCH005', room: 'Main Lecture Hall' }
+    { id: 'CLS001', name: 'Grade 10-A', gradeLevel: '10', teacherId: 'TCH001', room: 'Room 204', maxStudents: 30, schedule: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'] },
+    { id: 'CLS002', name: 'Grade 10-B', gradeLevel: '10', teacherId: 'TCH002', room: 'Room 205', maxStudents: 30, schedule: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday'] },
+    { id: 'CLS003', name: 'Grade 11-A', gradeLevel: '11', teacherId: 'TCH003', room: 'Science Lab 1', maxStudents: 25, schedule: ['Saturday', 'Sunday', 'Monday', 'Wednesday', 'Thursday'] },
+    { id: 'CLS004', name: 'Grade 11-B', gradeLevel: '11', teacherId: 'TCH004', room: 'Room 102', maxStudents: 25, schedule: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'] },
+    { id: 'CLS005', name: 'Grade 12-A', gradeLevel: '12', teacherId: 'TCH005', room: 'Main Lecture Hall', maxStudents: 30, schedule: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday'] }
   ],
   students: [
-    { id: 'STU001', name: 'Mohamed Ali', age: 16, gender: 'Male', class: 'Grade 10-A', parentName: 'Ali Mohamed', phone: '511223', address: '26 June District, Hargeisa', status: 'Active' },
-    { id: 'STU002', name: 'Faduma Omer', age: 15, gender: 'Female', class: 'Grade 10-A', parentName: 'Omer Dahir', phone: '511224', address: 'Shaab Area, Hargeisa', status: 'Active' },
-    { id: 'STU003', name: 'Hamza Yusuf', age: 16, gender: 'Male', class: 'Grade 10-B', parentName: 'Yusuf Elmi', phone: '511225', address: 'Koodbuur, Hargeisa', status: 'Active' },
-    { id: 'STU004', name: 'Yasmin Warsame', age: 17, gender: 'Female', class: 'Grade 11-A', parentName: 'Warsame Abdi', phone: '511226', address: 'Jigjiga Yar, Hargeisa', status: 'Active' },
-    { id: 'STU005', name: 'Barkhad Barre', age: 18, gender: 'Male', class: 'Grade 12-A', parentName: 'Barre Hassan', phone: '511227', address: 'Sinay, Hargeisa', status: 'Active' },
-    { id: 'STU006', name: 'Hodan Kahin', age: 15, gender: 'Female', class: 'Grade 10-B', parentName: 'Kahin Farah', phone: '511228', address: 'Goljano, Hargeisa', status: 'Active' },
-    { id: 'STU007', name: 'Zakarie Mohamed', age: 17, gender: 'Male', class: 'Grade 11-B', parentName: 'Mohamed Duale', phone: '511229', address: 'Masalaha, Hargeisa', status: 'Active' },
-    { id: 'STU008', name: 'Nasteha Guleid', age: 16, gender: 'Female', class: 'Grade 11-A', parentName: 'Guleid Haddi', phone: '511230', address: 'Macalin Harun, Hargeisa', status: 'Active' },
-    { id: 'STU009', name: 'Khadar Said', age: 17, gender: 'Male', class: 'Grade 11-B', parentName: 'Said Ahmed', phone: '511231', address: 'Mohamoud Haybe, Hargeisa', status: 'Active' },
-    { id: 'STU010', name: 'Hawa Liban', age: 18, gender: 'Female', class: 'Grade 12-A', parentName: 'Liban Artan', phone: '511232', address: 'Pepsi District, Hargeisa', status: 'Active' },
-    { id: 'STU011', name: 'Sulieman Jama', age: 16, gender: 'Male', class: 'Grade 10-A', parentName: 'Jama Ali', phone: '511233', address: 'Stadium Area, Hargeisa', status: 'Active' },
-    { id: 'STU012', name: 'Muna Gele', age: 17, gender: 'Female', class: 'Grade 12-A', parentName: 'Gele Roble', phone: '511234', address: 'Airport District, Hargeisa', status: 'Active' }
+    { id: 'STU001', name: 'Mohamed Ali', age: 16, dob: '2010-05-14', gender: 'Male', class: 'Grade 10-A', parentName: 'Ali Mohamed', phone: '511223', address: '26 June District, Hargeisa', enrollmentDate: '2025-09-01', photo: '', status: 'Active' },
+    { id: 'STU002', name: 'Faduma Omer', age: 15, dob: '2011-02-18', gender: 'Female', class: 'Grade 10-A', parentName: 'Omer Dahir', phone: '511224', address: 'Shaab Area, Hargeisa', enrollmentDate: '2025-09-01', photo: '', status: 'Active' },
+    { id: 'STU003', name: 'Hamza Yusuf', age: 16, dob: '2010-08-22', gender: 'Male', class: 'Grade 10-B', parentName: 'Yusuf Elmi', phone: '511225', address: 'Koodbuur, Hargeisa', enrollmentDate: '2025-09-01', photo: '', status: 'Active' },
+    { id: 'STU004', name: 'Yasmin Warsame', age: 17, dob: '2009-11-04', gender: 'Female', class: 'Grade 11-A', parentName: 'Warsame Abdi', phone: '511226', address: 'Jigjiga Yar, Hargeisa', enrollmentDate: '2024-09-01', photo: '', status: 'Active' },
+    { id: 'STU005', name: 'Barkhad Barre', age: 18, dob: '2008-04-30', gender: 'Male', class: 'Grade 12-A', parentName: 'Barre Hassan', phone: '511227', address: 'Sinay, Hargeisa', enrollmentDate: '2023-09-01', photo: '', status: 'Active' },
+    { id: 'STU006', name: 'Hodan Kahin', age: 15, dob: '2011-07-12', gender: 'Female', class: 'Grade 10-B', parentName: 'Kahin Farah', phone: '511228', address: 'Goljano, Hargeisa', enrollmentDate: '2025-09-01', photo: '', status: 'Active' },
+    { id: 'STU007', name: 'Zakarie Mohamed', age: 17, dob: '2009-03-25', gender: 'Male', class: 'Grade 11-B', parentName: 'Mohamed Duale', phone: '511229', address: 'Masalaha, Hargeisa', enrollmentDate: '2024-09-01', photo: '', status: 'Active' },
+    { id: 'STU008', name: 'Nasteha Guleid', age: 16, dob: '2010-09-15', gender: 'Female', class: 'Grade 11-A', parentName: 'Guleid Haddi', phone: '511230', address: 'Macalin Harun, Hargeisa', enrollmentDate: '2024-09-01', photo: '', status: 'Active' },
+    { id: 'STU009', name: 'Khadar Said', age: 17, dob: '2009-12-01', gender: 'Male', class: 'Grade 11-B', parentName: 'Said Ahmed', phone: '511231', address: 'Mohamoud Haybe, Hargeisa', enrollmentDate: '2024-09-01', photo: '', status: 'Active' },
+    { id: 'STU010', name: 'Hawa Liban', age: 18, dob: '2008-01-20', gender: 'Female', class: 'Grade 12-A', parentName: 'Liban Artan', phone: '511232', address: 'Pepsi District, Hargeisa', enrollmentDate: '2023-09-01', photo: '', status: 'Active' },
+    { id: 'STU011', name: 'Sulieman Jama', age: 16, dob: '2010-06-08', gender: 'Male', class: 'Grade 10-A', parentName: 'Jama Ali', phone: '511233', address: 'Stadium Area, Hargeisa', enrollmentDate: '2025-09-01', photo: '', status: 'Active' },
+    { id: 'STU012', name: 'Muna Gele', age: 17, dob: '2009-05-19', gender: 'Female', class: 'Grade 12-A', parentName: 'Gele Roble', phone: '511234', address: 'Airport District, Hargeisa', enrollmentDate: '2023-09-01', photo: '', status: 'Active' }
   ],
   exams: [
-    { id: 'EX001', subject: 'Mathematics', date: '2026-06-15', time: '09:00 AM', room: 'Main Lecture Hall' },
-    { id: 'EX002', subject: 'English', date: '2026-06-16', time: '09:00 AM', room: 'Room 204 & 205' },
-    { id: 'EX003', subject: 'Science', date: '2026-06-17', time: '11:00 AM', room: 'Science Lab 1' },
-    { id: 'EX004', subject: 'Somali', date: '2026-06-18', time: '09:00 AM', room: 'Main Hall' }
+    { id: 'EX001', title: 'Mathematics Midterm', subject: 'Mathematics', class: 'Grade 10-A', date: '2026-06-15', time: '09:00 AM', duration: 90, room: 'Main Lecture Hall', totalMarks: 100, passingMarks: 60 },
+    { id: 'EX002', title: 'English Grammar Final', subject: 'English', class: 'Grade 10-A', date: '2026-06-16', time: '09:00 AM', duration: 120, room: 'Room 204 & 205', totalMarks: 100, passingMarks: 50 },
+    { id: 'EX003', title: 'Physics Theory', subject: 'Science', class: 'Grade 11-A', date: '2026-06-17', time: '11:00 AM', duration: 90, room: 'Science Lab 1', totalMarks: 100, passingMarks: 60 },
+    { id: 'EX004', title: 'Somali Poetry Final', subject: 'Somali', class: 'Grade 11-B', date: '2026-06-18', time: '09:00 AM', duration: 60, room: 'Main Hall', totalMarks: 50, passingMarks: 25 }
   ],
   results: [
     { id: 'RES001', studentId: 'STU001', subject: 'Mathematics', score: 92 },
@@ -47,30 +47,16 @@ const SEEDS = {
     { id: 'RES007', studentId: 'STU004', subject: 'Science', score: 98 },
     { id: 'RES008', studentId: 'STU005', subject: 'Mathematics', score: 45 }
   ],
-  fees: [
-    { studentId: 'STU001', amountDue: 1500, amountPaid: 1350 },
-    { studentId: 'STU002', amountDue: 1500, amountPaid: 1000 },
-    { studentId: 'STU003', amountDue: 1500, amountPaid: 500 },
-    { studentId: 'STU004', amountDue: 1500, amountPaid: 1500 },
-    { studentId: 'STU005', amountDue: 1500, amountPaid: 0 },
-    { studentId: 'STU006', amountDue: 1500, amountPaid: 1200 },
-    { studentId: 'STU007', amountDue: 1500, amountPaid: 300 },
-    { studentId: 'STU008', amountDue: 1500, amountPaid: 1500 },
-    { studentId: 'STU009', amountDue: 1500, amountPaid: 1500 },
-    { studentId: 'STU010', amountDue: 1500, amountPaid: 0 },
-    { studentId: 'STU011', amountDue: 1500, amountPaid: 1500 },
-    { studentId: 'STU012', amountDue: 1500, amountPaid: 800 }
-  ],
   announcements: [
-    { id: 'ANN001', title: 'End of Term Examinations Schedule', date: '2026-05-28', category: 'Academic', message: 'The end-of-term academic schedules have been posted on the central portal. Testing begins June 15th, 2026. Please check your rooms and timings.', pinned: true },
-    { id: 'ANN002', title: 'Annual Somali Cultural Festival', date: '2026-05-25', category: 'Event', message: 'Join us for our yearly Cultural Celebration on June 5th, 2026. Traditional dances, poetry, and displays of Somaliland history will take place in the main quadrangle.', pinned: false },
-    { id: 'ANN003', title: 'New Science Laboratory Inauguration', date: '2026-05-20', category: 'General', message: 'We are thrilled to unveil our fully upgraded chemistry and physics modules in Lab 1. Modern equipment facilitates experimental learning for Grades 11 and 12 starting Sunday.', pinned: false }
+    { id: 'ANN001', title: 'End of Term Examinations Schedule', date: '2026-05-28', category: 'Academic', message: 'The end-of-term academic schedules have been posted on the central portal. Testing begins June 15th, 2026. Please check your rooms and timings.', audience: 'All', pinned: true },
+    { id: 'ANN002', title: 'Annual Somali Cultural Festival', date: '2026-05-25', category: 'Event', message: 'Join us for our yearly Cultural Celebration on June 5th, 2026. Traditional dances, poetry, and displays of Somaliland history will take place in the main quadrangle.', audience: 'All', pinned: false },
+    { id: 'ANN003', title: 'New Science Laboratory Inauguration', date: '2026-05-20', category: 'General', message: 'We are thrilled to unveil our fully upgraded chemistry and physics modules in Lab 1. Modern equipment facilitates experimental learning for Grades 11 and 12 starting Sunday.', audience: 'Students', pinned: false }
   ],
   timetable: {
     'Grade 10-A': {
-      'Saturday': { '1': { subject: 'Mathematics', teacherId: 'TCH001' }, '2': { subject: 'Mathematics', teacherId: 'TCH001' }, '3': { subject: 'Somali', teacherId: 'TCH004' } },
-      'Sunday': { '1': { subject: 'English', teacherId: 'TCH002' }, '2': { subject: 'English', teacherId: 'TCH002' }, '4': { subject: 'Science', teacherId: 'TCH003' } },
-      'Monday': { '3': { subject: 'History', teacherId: 'TCH005' }, '5': { subject: 'Art', teacherId: 'TCH006' } }
+      'Saturday': { '1': { subject: 'Mathematics', teacherId: 'TCH001', room: 'Room 204' }, '2': { subject: 'Mathematics', teacherId: 'TCH001', room: 'Room 204' }, '3': { subject: 'Somali', teacherId: 'TCH004', room: 'Room 102' } },
+      'Sunday': { '1': { subject: 'English', teacherId: 'TCH002', room: 'Room 205' }, '2': { subject: 'English', teacherId: 'TCH002', room: 'Room 205' }, '4': { subject: 'Science', teacherId: 'TCH003', room: 'Science Lab 1' } },
+      'Monday': { '3': { subject: 'History', teacherId: 'TCH005', room: 'Main Lecture Hall' }, '5': { subject: 'Art', teacherId: 'TCH006', room: 'Room 204' } }
     }
   },
   settings: {
@@ -95,11 +81,81 @@ let classes = JSON.parse(localStorage.getItem('classes')) || [...SEEDS.classes];
 let students = JSON.parse(localStorage.getItem('students')) || [...SEEDS.students];
 let exams = JSON.parse(localStorage.getItem('exams')) || [...SEEDS.exams];
 let results = JSON.parse(localStorage.getItem('results')) || [...SEEDS.results];
-let fees = JSON.parse(localStorage.getItem('fees')) || [...SEEDS.fees];
 let announcements = JSON.parse(localStorage.getItem('announcements')) || [...SEEDS.announcements];
 let timetable = JSON.parse(localStorage.getItem('timetable')) || {...SEEDS.timetable};
 let settings = JSON.parse(localStorage.getItem('settings')) || {...SEEDS.settings};
 let users = JSON.parse(localStorage.getItem('users')) || [...DEFAULT_USERS];
+
+// Fees Restructuring & Initial Seeding
+let feeRecords = JSON.parse(localStorage.getItem('feeRecords')) || [];
+let paymentsList = JSON.parse(localStorage.getItem('paymentsList')) || [];
+
+if (feeRecords.length === 0) {
+  // If old flat database structure exists in localStorage, migrate it!
+  const legacyFees = JSON.parse(localStorage.getItem('fees'));
+  const targetSeeds = legacyFees || [
+    { studentId: 'STU001', amountDue: 1500, amountPaid: 1350 },
+    { studentId: 'STU002', amountDue: 1500, amountPaid: 1000 },
+    { studentId: 'STU003', amountDue: 1500, amountPaid: 500 },
+    { studentId: 'STU004', amountDue: 1500, amountPaid: 1500 },
+    { studentId: 'STU005', amountDue: 1500, amountPaid: 0 },
+    { studentId: 'STU006', amountDue: 1500, amountPaid: 1200 },
+    { studentId: 'STU007', amountDue: 1500, amountPaid: 300 },
+    { studentId: 'STU008', amountDue: 1500, amountPaid: 1500 },
+    { studentId: 'STU009', amountDue: 1500, amountPaid: 1500 },
+    { studentId: 'STU010', amountDue: 1500, amountPaid: 0 },
+    { studentId: 'STU011', amountDue: 1500, amountPaid: 1500 },
+    { studentId: 'STU012', amountDue: 1500, amountPaid: 800 }
+  ];
+
+  targetSeeds.forEach((lf, idx) => {
+    // Split flat fee balance into Tuition ($1000) and Library ($500)
+    const tId = lf.studentId;
+    const paidVal = lf.amountPaid;
+    
+    const tPaid = Math.min(paidVal, 1000);
+    const lPaid = Math.max(0, paidVal - 1000);
+    
+    const f1Id = `FEE-${tId}-TUI`;
+    const f2Id = `FEE-${tId}-LIB`;
+
+    feeRecords.push({ id: f1Id, studentId: tId, feeType: 'Tuition', amountDue: 1000, dueDate: '2026-06-01', academicYear: '2025-2026', status: tPaid === 1000 ? 'Paid' : (tPaid > 0 ? 'Pending' : 'Overdue') });
+    feeRecords.push({ id: f2Id, studentId: tId, feeType: 'Library', amountDue: 500, dueDate: '2026-06-10', academicYear: '2025-2026', status: lPaid === 500 ? 'Paid' : (lPaid > 0 ? 'Pending' : 'Overdue') });
+
+    if (tPaid > 0) {
+      paymentsList.push({ receiptNo: `RCP-${idx + 1}01`, studentId: tId, feeRecordId: f1Id, amountPaid: tPaid, date: '2026-05-10', method: 'Cash', notes: 'Legacy Migration Tuition Fee' });
+    }
+    if (lPaid > 0) {
+      paymentsList.push({ receiptNo: `RCP-${idx + 1}02`, studentId: tId, feeRecordId: f2Id, amountPaid: lPaid, date: '2026-05-15', method: 'Bank', notes: 'Legacy Migration Library Fee' });
+    }
+  });
+
+  localStorage.setItem('feeRecords', JSON.stringify(feeRecords));
+  localStorage.setItem('paymentsList', JSON.stringify(paymentsList));
+}
+
+// Flat fees view computed dynamically for backwards compatibility
+let fees = [];
+function syncFeesSummaryList() {
+  const summary = {};
+  students.forEach(s => {
+    summary[s.id] = { studentId: s.id, amountDue: 0, amountPaid: 0 };
+  });
+  feeRecords.forEach(r => {
+    if (!summary[r.studentId]) {
+      summary[r.studentId] = { studentId: r.studentId, amountDue: 0, amountPaid: 0 };
+    }
+    summary[r.studentId].amountDue += r.amountDue;
+  });
+  paymentsList.forEach(p => {
+    if (!summary[p.studentId]) {
+      summary[p.studentId] = { studentId: p.studentId, amountDue: 0, amountPaid: 0 };
+    }
+    summary[p.studentId].amountPaid += p.amountPaid;
+  });
+  fees = Object.values(summary);
+}
+syncFeesSummaryList();
 
 /* Seeding historical data generator for 30 school days back (skipping Fridays) */
 function generateMockAttendance() {
@@ -420,12 +476,8 @@ function showAdminSection(sectionId) {
     mainEl.querySelectorAll(':scope > section').forEach(sec => {
       if (sec.id === `admin-${sectionId}`) {
         sec.classList.remove('hidden');
-        sec.classList.remove('animate-section');
-        void sec.offsetWidth; // trigger reflow
-        sec.classList.add('animate-section');
       } else {
         sec.classList.add('hidden');
-        sec.classList.remove('animate-section');
       }
     });
   }
@@ -441,21 +493,6 @@ function showAdminSection(sectionId) {
       }
     });
   }
-
-  // Update active links in mobile tab bar
-  const tabbarEl = document.getElementById('admin-mobile-tabbar');
-  if (tabbarEl) {
-    tabbarEl.querySelectorAll('.mobile-tab-item').forEach(btn => {
-      if (btn.getAttribute('data-tab') === sectionId) {
-        btn.classList.add('active');
-      } else {
-        btn.classList.remove('active');
-      }
-    });
-  }
-
-  // Close sidebar drawer on mobile after navigation
-  closeSidebar();
 
   // Update page heading title in admin header navbar
   const currentLang = settings.language || 'en';
@@ -846,15 +883,114 @@ function showCalendarInfo(dateString) {
    ========================================================================== */
 let studentPage = 1;
 const studentLimit = 10;
+let selectedStudentsList = [];
+
+// Undo Buffer Memory
+let studentUndoBuffer = null;
+let feesUndoBuffer = null;
+let resultsUndoBuffer = null;
+let feeRecordsUndoBuffer = null;
+let paymentsUndoBuffer = null;
+let undoTimer = null;
+
+let currentDeleteAction = null;
+
+function showiOSConfirmSheet(message, confirmAction) {
+  const sheet = document.getElementById('delete-confirmation-sheet');
+  const msg = document.getElementById('delete-confirmation-msg');
+  const btn = document.getElementById('delete-confirm-btn');
+  
+  if (!sheet || !msg || !btn) {
+    if (confirm(message)) confirmAction();
+    return;
+  }
+  
+  msg.innerText = message;
+  btn.onclick = () => {
+    confirmAction();
+    closeConfirmSheet();
+  };
+  
+  sheet.classList.remove('translate-y-full');
+  sheet.classList.add('translate-y-0');
+}
+
+function closeConfirmSheet() {
+  const sheet = document.getElementById('delete-confirmation-sheet');
+  if (sheet) {
+    sheet.classList.add('translate-y-full');
+    sheet.classList.remove('translate-y-0');
+  }
+  currentDeleteAction = null;
+}
+
+function showUndoToast(msg) {
+  const container = document.getElementById('toast-container');
+  if (!container) return;
+  
+  const toast = document.createElement('div');
+  toast.className = 'toast toast-error px-4 py-3 rounded-lg flex items-center justify-between pointer-events-auto select-none';
+  toast.innerHTML = `
+    <div class="flex items-center gap-2">
+      <i class="fa-solid fa-trash-can text-red-400"></i>
+      <span class="text-xs font-bold text-white">${msg}</span>
+    </div>
+    <button id="undo-button-element" class="px-2.5 py-1 bg-white/10 hover:bg-white/20 border border-white/20 hover:border-white text-school-gold font-extrabold text-[10px] tracking-wider uppercase rounded transition-all cursor-pointer">Undo</button>
+  `;
+  container.appendChild(toast);
+  
+  const btn = toast.querySelector('#undo-button-element');
+  if (btn) {
+    btn.onclick = () => {
+      if (studentUndoBuffer) {
+        students.push(...studentUndoBuffer);
+        if (feeRecordsUndoBuffer) feeRecords.push(...feeRecordsUndoBuffer);
+        if (paymentsUndoBuffer) paymentsList.push(...paymentsUndoBuffer);
+        syncFeesSummaryList();
+        saveAllToLocalStorage();
+        renderStudents();
+        showToast("Action restored", "success");
+      }
+      clearTimeout(undoTimer);
+      toast.remove();
+      clearUndoBuffers();
+    };
+  }
+  
+  undoTimer = setTimeout(() => {
+    toast.remove();
+    clearUndoBuffers();
+  }, 5000);
+}
+
+function clearUndoBuffers() {
+  studentUndoBuffer = null;
+  feesUndoBuffer = null;
+  resultsUndoBuffer = null;
+  feeRecordsUndoBuffer = null;
+  paymentsUndoBuffer = null;
+}
 
 function renderStudents() {
-  const searchVal = document.getElementById('search-students').value.toLowerCase();
-  const filterClass = document.getElementById('filter-students-class').value;
+  const searchInput = document.getElementById('search-students');
+  const classFilter = document.getElementById('filter-students-class');
+  const genderFilter = document.getElementById('filter-students-gender');
+  const statusFilter = document.getElementById('filter-students-status');
+  const sortByInput = document.getElementById('sort-students-by');
+  const sortDirInput = document.getElementById('sort-students-dir');
   const tbody = document.getElementById('students-table-body');
+  
   if (!tbody) return;
   tbody.innerHTML = '';
-  
-  // Seed dropdown lists in student filter & student modals
+
+  const searchVal = searchInput ? searchInput.value.toLowerCase() : '';
+  const filterClass = classFilter ? classFilter.value : '';
+  const filterGender = genderFilter ? genderFilter.value : '';
+  const filterStatus = statusFilter ? statusFilter.value : '';
+  const sortBy = sortByInput ? sortByInput.value : 'name';
+  const sortDir = sortDirInput ? sortDirInput.value : 'asc';
+
+  // Seed dropdown lists
   const filterSelect = document.getElementById('filter-students-class');
   const modalClassSelect = document.getElementById('stud-class');
   
@@ -867,13 +1003,26 @@ function renderStudents() {
   
   if (filterSelect && filterSelect.children.length <= 1) filterSelect.innerHTML = dropdownOptions;
   if (modalClassSelect) modalClassSelect.innerHTML = modalOptions;
-  
-  if (filterSelect) filterSelect.value = filterClass;
+  if (filterSelect && filterClass) filterSelect.value = filterClass;
 
-  const filtered = students.filter(s => {
+  let filtered = students.filter(s => {
     const matchesSearch = s.name.toLowerCase().includes(searchVal) || s.id.toLowerCase().includes(searchVal);
     const matchesClass = filterClass === '' || s.class === filterClass;
-    return matchesSearch && matchesClass;
+    const matchesGender = filterGender === '' || s.gender === filterGender;
+    const matchesStatus = filterStatus === '' || (s.status || 'Active') === filterStatus;
+    return matchesSearch && matchesClass && matchesGender && matchesStatus;
+  });
+
+  // Sort list
+  filtered.sort((a, b) => {
+    let valA = a[sortBy] || '';
+    let valB = b[sortBy] || '';
+    if (typeof valA === 'string') valA = valA.toLowerCase();
+    if (typeof valB === 'string') valB = valB.toLowerCase();
+    
+    if (valA < valB) return sortDir === 'asc' ? -1 : 1;
+    if (valA > valB) return sortDir === 'asc' ? 1 : -1;
+    return 0;
   });
 
   const total = filtered.length;
@@ -887,20 +1036,31 @@ function renderStudents() {
   const pageData = filtered.slice(start, end);
 
   if (pageData.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="7" class="px-6 py-4 text-center text-sm text-white/50 italic">No student records found.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="8" class="px-6 py-4 text-center text-sm text-white/50 italic">No student records found.</td></tr>`;
   } else {
     pageData.forEach(s => {
+      const isChecked = selectedStudentsList.includes(s.id) ? 'checked' : '';
+      const fallbackInitials = s.name.split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
+      
       tbody.innerHTML += `
         <tr class="app-table-row border-b border-white/5 hover:bg-white/5 transition-colors duration-150">
-          <td class="px-6 py-4 text-xs font-bold text-school-cyan">${s.id}</td>
-          <td class="px-6 py-4 text-sm font-bold text-white">${s.name}</td>
+          <td class="px-4 py-4 text-center no-print">
+            <input type="checkbox" data-id="${s.id}" ${isChecked} onchange="handleStudentRowCheck(this)" class="student-row-checkbox w-4 h-4 rounded border-white/20 bg-transparent text-school-cyan focus:ring-school-cyan cursor-pointer">
+          </td>
+          <td class="px-6 py-4 text-xs font-bold text-school-cyan font-mono">${s.id}</td>
+          <td class="px-6 py-4 text-sm font-bold text-white flex items-center gap-2">
+            ${s.photo ? `<img src="${s.photo}" class="w-6 h-6 rounded-full border border-white/20 shrink-0">` : `<div class="w-6 h-6 rounded-full bg-school-cyan/20 text-school-cyan font-bold text-[10px] flex items-center justify-center shrink-0">${fallbackInitials}</div>`}
+            <span>${s.name}</span>
+          </td>
           <td class="px-6 py-4 text-xs text-white/80"><span class="px-2 py-0.5 rounded bg-white/5 text-school-gold border border-white/10 font-bold">${s.class}</span></td>
           <td class="px-6 py-4 text-xs text-white/60">${s.gender}</td>
-          <td class="px-6 py-4 text-xs text-white/60">${s.age}</td>
-          <td class="px-6 py-4 text-xs"><span class="px-2 py-0.5 rounded-full font-bold bg-green-955/60 text-green-400 border border-green-500/20">Active</span></td>
-          <td class="px-6 py-4 text-xs text-white/60 no-print flex gap-2">
+          <td class="px-6 py-4 text-xs text-white/70">${s.phone}</td>
+          <td class="px-6 py-4 text-xs">
+            <span class="px-2 py-0.5 rounded-full font-bold ${s.status === 'Suspended' ? 'bg-red-955/60 text-red-400 border border-red-500/20' : 'bg-green-955/60 text-green-400 border border-green-500/20'}">${s.status || 'Active'}</span>
+          </td>
+          <td class="px-6 py-4 text-xs text-white/60 no-print text-center">
             <button class="text-school-cyan hover:text-white transition-all text-xs font-bold" onclick="editStudent('${s.id}')"><i class="fa-solid fa-pen"></i></button>
-            <button class="text-red-400 hover:text-red-600 transition-all text-xs font-bold ml-2" onclick="deleteStudent('${s.id}')"><i class="fa-solid fa-trash"></i></button>
+            <button class="text-red-400 hover:text-red-600 transition-all text-xs font-bold ml-3" onclick="deleteStudent('${s.id}')"><i class="fa-solid fa-trash"></i></button>
           </td>
         </tr>
       `;
@@ -915,6 +1075,8 @@ function renderStudents() {
   const btnNext = document.getElementById('btn-students-next');
   if (btnPrev) btnPrev.disabled = studentPage === 1;
   if (btnNext) btnNext.disabled = studentPage === totalPages;
+  
+  updateBulkActionsStudentsBar();
 }
 
 function prevStudentsPage() {
@@ -925,18 +1087,113 @@ function prevStudentsPage() {
 }
 
 function nextStudentsPage() {
+  const searchVal = document.getElementById('search-students')?.value.toLowerCase() || '';
+  const filterClass = document.getElementById('filter-students-class')?.value || '';
+  const filterGender = document.getElementById('filter-students-gender')?.value || '';
+  const filterStatus = document.getElementById('filter-students-status')?.value || '';
+
   const filteredCount = students.filter(s => {
-    const searchVal = document.getElementById('search-students').value.toLowerCase();
-    const filterClass = document.getElementById('filter-students-class').value;
     const matchesSearch = s.name.toLowerCase().includes(searchVal) || s.id.toLowerCase().includes(searchVal);
     const matchesClass = filterClass === '' || s.class === filterClass;
-    return matchesSearch && matchesClass;
+    const matchesGender = filterGender === '' || s.gender === filterGender;
+    const matchesStatus = filterStatus === '' || (s.status || 'Active') === filterStatus;
+    return matchesSearch && matchesClass && matchesGender && matchesStatus;
   }).length;
   
   if (studentPage < Math.ceil(filteredCount / studentLimit)) {
     studentPage++;
     renderStudents();
   }
+}
+
+function handleStudentRowCheck(cb) {
+  const id = cb.getAttribute('data-id');
+  if (cb.checked) {
+    if (!selectedStudentsList.includes(id)) selectedStudentsList.push(id);
+  } else {
+    selectedStudentsList = selectedStudentsList.filter(x => x !== id);
+  }
+  updateBulkActionsStudentsBar();
+}
+
+function toggleSelectAllStudents(masterCb) {
+  const checkboxes = document.querySelectorAll('.student-row-checkbox');
+  checkboxes.forEach(cb => {
+    cb.checked = masterCb.checked;
+    const id = cb.getAttribute('data-id');
+    if (masterCb.checked) {
+      if (!selectedStudentsList.includes(id)) selectedStudentsList.push(id);
+    } else {
+      selectedStudentsList = selectedStudentsList.filter(x => x !== id);
+    }
+  });
+  updateBulkActionsStudentsBar();
+}
+
+function updateBulkActionsStudentsBar() {
+  const bar = document.getElementById('bulk-actions-students');
+  const countLabel = document.getElementById('selected-students-count');
+  const bulkClassSelect = document.getElementById('bulk-change-class-select');
+  
+  if (!bar || !countLabel) return;
+  
+  if (selectedStudentsList.length > 0) {
+    bar.classList.remove('hidden');
+    countLabel.innerText = selectedStudentsList.length;
+    
+    if (bulkClassSelect) {
+      let options = `<option value="">Move to Class...</option>`;
+      classes.forEach(c => {
+        options += `<option value="${c.name}">${c.name}</option>`;
+      });
+      bulkClassSelect.innerHTML = options;
+    }
+  } else {
+    bar.classList.add('hidden');
+    const master = document.getElementById('check-all-students');
+    if (master) master.checked = false;
+  }
+}
+
+function applyBulkChangeClass() {
+  const select = document.getElementById('bulk-change-class-select');
+  if (!select || !select.value) return;
+  const newClass = select.value;
+  
+  if (confirm(`Move the ${selectedStudentsList.length} selected students to class ${newClass}?`)) {
+    selectedStudentsList.forEach(id => {
+      const index = students.findIndex(s => s.id === id);
+      if (index > -1) {
+        students[index].class = newClass;
+      }
+    });
+    showToast(`Moved ${selectedStudentsList.length} students to ${newClass}`, "success");
+    selectedStudentsList = [];
+    saveAllToLocalStorage();
+    renderStudents();
+  } else {
+    select.value = '';
+  }
+}
+
+function applyBulkDeleteStudents() {
+  showiOSConfirmSheet(`Are you sure you want to delete these ${selectedStudentsList.length} selected students?`, () => {
+    // Stage Undo
+    studentUndoBuffer = students.filter(s => selectedStudentsList.includes(s.id));
+    feeRecordsUndoBuffer = feeRecords.filter(fr => selectedStudentsList.includes(fr.studentId));
+    paymentsUndoBuffer = paymentsList.filter(p => selectedStudentsList.includes(p.studentId));
+    
+    // Delete
+    students = students.filter(s => !selectedStudentsList.includes(s.id));
+    feeRecords = feeRecords.filter(fr => !selectedStudentsList.includes(fr.studentId));
+    paymentsList = paymentsList.filter(p => !selectedStudentsList.includes(p.studentId));
+    
+    syncFeesSummaryList();
+    selectedStudentsList = [];
+    saveAllToLocalStorage();
+    renderStudents();
+    showUndoToast("Selected students deleted.");
+  });
 }
 
 function saveStudentForm(event) {
@@ -946,27 +1203,40 @@ function saveStudentForm(event) {
 
   const id = document.getElementById('stud-edit-id').value;
   const name = document.getElementById('stud-name').value.trim();
-  const age = parseInt(document.getElementById('stud-age').value);
+  const dob = document.getElementById('stud-dob').value;
   const gender = document.getElementById('stud-gender').value;
   const cls = document.getElementById('stud-class').value;
   const parent = document.getElementById('stud-parent').value.trim();
   const phone = document.getElementById('stud-phone').value.trim();
+  const enrollmentDate = document.getElementById('stud-enroll').value || new Date().toISOString().slice(0,10);
   const address = document.getElementById('stud-address').value.trim();
+  const photo = document.getElementById('stud-photo').value.trim();
+
+  let age = 16;
+  if (dob) {
+    const birth = new Date(dob);
+    const now = new Date();
+    age = now.getFullYear() - birth.getFullYear();
+  }
 
   if (id) {
-    // Edit action
     const index = students.findIndex(s => s.id === id);
     if (index > -1) {
-      students[index] = { id, name, age, gender, class: cls, parentName: parent, phone, address, status: 'Active' };
+      students[index] = { id, name, age, dob, gender, class: cls, parentName: parent, phone, address, enrollmentDate, photo, status: students[index].status || 'Active' };
       showToast("Student profile updated successfully", "success");
     }
   } else {
-    // Add action
-    const nextId = 'STU' + String(students.length + 1).padStart(3, '0');
-    students.push({ id: nextId, name, age, gender, class: cls, parentName: parent, phone, address, status: 'Active' });
+    // ID auto-generation: STU + timestamp sliced to 6 digits
+    const nextId = 'STU' + String(Date.now()).slice(-6);
+    students.push({ id: nextId, name, age, dob, gender, class: cls, parentName: parent, phone, address, enrollmentDate, photo, status: 'Active' });
     
-    // Register initial blank balance inside accounts
-    fees.push({ studentId: nextId, amountDue: 1500, amountPaid: 0 });
+    // Seed initial invoices
+    const f1Id = `FEE-${nextId}-TUI`;
+    const f2Id = `FEE-${nextId}-LIB`;
+    feeRecords.push({ id: f1Id, studentId: nextId, feeType: 'Tuition', amountDue: 1000, dueDate: '2026-06-01', academicYear: '2025-2026', status: 'Pending' });
+    feeRecords.push({ id: f2Id, studentId: nextId, feeType: 'Library', amountDue: 500, dueDate: '2026-06-10', academicYear: '2025-2026', status: 'Pending' });
+    
+    syncFeesSummaryList();
     showToast("Student enrolled successfully", "success");
   }
 
@@ -981,52 +1251,123 @@ function editStudent(id) {
 
   document.getElementById('stud-edit-id').value = s.id;
   document.getElementById('stud-name').value = s.name;
-  document.getElementById('stud-age').value = s.age;
+  document.getElementById('stud-dob').value = s.dob || '2010-05-14';
   document.getElementById('stud-gender').value = s.gender;
   document.getElementById('stud-class').value = s.class;
   document.getElementById('stud-parent').value = s.parentName;
   document.getElementById('stud-phone').value = s.phone;
-  document.getElementById('stud-address').value = s.address;
+  document.getElementById('stud-enroll').value = s.enrollmentDate || '2025-09-01';
+  document.getElementById('stud-address').value = s.address || '';
+  document.getElementById('stud-photo').value = s.photo || '';
 
   document.getElementById('student-modal-title').innerText = "Edit Student Profile";
   openModal('modal-add-student');
 }
 
+function deleteStudent(id) {
+  const s = students.find(stud => stud.id === id);
+  if (!s) return;
+  
+  showiOSConfirmSheet(`Are you sure you want to delete student ${s.name}?`, () => {
+    studentUndoBuffer = [s];
+    feeRecordsUndoBuffer = feeRecords.filter(fr => fr.studentId === id);
+    paymentsUndoBuffer = paymentsList.filter(p => p.studentId === id);
+    
+    students = students.filter(stud => stud.id !== id);
+    feeRecords = feeRecords.filter(fr => fr.studentId !== id);
+    paymentsList = paymentsList.filter(p => p.studentId !== id);
+    
+    syncFeesSummaryList();
+    saveAllToLocalStorage();
+    renderStudents();
+    showUndoToast(`Student ${s.name} deleted.`);
+  });
+}
+
 /* ==========================================================================
    === TEACHERS DIR MODULES ===
    ========================================================================== */
+let teacherViewMode = 'grid';
+
+function toggleTeacherView(mode) {
+  teacherViewMode = mode;
+  const btnGrid = document.getElementById('btn-teach-view-grid');
+  const btnList = document.getElementById('btn-teach-view-list');
+  const gridDiv = document.getElementById('teachers-grid');
+  const tableDiv = document.getElementById('teachers-table-container');
+  
+  if (mode === 'grid') {
+    if (btnGrid) btnGrid.className = "px-2.5 py-1.5 rounded bg-school-cyan text-gray-950 uppercase tracking-wider transition-all";
+    if (btnList) btnList.className = "px-2.5 py-1.5 rounded text-white uppercase tracking-wider transition-all";
+    if (gridDiv) gridDiv.classList.remove('hidden');
+    if (tableDiv) tableDiv.classList.add('hidden');
+  } else {
+    if (btnGrid) btnGrid.className = "px-2.5 py-1.5 rounded text-white uppercase tracking-wider transition-all";
+    if (btnList) btnList.className = "px-2.5 py-1.5 rounded bg-school-cyan text-gray-950 uppercase tracking-wider transition-all";
+    if (gridDiv) gridDiv.classList.add('hidden');
+    if (tableDiv) tableDiv.classList.remove('hidden');
+  }
+  renderTeachers();
+}
+
 function renderTeachers() {
   const searchVal = document.getElementById('search-teachers').value.toLowerCase();
-  const container = document.getElementById('teachers-grid');
-  if (!container) return;
-  container.innerHTML = '';
+  
+  // Seed assigned classes checkboxes inside teacher modal if not already populated
+  const teachClassesCB = document.getElementById('teach-classes-checkboxes');
+  if (teachClassesCB) {
+    let cbHtml = '';
+    classes.forEach(c => {
+      cbHtml += `
+        <label class="flex items-center gap-2 text-xs text-white/80 cursor-pointer select-none">
+          <input type="checkbox" value="${c.name}" class="teach-class-cb rounded border-white/20 bg-transparent text-school-cyan focus:ring-school-cyan cursor-pointer"> ${c.name}
+        </label>
+      `;
+    });
+    teachClassesCB.innerHTML = cbHtml;
+  }
+
+  const gridContainer = document.getElementById('teachers-grid');
+  const tableBody = document.getElementById('teachers-table-body');
+  if (!gridContainer || !tableBody) return;
+  
+  gridContainer.innerHTML = '';
+  tableBody.innerHTML = '';
 
   const filtered = teachers.filter(t => {
-    return t.name.toLowerCase().includes(searchVal) || t.subject.toLowerCase().includes(searchVal);
+    const nameMatch = t.name.toLowerCase().includes(searchVal);
+    const subMatch = (t.subjects || [t.subject]).some(s => s.toLowerCase().includes(searchVal));
+    return nameMatch || subMatch;
   });
 
   if (filtered.length === 0) {
-    container.innerHTML = `<div class="col-span-full py-8 text-center text-sm text-white/50 italic">No teachers match search criteria.</div>`;
+    gridContainer.innerHTML = `<div class="col-span-full py-8 text-center text-sm text-white/50 italic">No teachers match search criteria.</div>`;
+    tableBody.innerHTML = `<tr><td colspan="8" class="px-6 py-6 text-center text-sm text-white/50 italic">No teachers match search criteria.</td></tr>`;
     return;
   }
 
   filtered.forEach(t => {
-    const initials = t.name.split(' ').map(n => n[0]).join('');
+    const initials = t.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
     const statusClass = t.status === 'Active' 
       ? 'bg-green-955/60 text-green-400 border border-green-500/20' 
       : 'bg-amber-955/60 text-amber-400 border border-amber-500/20';
 
-    container.innerHTML += `
+    const subsLabel = (t.subjects || [t.subject]).join(', ');
+    const clssLabel = (t.classes || []).length > 0 ? t.classes.join(', ') : 'None';
+
+    // 1. Grid card
+    gridContainer.innerHTML += `
       <div class="glass flex flex-col justify-between overflow-hidden shadow-xl card-hover-lift">
         <div class="p-5 flex flex-col items-center border-b border-white/5 bg-white/5">
           <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-school-red to-school-accent text-white flex items-center justify-center font-bold text-xl mb-3 border-2 border-school-gold shadow-[0_0_15px_rgba(0,212,255,0.2)]">${initials}</div>
-          <h3 class="font-bold text-white text-base font-headings">${t.name}</h3>
-          <p class="text-xs text-school-cyan font-bold uppercase tracking-widest mt-1">${t.subject}</p>
+          <h3 class="font-bold text-white text-base font-headings text-center">${t.name}</h3>
+          <p class="text-xs text-school-cyan font-bold uppercase tracking-widest mt-1 text-center">${subsLabel}</p>
         </div>
         <div class="p-5 text-xs space-y-2.5 flex-grow">
           <div class="flex justify-between border-b border-white/5 pb-2"><span class="text-white/50 font-semibold">Qualification</span><span class="font-bold text-white/90">${t.qualification}</span></div>
           <div class="flex justify-between border-b border-white/5 pb-2"><span class="text-white/50 font-semibold">Experience</span><span class="px-2 py-0.5 rounded bg-white/5 text-school-gold font-bold text-[10px]">${t.experience}</span></div>
-          <div class="flex justify-between border-b border-white/5 pb-2"><span class="text-white/50 font-semibold">Email</span><span class="font-bold text-white/80 select-all break-all">${t.email}</span></div>
+          <div class="flex justify-between border-b border-white/5 pb-2"><span class="text-white/50 font-semibold">Assigned Classes</span><span class="font-bold text-school-gold font-mono">${clssLabel}</span></div>
+          <div class="flex justify-between border-b border-white/5 pb-2"><span class="text-white/50 font-semibold">Salary</span><span class="font-bold text-green-400">$${(t.salary || 0).toLocaleString()}</span></div>
           <div class="flex justify-between border-b border-white/5 pb-2"><span class="text-white/50 font-semibold">Phone</span><span class="font-bold text-white/90">${t.phone}</span></div>
           <div class="flex justify-between pb-1"><span class="text-white/50 font-semibold">Status</span><span class="px-2 py-0.5 rounded font-bold ${statusClass}">${t.status}</span></div>
         </div>
@@ -1036,18 +1377,26 @@ function renderTeachers() {
         </div>
       </div>
     `;
-  });
-}
 
-function deleteStudent(id) {
-  if (confirm(`Are you sure you want to remove student ${id}? This will purge their ledger records.`)) {
-    students = students.filter(s => s.id !== id);
-    fees = fees.filter(f => f.studentId !== id);
-    results = results.filter(r => r.studentId !== id);
-    saveAllToLocalStorage();
-    renderStudents();
-    showToast("Student account deleted from database", "error");
-  }
+    // 2. Table row
+    tableBody.innerHTML += `
+      <tr class="app-table-row border-b border-white/5 hover:bg-white/5 transition-colors duration-150">
+        <td class="px-6 py-4 text-xs font-bold text-school-cyan font-mono">${t.id}</td>
+        <td class="px-6 py-4 text-sm font-bold text-white">${t.name}</td>
+        <td class="px-6 py-4 text-xs text-white/80">${subsLabel}</td>
+        <td class="px-6 py-4 text-xs text-white/70">${clssLabel}</td>
+        <td class="px-6 py-4 text-xs text-white/70">${t.phone}</td>
+        <td class="px-6 py-4 text-sm font-bold text-green-400">$${(t.salary || 0).toLocaleString()}</td>
+        <td class="px-6 py-4 text-xs">
+          <span class="px-2.5 py-0.5 rounded font-bold ${statusClass}">${t.status}</span>
+        </td>
+        <td class="px-6 py-4 text-xs text-white/60 no-print text-center">
+          <button class="text-school-cyan hover:text-white transition-all text-xs font-bold" onclick="editTeacher('${t.id}')"><i class="fa-solid fa-pen"></i></button>
+          <button class="text-red-400 hover:text-red-600 transition-all text-xs font-bold ml-3" onclick="deleteTeacher('${t.id}')"><i class="fa-solid fa-trash"></i></button>
+        </td>
+      </tr>
+    `;
+  });
 }
 
 function saveTeacherForm(event) {
@@ -1057,23 +1406,60 @@ function saveTeacherForm(event) {
 
   const id = document.getElementById('teach-edit-id').value;
   const name = document.getElementById('teach-name').value.trim();
-  const subject = document.getElementById('teach-subject').value;
   const qualification = document.getElementById('teach-qual').value.trim();
   const experience = document.getElementById('teach-exp').value.trim();
   const phone = document.getElementById('teach-phone').value.trim();
   const email = document.getElementById('teach-email').value.trim();
   const joiningDate = document.getElementById('teach-join').value;
   const status = document.getElementById('teach-status').value;
+  const salary = parseInt(document.getElementById('teach-salary').value) || 0;
+
+  const selectedSubjects = Array.from(document.querySelectorAll('.teach-subject-cb:checked')).map(cb => cb.value);
+  const selectedClasses = Array.from(document.querySelectorAll('.teach-class-cb:checked')).map(cb => cb.value);
+
+  const subError = document.getElementById('teach-subject-error-msg');
+  if (selectedSubjects.length === 0) {
+    if (subError) subError.classList.remove('hidden');
+    return;
+  } else {
+    if (subError) subError.classList.add('hidden');
+  }
 
   if (id) {
     const index = teachers.findIndex(t => t.id === id);
     if (index > -1) {
-      teachers[index] = { id, name, subject, qualification, experience, phone, email, joiningDate, status };
+      teachers[index] = { 
+        id, 
+        name, 
+        subject: selectedSubjects[0] || '', 
+        subjects: selectedSubjects, 
+        classes: selectedClasses, 
+        qualification, 
+        experience, 
+        phone, 
+        email, 
+        joiningDate, 
+        salary, 
+        status 
+      };
       showToast("Teacher profile updated", "success");
     }
   } else {
     const nextId = 'TCH' + String(teachers.length + 1).padStart(3, '0');
-    teachers.push({ id: nextId, name, subject, qualification, experience, phone, email, joiningDate, status });
+    teachers.push({ 
+      id: nextId, 
+      name, 
+      subject: selectedSubjects[0] || '', 
+      subjects: selectedSubjects, 
+      classes: selectedClasses, 
+      qualification, 
+      experience, 
+      phone, 
+      email, 
+      joiningDate, 
+      salary, 
+      status 
+    });
     showToast("Teacher registered successfully", "success");
   }
 
@@ -1083,30 +1469,53 @@ function saveTeacherForm(event) {
 }
 
 function editTeacher(id) {
+  // Reset checkboxes
+  document.querySelectorAll('.teach-subject-cb').forEach(cb => cb.checked = false);
+  document.querySelectorAll('.teach-class-cb').forEach(cb => cb.checked = false);
+
   const t = teachers.find(teach => teach.id === id);
   if (!t) return;
 
   document.getElementById('teach-edit-id').value = t.id;
   document.getElementById('teach-name').value = t.name;
-  document.getElementById('teach-subject').value = t.subject;
   document.getElementById('teach-qual').value = t.qualification;
   document.getElementById('teach-exp').value = t.experience || '3 Years';
   document.getElementById('teach-phone').value = t.phone;
   document.getElementById('teach-email').value = t.email;
   document.getElementById('teach-join').value = t.joiningDate;
   document.getElementById('teach-status').value = t.status;
+  document.getElementById('teach-salary').value = t.salary || 0;
+
+  const tSubs = t.subjects || [t.subject];
+  document.querySelectorAll('.teach-subject-cb').forEach(cb => {
+    if (tSubs.includes(cb.value)) cb.checked = true;
+  });
+
+  const tClss = t.classes || [];
+  document.querySelectorAll('.teach-class-cb').forEach(cb => {
+    if (tClss.includes(cb.value)) cb.checked = true;
+  });
 
   document.getElementById('teacher-modal-title').innerText = "Edit Teacher Profile";
   openModal('modal-add-teacher');
 }
 
 function deleteTeacher(id) {
-  if (confirm(`Remove teacher ${id} from database register?`)) {
-    teachers = teachers.filter(t => t.id !== id);
+  const t = teachers.find(teach => teach.id === id);
+  if (!t) return;
+
+  showiOSConfirmSheet(`Are you sure you want to delete teacher ${t.name}?`, () => {
+    // Cascading unassignment from classes
+    classes.forEach(c => {
+      if (c.teacherId === id) c.teacherId = '';
+    });
+    
+    teachers = teachers.filter(teach => teach.id !== id);
     saveAllToLocalStorage();
     renderTeachers();
-    showToast("Teacher record purged", "error");
-  }
+    renderClasses();
+    showToast(`Teacher ${t.name} removed`, "error");
+  });
 }
 
 /* ==========================================================================
@@ -1128,17 +1537,20 @@ function renderClasses() {
   classes.forEach(c => {
     const tutor = teachers.find(t => t.id === c.teacherId) || { name: 'Unassigned Tutor' };
     const studsInClass = students.filter(s => s.class === c.name).length;
+    const schedLabel = (c.schedule || []).map(day => day.slice(0, 3)).join(', ') || 'No Schedule';
 
     container.innerHTML += `
-      <div class="glass p-6 card-hover-lift flex flex-col justify-between shadow-xl relative">
+      <div class="glass p-6 card-hover-lift flex flex-col justify-between shadow-xl relative animate-fade">
         <div>
           <div class="flex justify-between items-center mb-4">
             <h3 class="font-bold text-white text-lg font-headings">${c.name}</h3>
-            <span class="px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-school-gold font-bold text-xs">${c.room}</span>
+            <span class="px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-school-gold font-bold text-xs font-mono">${c.room}</span>
           </div>
-          <div class="space-y-2 mb-6 text-xs">
-            <div class="flex justify-between"><span class="text-white/50 font-semibold">Assigned Tutor</span><span class="font-bold text-white">${tutor.name}</span></div>
-            <div class="flex justify-between"><span class="text-white/50 font-semibold">Enrolled Students</span><span class="px-2 py-0.5 bg-school-cyan/20 border border-school-cyan/35 text-school-cyan rounded font-bold text-[10px]">${studsInClass} Students</span></div>
+          <div class="space-y-2 mb-6 text-xs text-white/80">
+            <div class="flex justify-between border-b border-white/5 pb-1"><span class="text-white/50 font-semibold">Grade Level</span><span class="font-bold text-white">Grade ${c.gradeLevel || '10'}</span></div>
+            <div class="flex justify-between border-b border-white/5 pb-1"><span class="text-white/50 font-semibold">Assigned Tutor</span><span class="font-bold text-white">${tutor.name}</span></div>
+            <div class="flex justify-between border-b border-white/5 pb-1"><span class="text-white/50 font-semibold">Schedule</span><span class="font-bold text-school-gold font-mono">${schedLabel}</span></div>
+            <div class="flex justify-between"><span class="text-white/50 font-semibold">Capacity</span><span class="px-2 py-0.5 bg-school-cyan/20 border border-school-cyan/35 text-school-cyan rounded font-bold text-[10px]">${studsInClass} / ${c.maxStudents || 30} Students</span></div>
           </div>
         </div>
         
@@ -1161,18 +1573,22 @@ function saveClassForm(event) {
 
   const id = document.getElementById('cls-edit-id').value;
   const name = document.getElementById('cls-name').value.trim();
+  const gradeLevel = document.getElementById('cls-grade').value;
+  const maxStudents = parseInt(document.getElementById('cls-max').value) || 30;
   const teacherId = document.getElementById('cls-teacher').value;
   const room = document.getElementById('cls-room').value.trim();
+  
+  const schedule = Array.from(document.querySelectorAll('.cls-schedule-cb:checked')).map(cb => cb.value);
 
   if (id) {
     const index = classes.findIndex(c => c.id === id);
     if (index > -1) {
-      classes[index] = { id, name, teacherId, room };
+      classes[index] = { id, name, gradeLevel, teacherId, room, maxStudents, schedule };
       showToast("Class configurations updated", "success");
     }
   } else {
     const nextId = 'CLS' + String(classes.length + 1).padStart(3, '0');
-    classes.push({ id: nextId, name, teacherId, room });
+    classes.push({ id: nextId, name, gradeLevel, teacherId, room, maxStudents, schedule });
     showToast("Class block registered successfully", "success");
   }
 
@@ -1187,20 +1603,38 @@ function editClass(id) {
 
   document.getElementById('cls-edit-id').value = c.id;
   document.getElementById('cls-name').value = c.name;
+  document.getElementById('cls-grade').value = c.gradeLevel || '10';
+  document.getElementById('cls-max').value = c.maxStudents || 30;
   document.getElementById('cls-teacher').value = c.teacherId;
   document.getElementById('cls-room').value = c.room;
+
+  // Reset checkboxes
+  document.querySelectorAll('.cls-schedule-cb').forEach(cb => cb.checked = false);
+  const sched = c.schedule || [];
+  document.querySelectorAll('.cls-schedule-cb').forEach(cb => {
+    if (sched.includes(cb.value)) cb.checked = true;
+  });
 
   document.getElementById('class-modal-title').innerText = "Edit Class Profile";
   openModal('modal-add-class');
 }
 
 function deleteClass(id) {
-  if (confirm("Confirm removal of this class block? Registered students will remain active but will need re-routing.")) {
-    classes = classes.filter(c => c.id !== id);
+  const c = classes.find(cls => cls.id === id);
+  if (!c) return;
+
+  const activeStudentsCount = students.filter(s => s.class === c.name).length;
+  if (activeStudentsCount > 0) {
+    showToast(`Cannot delete class ${c.name} with ${activeStudentsCount} active enrolled students.`, "error");
+    return;
+  }
+
+  showiOSConfirmSheet(`Are you sure you want to remove class block ${c.name}?`, () => {
+    classes = classes.filter(cls => cls.id !== id);
     saveAllToLocalStorage();
     renderClasses();
-    showToast("Class section deleted", "error");
-  }
+    showToast(`Class section ${c.name} deleted`, "error");
+  });
 }
 
 function expandClass(className) {
@@ -1257,12 +1691,7 @@ function renderTimetable() {
   }
 
   // Seed teachers options in timetable edit modal
-  const cellTeacherSelect = document.getElementById('tt-teacher');
-  let teacherOptions = '<option value="Free">None (Free Study)</option>';
-  teachers.forEach(t => {
-    teacherOptions += `<option value="${t.id}">${t.name} (${t.subject})</option>`;
-  });
-  if (cellTeacherSelect) cellTeacherSelect.innerHTML = teacherOptions;
+  filterTimetableTeachersBySubject();
 
   TIMETABLE_DAYS.forEach(day => {
     let rowHtml = `<tr class="border-b border-white/5">
@@ -1273,10 +1702,18 @@ function renderTimetable() {
       
       if (cell && cell.subject !== 'Free') {
         const tObj = teachers.find(t => t.id === cell.teacherId) || { name: 'Free' };
+        
+        // Conflict check
+        const conflictClass = checkTimetableConflicts(selectedClass, day, period, cell.teacherId);
+        let warningBadge = '';
+        if (conflictClass) {
+          warningBadge = ` <span class="text-red-500 font-bold ml-1 animate-pulse" title="Warning: Teacher conflict with ${conflictClass}">⚠️</span>`;
+        }
+
         rowHtml += `
           <td class="border border-white/5 p-2 h-20 text-center align-top cursor-pointer hover:bg-white/5 transition-all duration-150" onclick="openTimetableCellEditor('${day}', ${period})">
             <div class="h-full flex flex-col justify-center rounded-xl p-2 subject-${cell.subject}">
-              <div class="text-[11px] font-extrabold uppercase tracking-wide leading-tight">${cell.subject}</div>
+              <div class="text-[11px] font-extrabold uppercase tracking-wide leading-tight">${cell.subject}${warningBadge}</div>
               <div class="text-[9px] opacity-75 font-semibold mt-1">${tObj.name.split(' ').slice(-1)[0]}</div>
             </div>
           </td>
@@ -1295,6 +1732,47 @@ function renderTimetable() {
   });
 }
 
+function checkTimetableConflicts(className, day, period, teacherId) {
+  if (!teacherId || teacherId === 'Free') return null;
+  let conflictClass = null;
+
+  Object.keys(timetable).forEach(cName => {
+    if (cName === className) return;
+    const cell = timetable[cName] && timetable[cName][day] && timetable[cName][day][period];
+    if (cell && cell.teacherId === teacherId && cell.subject !== 'Free') {
+      conflictClass = cName;
+    }
+  });
+  return conflictClass;
+}
+
+function filterTimetableTeachersBySubject() {
+  const subjectSelect = document.getElementById('tt-subject');
+  const teacherSelect = document.getElementById('tt-teacher');
+  if (!subjectSelect || !teacherSelect) return;
+
+  const selectedSubject = subjectSelect.value;
+  const pendingVal = teacherSelect.getAttribute('data-pending-val') || '';
+
+  let teacherOptions = '<option value="Free">None (Free Study)</option>';
+  
+  if (selectedSubject !== 'Free') {
+    const matchingTeachers = teachers.filter(t => {
+      const subs = t.subjects || [t.subject];
+      return subs.includes(selectedSubject);
+    });
+
+    matchingTeachers.forEach(t => {
+      teacherOptions += `<option value="${t.id}">${t.name} (${t.id})</option>`;
+    });
+  }
+
+  teacherSelect.innerHTML = teacherOptions;
+  if (pendingVal) {
+    teacherSelect.value = pendingVal;
+  }
+}
+
 function openTimetableCellEditor(day, period) {
   const selectedClass = document.getElementById('timetable-class-select').value;
   
@@ -1303,14 +1781,19 @@ function openTimetableCellEditor(day, period) {
   document.getElementById('tt-details-label').innerText = `${selectedClass} | ${day} | Period ${period}`;
 
   const cell = timetable[selectedClass] && timetable[selectedClass][day] && timetable[selectedClass][day][period];
+  
+  const subSelect = document.getElementById('tt-subject');
+  const teachSelect = document.getElementById('tt-teacher');
+  
   if (cell) {
-    document.getElementById('tt-subject').value = cell.subject;
-    document.getElementById('tt-teacher').value = cell.teacherId;
+    if (subSelect) subSelect.value = cell.subject;
+    if (teachSelect) teachSelect.setAttribute('data-pending-val', cell.teacherId);
   } else {
-    document.getElementById('tt-subject').value = 'Free';
-    document.getElementById('tt-teacher').value = 'Free';
+    if (subSelect) subSelect.value = 'Free';
+    if (teachSelect) teachSelect.setAttribute('data-pending-val', 'Free');
   }
 
+  filterTimetableTeachersBySubject();
   openModal('modal-timetable-cell');
 }
 
@@ -1326,6 +1809,13 @@ function saveTimetableCell(event) {
   if (!timetable[selectedClass]) timetable[selectedClass] = {};
   if (!timetable[selectedClass][day]) timetable[selectedClass][day] = {};
 
+  // Conflict alert
+  const conflictClass = checkTimetableConflicts(selectedClass, day, period, teacherId);
+  if (conflictClass) {
+    const tObj = teachers.find(t => t.id === teacherId) || { name: 'Teacher' };
+    showToast(`⚠️ Schedule Conflict: ${tObj.name} is already assigned to ${conflictClass} on ${day} Period ${period}!`, "error");
+  }
+
   timetable[selectedClass][day][period] = { subject, teacherId };
   
   saveAllToLocalStorage();
@@ -1334,9 +1824,25 @@ function saveTimetableCell(event) {
   showToast("Academic timetable updated successfully", "success");
 }
 
+function clearAllTimetableSchedules() {
+  const selectedClass = document.getElementById('timetable-class-select').value;
+  if (!selectedClass) return;
+
+  showiOSConfirmSheet(`Are you sure you want to clear the entire weekly timetable for class ${selectedClass}?`, () => {
+    if (timetable[selectedClass]) {
+      timetable[selectedClass] = {};
+      saveAllToLocalStorage();
+      renderTimetable();
+      showToast(`Timetable for ${selectedClass} cleared`, "error");
+    }
+  });
+}
+
 function printTimetable() {
   window.print();
 }
+
+
 
 /* ==========================================================================
    === EXAMS & RESULTS LEDGERS ===
@@ -1374,18 +1880,38 @@ function renderExams() {
   if (!tbody) return;
   tbody.innerHTML = '';
 
+  // Dynamically populate class section dropdown inside exam modal
+  const modalClassSelect = document.getElementById('ex-class');
+  if (modalClassSelect) {
+    let classOptions = '';
+    classes.forEach(c => {
+      classOptions += `<option value="${c.name}">${c.name}</option>`;
+    });
+    modalClassSelect.innerHTML = classOptions;
+  }
+
   if (exams.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="5" class="px-6 py-4 text-center text-sm text-white/40 italic">No exams schedules published.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="9" class="px-6 py-4 text-center text-sm text-white/40 italic">No exams schedules published.</td></tr>`;
     return;
   }
 
   exams.forEach(ex => {
+    const duration = ex.duration || 90;
+    const totalMarks = ex.totalMarks || 100;
+    const passingMarks = ex.passingMarks || 50;
+    const title = ex.title || `${ex.subject} Assessment`;
+    const className = ex.class || 'Grade 10-A';
+
     tbody.innerHTML += `
       <tr class="app-table-row border-b border-white/5 hover:bg-white/5 transition-colors duration-150">
-        <td class="px-6 py-4 text-sm font-bold text-white font-headings">${ex.subject}</td>
+        <td class="px-6 py-4 text-sm font-bold text-white font-headings">${title}</td>
+        <td class="px-6 py-4 text-xs text-white/80">${ex.subject}</td>
+        <td class="px-6 py-4 text-xs"><span class="px-2 py-0.5 rounded bg-white/5 text-school-gold border border-white/10 font-bold">${className}</span></td>
         <td class="px-6 py-4 text-xs text-white/70">${ex.date}</td>
-        <td class="px-6 py-4 text-xs text-white/70">${ex.time}</td>
-        <td class="px-6 py-4 text-xs text-white/80"><span class="px-2 py-0.5 bg-white/5 border border-white/10 rounded-md text-school-cyan font-bold">${ex.room}</span></td>
+        <td class="px-6 py-4 text-xs text-white/70 font-mono">${ex.time}</td>
+        <td class="px-6 py-4 text-xs text-white/70">${duration} mins</td>
+        <td class="px-6 py-4 text-xs font-mono font-bold text-school-cyan">${passingMarks} / ${totalMarks}</td>
+        <td class="px-6 py-4 text-xs text-white/80"><span class="px-2 py-0.5 bg-white/5 border border-white/10 rounded-md text-school-gold font-bold">${ex.room}</span></td>
         <td class="px-6 py-4 text-xs text-white/60 no-print flex gap-2">
           <button class="text-school-cyan hover:text-white transition-all text-xs font-bold" onclick="editExam('${ex.id}')"><i class="fa-solid fa-pen"></i></button>
           <button class="text-red-400 hover:text-red-600 transition-all text-xs font-bold" onclick="deleteExam('${ex.id}')"><i class="fa-solid fa-trash"></i></button>
@@ -1401,20 +1927,31 @@ function saveExamForm(event) {
   if (!validateForm(form)) return;
 
   const id = document.getElementById('ex-edit-id').value;
+  const title = document.getElementById('ex-title').value.trim();
   const subject = document.getElementById('ex-subject').value;
+  const className = document.getElementById('ex-class').value;
   const date = document.getElementById('ex-date').value;
   const time = document.getElementById('ex-time').value.trim();
+  const duration = parseInt(document.getElementById('ex-duration').value) || 90;
+  const totalMarks = parseInt(document.getElementById('ex-total-marks').value) || 100;
+  const passingMarks = parseInt(document.getElementById('ex-passing-marks').value) || 50;
   const room = document.getElementById('ex-room').value.trim();
+
+  if (passingMarks > totalMarks) {
+    showToast("Passing marks cannot exceed total marks", "error");
+    document.getElementById('ex-passing-marks').classList.add('border-red-500');
+    return;
+  }
 
   if (id) {
     const index = exams.findIndex(e => e.id === id);
     if (index > -1) {
-      exams[index] = { id, subject, date, time, room };
+      exams[index] = { id, title, subject, class: className, date, time, duration, room, totalMarks, passingMarks };
       showToast("Exam schedule corrected", "success");
     }
   } else {
     const nextId = 'EX' + String(exams.length + 1).padStart(3, '0');
-    exams.push({ id: nextId, subject, date, time, room });
+    exams.push({ id: nextId, title, subject, class: className, date, time, duration, room, totalMarks, passingMarks });
     showToast("Exam scheduled successfully", "success");
   }
 
@@ -1428,9 +1965,24 @@ function editExam(id) {
   if (!ex) return;
 
   document.getElementById('ex-edit-id').value = ex.id;
+  document.getElementById('ex-title').value = ex.title || '';
   document.getElementById('ex-subject').value = ex.subject;
+  
+  const modalClassSelect = document.getElementById('ex-class');
+  if (modalClassSelect) {
+    let classOptions = '';
+    classes.forEach(c => {
+      classOptions += `<option value="${c.name}">${c.name}</option>`;
+    });
+    modalClassSelect.innerHTML = classOptions;
+    modalClassSelect.value = ex.class || '';
+  }
+
   document.getElementById('ex-date').value = ex.date;
   document.getElementById('ex-time').value = ex.time;
+  document.getElementById('ex-duration').value = ex.duration || 90;
+  document.getElementById('ex-total-marks').value = ex.totalMarks || 100;
+  document.getElementById('ex-passing-marks').value = ex.passingMarks || 50;
   document.getElementById('ex-room').value = ex.room;
 
   document.getElementById('exam-modal-title').innerText = "Edit Exam Schedule";
@@ -1438,11 +1990,20 @@ function editExam(id) {
 }
 
 function deleteExam(id) {
-  if (confirm("Are you sure you want to cancel this scheduled exam session?")) {
+  const ex = exams.find(e => e.id === id);
+  if (!ex) return;
+
+  if (confirm(`Are you sure you want to cancel this scheduled exam session? This will also purge all student test results associated with this session.`)) {
+    // Purge linked results (Cascade Delete)
+    results = results.filter(r => r.examId !== id);
+    
+    // Purge exam
     exams = exams.filter(e => e.id !== id);
+    
     saveAllToLocalStorage();
     renderExams();
-    showToast("Exam session cancelled", "error");
+    renderResults();
+    showToast("Exam session and associated scores cancelled", "error");
   }
 }
 
@@ -1487,19 +2048,27 @@ function renderResults() {
 
   filtered.forEach(r => {
     const stud = students.find(s => s.id === r.studentId) || { name: 'Purged Student', class: '--' };
-    const grade = autoCalculateGrade(r.score);
+    
+    // Find linked exam for total marks scaling, default to 100%
+    const ex = exams.find(e => e.id === r.examId || (e.subject === r.subject && e.class === stud.class));
+    const totalMarks = ex ? ex.totalMarks : 100;
+    const percentage = Math.round((r.score / totalMarks) * 100);
+
+    const grade = autoCalculateGrade(percentage);
+    const gpa = calculateGPA(grade);
+
     let gradeColor = 'bg-red-955/60 text-red-400 border border-red-500/20';
-    if (grade === 'A') gradeColor = 'bg-green-955/60 text-green-400 border border-green-500/20';
-    else if (grade === 'B' || grade === 'C') gradeColor = 'bg-blue-955/60 text-school-cyan border border-[#00d4ff]/20';
-    else if (grade === 'D') gradeColor = 'bg-amber-955/60 text-amber-400 border border-amber-500/20';
+    if (grade.startsWith('A')) gradeColor = 'bg-green-955/60 text-green-400 border border-green-500/20';
+    else if (grade.startsWith('B') || grade.startsWith('C')) gradeColor = 'bg-blue-955/60 text-school-cyan border border-[#00d4ff]/20';
+    else if (grade.startsWith('D')) gradeColor = 'bg-amber-955/60 text-amber-400 border border-amber-500/20';
 
     tbody.innerHTML += `
       <tr class="app-table-row border-b border-white/5 hover:bg-white/5 transition-colors duration-150">
         <td class="px-6 py-4 text-sm font-bold text-white">${stud.name}</td>
         <td class="px-6 py-4 text-xs text-white/80"><span class="px-2 py-0.5 rounded bg-white/5 text-school-gold border border-white/10 font-bold">${stud.class}</span></td>
         <td class="px-6 py-4 text-xs text-white/70">${r.subject}</td>
-        <td class="px-6 py-4 text-sm font-bold text-white">${r.score}%</td>
-        <td class="px-6 py-4 text-xs"><span class="px-2.5 py-0.5 rounded-full font-bold ${gradeColor}">${grade}</span></td>
+        <td class="px-6 py-4 text-sm font-bold text-white">${r.score} / ${totalMarks} (${percentage}%)</td>
+        <td class="px-6 py-4 text-xs text-center"><span class="px-2.5 py-0.5 rounded-full font-bold ${gradeColor}">${grade} (GPA: ${gpa.toFixed(1)})</span></td>
         <td class="px-6 py-4 text-xs text-white/60 no-print flex gap-2">
           <button class="text-school-cyan hover:text-white transition-all text-xs font-bold" onclick="editResult('${r.id}')"><i class="fa-solid fa-pen"></i></button>
           <button class="text-red-400 hover:text-red-600 transition-all text-xs font-bold" onclick="deleteResult('${r.id}')"><i class="fa-solid fa-trash"></i></button>
@@ -1510,11 +2079,30 @@ function renderResults() {
 }
 
 function autoCalculateGrade(score) {
+  if (score >= 95) return 'A+';
   if (score >= 90) return 'A';
-  if (score >= 80) return 'B';
-  if (score >= 70) return 'C';
-  if (score >= 60) return 'D';
+  if (score >= 85) return 'A-';
+  if (score >= 80) return 'B+';
+  if (score >= 75) return 'B';
+  if (score >= 70) return 'B-';
+  if (score >= 65) return 'C+';
+  if (score >= 60) return 'C';
+  if (score >= 55) return 'C-';
+  if (score >= 50) return 'D';
   return 'F';
+}
+
+function calculateGPA(grade) {
+  if (grade === 'A+' || grade === 'A') return 4.0;
+  if (grade === 'A-') return 3.7;
+  if (grade === 'B+') return 3.3;
+  if (grade === 'B') return 3.0;
+  if (grade === 'B-') return 2.7;
+  if (grade === 'C+') return 2.3;
+  if (grade === 'C') return 2.0;
+  if (grade === 'C-') return 1.7;
+  if (grade === 'D') return 1.0;
+  return 0.0;
 }
 
 function saveResultForm(event) {
@@ -1527,15 +2115,27 @@ function saveResultForm(event) {
   const subject = document.getElementById('res-subject').value;
   const score = parseInt(document.getElementById('res-score').value);
 
+  const studentObj = students.find(s => s.id === studentId) || { class: '' };
+  
+  // Find linked exam session for validation limit
+  const ex = exams.find(e => e.subject === subject && e.class === studentObj.class);
+  const totalMarks = ex ? ex.totalMarks : 100;
+
+  if (score < 0 || score > totalMarks) {
+    showToast(`Enter valid score limits (0 to ${totalMarks}).`, "error");
+    document.getElementById('res-score').classList.add('border-red-500');
+    return;
+  }
+
   if (id) {
     const index = results.findIndex(r => r.id === id);
     if (index > -1) {
-      results[index] = { id, studentId, subject, score };
+      results[index] = { id, studentId, subject, score, examId: ex ? ex.id : '' };
       showToast("Student score updated", "success");
     }
   } else {
     const nextId = 'RES' + String(results.length + 1).padStart(3, '0');
-    results.push({ id: nextId, studentId, subject, score });
+    results.push({ id: nextId, studentId, subject, score, examId: ex ? ex.id : '' });
     showToast("Academic scores recorded", "success");
   }
 
@@ -1566,83 +2166,390 @@ function deleteResult(id) {
   }
 }
 
+// ---------------- Grid Result Actions ----------------
+function openGridResultsModal() {
+  const examSelect = document.getElementById('grid-exam-select');
+  if (!examSelect) return;
+
+  let options = '<option value="">-- Choose Scheduled Exam Session --</option>';
+  exams.forEach(ex => {
+    options += `<option value="${ex.id}">${ex.title} - ${ex.class} (${ex.subject})</option>`;
+  });
+  examSelect.innerHTML = options;
+
+  document.getElementById('grid-total-marks').value = '';
+  document.getElementById('grid-passing-marks').value = '';
+  document.getElementById('grid-results-tbody').innerHTML = `
+    <tr>
+      <td colspan="5" class="px-6 py-8 text-center text-sm text-white/40 italic">Please select an exam session above.</td>
+    </tr>
+  `;
+
+  openModal('modal-enter-results');
+}
+
+function loadGridExamStudents() {
+  const examId = document.getElementById('grid-exam-select').value;
+  const tbody = document.getElementById('grid-results-tbody');
+  if (!tbody) return;
+
+  if (!examId) {
+    document.getElementById('grid-total-marks').value = '';
+    document.getElementById('grid-passing-marks').value = '';
+    tbody.innerHTML = `<tr><td colspan="5" class="px-6 py-8 text-center text-sm text-white/40 italic">Please select an exam session above.</td></tr>`;
+    return;
+  }
+
+  const ex = exams.find(e => e.id === examId);
+  if (!ex) return;
+
+  document.getElementById('grid-total-marks').value = ex.totalMarks;
+  document.getElementById('grid-passing-marks').value = ex.passingMarks;
+
+  const classStudents = students.filter(s => s.class === ex.class);
+  if (classStudents.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="5" class="px-6 py-8 text-center text-sm text-white/40 italic">No students are currently enrolled in class section: ${ex.class}.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = '';
+  classStudents.forEach(s => {
+    // Find existing result for this student & exam
+    const existing = results.find(r => r.examId === ex.id && r.studentId === s.id);
+    const scoreVal = existing ? existing.score : '';
+
+    let percentage = 0;
+    let grade = 'F';
+    let gpa = 0.0;
+
+    if (scoreVal !== '') {
+      percentage = Math.round((scoreVal / ex.totalMarks) * 100);
+      grade = autoCalculateGrade(percentage);
+      gpa = calculateGPA(grade);
+    }
+
+    tbody.innerHTML += `
+      <tr class="border-b border-white/5 text-xs">
+        <td class="px-6 py-4 font-bold text-white">${s.name} <span class="text-white/30 font-normal font-mono block text-[10px]">${s.id}</span></td>
+        <td class="px-6 py-4">
+          <input type="number" class="grid-score-input glass-input w-24 p-2 rounded text-sm focus:outline-none" 
+            data-student-id="${s.id}" min="0" max="${ex.totalMarks}" value="${scoreVal}" 
+            oninput="recalculateGridRow(this, ${ex.totalMarks})">
+        </td>
+        <td class="px-6 py-4 text-center text-sm font-bold text-white font-mono" id="grid-pct-${s.id}">${scoreVal !== '' ? percentage + '%' : '--'}</td>
+        <td class="px-6 py-4 text-center" id="grid-grade-${s.id}"><span class="px-2 py-0.5 rounded-full font-bold bg-white/5 text-white/60 border border-white/10 font-sans">${scoreVal !== '' ? grade : '--'}</span></td>
+        <td class="px-6 py-4 text-center font-bold text-school-gold" id="grid-gpa-${s.id}">${scoreVal !== '' ? gpa.toFixed(1) : '--'}</td>
+      </tr>
+    `;
+  });
+}
+
+function recalculateGridRow(inputEl, totalMarks) {
+  const studentId = inputEl.dataset.studentId;
+  const val = parseInt(inputEl.value);
+
+  const pctEl = document.getElementById(`grid-pct-${studentId}`);
+  const gradeEl = document.getElementById(`grid-grade-${studentId}`);
+  const gpaEl = document.getElementById(`grid-gpa-${studentId}`);
+
+  if (isNaN(val) || val < 0 || val > totalMarks) {
+    inputEl.classList.add('border-red-500');
+    if (pctEl) pctEl.innerText = '--';
+    if (gradeEl) gradeEl.innerHTML = `<span class="px-2 py-0.5 rounded-full font-bold bg-red-955/20 text-red-400 border border-red-500/20 font-sans">Error</span>`;
+    if (gpaEl) gpaEl.innerText = '--';
+    return;
+  }
+
+  inputEl.classList.remove('border-red-500');
+  const percentage = Math.round((val / totalMarks) * 100);
+  const grade = autoCalculateGrade(percentage);
+  const gpa = calculateGPA(grade);
+
+  let gradeColor = 'bg-red-955/60 text-red-400 border border-red-500/20';
+  if (grade.startsWith('A')) gradeColor = 'bg-green-955/60 text-green-400 border border-green-500/20';
+  else if (grade.startsWith('B') || grade.startsWith('C')) gradeColor = 'bg-blue-955/60 text-school-cyan border border-[#00d4ff]/20';
+  else if (grade.startsWith('D')) gradeColor = 'bg-amber-955/60 text-amber-400 border border-amber-500/20';
+
+  if (pctEl) pctEl.innerText = percentage + '%';
+  if (gradeEl) gradeEl.innerHTML = `<span class="px-2.5 py-0.5 rounded-full font-bold ${gradeColor}">${grade}</span>`;
+  if (gpaEl) gpaEl.innerText = gpa.toFixed(1);
+}
+
+function saveGridResultsForm() {
+  const examId = document.getElementById('grid-exam-select').value;
+  if (!examId) return;
+
+  const ex = exams.find(e => e.id === examId);
+  if (!ex) return;
+
+  const inputs = document.querySelectorAll('.grid-score-input');
+  let hasErrors = false;
+
+  inputs.forEach(input => {
+    const val = parseInt(input.value);
+    if (!isNaN(input.value) && input.value !== '') {
+      if (isNaN(val) || val < 0 || val > ex.totalMarks) {
+        input.classList.add('border-red-500');
+        hasErrors = true;
+      }
+    }
+  });
+
+  if (hasErrors) {
+    showToast("Please correct invalid scores before saving.", "error");
+    return;
+  }
+
+  inputs.forEach(input => {
+    const studentId = input.dataset.studentId;
+    const scoreVal = input.value !== '' ? parseInt(input.value) : null;
+
+    // Filter out existing score to prevent duplicates
+    results = results.filter(r => !(r.examId === ex.id && r.studentId === studentId));
+
+    if (scoreVal !== null) {
+      const nextId = 'RES' + String(results.length + 1).padStart(3, '0');
+      results.push({
+        id: nextId,
+        studentId: studentId,
+        subject: ex.subject,
+        score: scoreVal,
+        examId: ex.id
+      });
+    }
+  });
+
+  saveAllToLocalStorage();
+  closeModal('modal-enter-results');
+  renderResults();
+  showToast("Class examination results recorded successfully.", "success");
+}
+
 function exportExamsResultsCSV() {
-  const headers = ['Student ID', 'Student Name', 'Class', 'Subject', 'Score', 'Grade'];
-  let content = "data:text/csv;charset=utf-8," + headers.join(",") + "\n";
+  const headers = ['Student ID', 'Student Name', 'Class', 'Exam Title', 'Subject', 'Score', 'Percentage', 'Grade', 'GPA'];
+  let csvContent = [headers.join(",")];
 
   results.forEach(r => {
     const stud = students.find(s => s.id === r.studentId) || { name: 'Deleted Student', class: '--' };
-    const grade = autoCalculateGrade(r.score);
-    const row = [r.studentId, stud.name, stud.class, r.subject, `${r.score}%`, grade];
-    content += row.map(v => `"${v}"`).join(",") + "\n";
+    const ex = exams.find(e => e.id === r.examId) || { title: 'Legacy Exam', totalMarks: 100 };
+    const percentage = Math.round((r.score / ex.totalMarks) * 100);
+    const grade = autoCalculateGrade(percentage);
+    const gpa = calculateGPA(grade);
+
+    const row = [
+      r.studentId,
+      stud.name,
+      stud.class,
+      ex.title || 'Legacy',
+      r.subject,
+      `${r.score}/${ex.totalMarks}`,
+      `${percentage}%`,
+      grade,
+      gpa.toFixed(1)
+    ];
+    csvContent.push(row.map(v => `"${v}"`).join(","));
   });
 
-  const uri = encodeURI(content);
-  const link = document.createElement("a");
-  link.setAttribute("href", uri);
-  link.setAttribute("download", `Abaarso_School_Exam_Ledger_${new Date().toISOString().slice(0,10)}.csv`);
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  showToast("CSV report generated and downloaded", "success");
+  exportToCSV(csvContent.join("\n"), `Abaarso_School_Exam_Ledger_${new Date().toISOString().slice(0,10)}.csv`);
 }
 
 /* ==========================================================================
    === FEES BALANCES & TRANSACTIONS ===
    ========================================================================== */
+let activeFeesTab = 'balances';
+
+function switchFeesTab(tabName) {
+  activeFeesTab = tabName;
+  const tabBalances = document.getElementById('tab-fee-balances');
+  const tabInvoices = document.getElementById('tab-fee-invoices');
+  const tabPayments = document.getElementById('tab-fee-payments');
+
+  const paneBalances = document.getElementById('pane-fee-balances');
+  const paneInvoices = document.getElementById('pane-fee-invoices');
+  const panePayments = document.getElementById('pane-fee-payments');
+
+  if (!tabBalances || !tabInvoices || !tabPayments || !paneBalances || !paneInvoices || !panePayments) return;
+
+  tabBalances.className = "py-3 border-b-2 border-transparent text-white/50 hover:text-school-cyan transition-all focus:outline-none cursor-pointer font-headings text-base font-bold";
+  tabInvoices.className = "py-3 border-b-2 border-transparent text-white/50 hover:text-school-cyan transition-all focus:outline-none cursor-pointer font-headings text-base font-bold";
+  tabPayments.className = "py-3 border-b-2 border-transparent text-white/50 hover:text-school-cyan transition-all focus:outline-none cursor-pointer font-headings text-base font-bold";
+  
+  paneBalances.classList.add('hidden');
+  paneInvoices.classList.add('hidden');
+  panePayments.classList.add('hidden');
+
+  if (tabName === 'balances') {
+    tabBalances.className = "py-3 border-b-2 border-school-cyan text-school-cyan hover:text-white transition-all focus:outline-none cursor-pointer font-headings text-base font-bold";
+    paneBalances.classList.remove('hidden');
+  } else if (tabName === 'invoices') {
+    tabInvoices.className = "py-3 border-b-2 border-school-cyan text-school-cyan hover:text-white transition-all focus:outline-none cursor-pointer font-headings text-base font-bold";
+    paneInvoices.classList.remove('hidden');
+  } else if (tabName === 'payments') {
+    tabPayments.className = "py-3 border-b-2 border-school-cyan text-school-cyan hover:text-white transition-all focus:outline-none cursor-pointer font-headings text-base font-bold";
+    panePayments.classList.remove('hidden');
+  }
+  renderFees();
+}
+
 function renderFees() {
-  const tbody = document.getElementById('fees-table-body');
-  if (!tbody) return;
-  tbody.innerHTML = '';
+  // Sync dropdowns inside fee modal & payment modal
+  const feeStudentSelect = document.getElementById('fee-student');
+  const payStudentSelect = document.getElementById('pay-student');
+  
+  let studentOptions = '';
+  students.forEach(s => {
+    studentOptions += `<option value="${s.id}">${s.name} (${s.class})</option>`;
+  });
+
+  if (feeStudentSelect && feeStudentSelect.children.length === 0) {
+    feeStudentSelect.innerHTML = studentOptions;
+  }
+  if (payStudentSelect && payStudentSelect.children.length === 0) {
+    payStudentSelect.innerHTML = studentOptions;
+    // Initial load of outstanding invoices
+    filterOutstandingInvoices();
+  }
 
   let colSum = 0;
   let pendSum = 0;
   let overSum = 0;
+  const todayStr = new Date().toISOString().slice(0, 10);
 
-  // Sync options in payment record selectors
-  const modalPaySelect = document.getElementById('pay-student');
-  let payOptions = '';
-  students.forEach(s => {
-    payOptions += `<option value="${s.id}">${s.name} (${s.class})</option>`;
-  });
-  if (modalPaySelect) modalPaySelect.innerHTML = payOptions;
+  // Compute metrics dynamically from feeRecords & paymentsList
+  feeRecords.forEach(r => {
+    // Aggregated paid for this invoice
+    const rPaid = paymentsList.filter(p => p.feeRecordId === r.id).reduce((sum, p) => sum + p.amountPaid, 0);
+    const balance = r.amountDue - rPaid;
 
-  students.forEach(s => {
-    const feeObj = fees.find(f => f.studentId === s.id) || { amountDue: 1500, amountPaid: 0 };
-    const due = feeObj.amountDue;
-    const paid = feeObj.amountPaid;
-    const balance = due - paid;
-
-    let badgeClass = 'bg-red-955/60 text-red-400 border border-red-500/20';
-    let label = 'Overdue';
-    
+    colSum += rPaid;
     if (balance <= 0) {
-      badgeClass = 'bg-green-955/60 text-green-400 border border-green-500/20';
-      label = 'Paid';
-      colSum += due;
-    } else if (paid > 0) {
-      badgeClass = 'bg-amber-955/60 text-amber-400 border border-amber-500/20';
-      label = 'Pending';
-      colSum += paid;
-      pendSum += balance;
+      r.status = 'Paid';
     } else {
-      overSum += balance;
+      if (r.dueDate < todayStr) {
+        r.status = 'Overdue';
+        overSum += balance;
+      } else {
+        r.status = 'Pending';
+        pendSum += balance;
+      }
     }
-
-    tbody.innerHTML += `
-      <tr class="app-table-row border-b border-white/5 hover:bg-white/5 transition-colors duration-150">
-        <td class="px-6 py-4 text-sm font-bold text-white">${s.name}</td>
-        <td class="px-6 py-4 text-xs text-white/80"><span class="px-2 py-0.5 rounded bg-white/5 text-school-gold border border-white/10 font-bold">${s.class}</span></td>
-        <td class="px-6 py-4 text-sm font-semibold text-white/80">$${due.toLocaleString()}</td>
-        <td class="px-6 py-4 text-sm font-semibold text-green-400">$${paid.toLocaleString()}</td>
-        <td class="px-6 py-4 text-sm font-bold text-red-400">$${balance.toLocaleString()}</td>
-        <td class="px-6 py-4 text-xs"><span class="px-2.5 py-0.5 rounded-full font-bold ${badgeClass}">${label}</span></td>
-        <td class="px-6 py-4 text-xs text-white/60 no-print">
-          <button class="px-3 py-1 bg-school-red hover:bg-school-accent text-white hover:text-white border border-red-500/20 hover:border-red-500/50 rounded-lg text-[10px] font-bold tracking-widest uppercase transition-all duration-150" onclick="triggerFeesRecord('${s.id}')">PAY BALANCE</button>
-        </td>
-      </tr>
-    `;
   });
+
+  // 1. RENDER BALANCES SHEET
+  const tbodyBalances = document.getElementById('fees-table-body');
+  if (tbodyBalances) {
+    tbodyBalances.innerHTML = '';
+    
+    if (students.length === 0) {
+      tbodyBalances.innerHTML = `<tr><td colspan="7" class="px-6 py-4 text-center text-sm text-white/40 italic">No students registered in database.</td></tr>`;
+    } else {
+      students.forEach(s => {
+        // Calculate student aggregates
+        const sInvoices = feeRecords.filter(r => r.studentId === s.id);
+        const due = sInvoices.reduce((sum, r) => sum + r.amountDue, 0);
+        
+        const sPayments = paymentsList.filter(p => p.studentId === s.id);
+        const paid = sPayments.reduce((sum, p) => sum + p.amountPaid, 0);
+        
+        const balance = due - paid;
+
+        let badgeClass = 'bg-green-955/60 text-green-400 border border-green-500/20';
+        let label = 'Paid';
+        
+        if (balance > 0) {
+          // Check if any outstanding invoice is overdue
+          const hasOverdue = sInvoices.some(r => {
+            const rPaid = paymentsList.filter(p => p.feeRecordId === r.id).reduce((sum, p) => sum + p.amountPaid, 0);
+            return rPaid < r.amountDue && r.dueDate < todayStr;
+          });
+          if (hasOverdue) {
+            badgeClass = 'bg-red-955/60 text-red-400 border border-red-500/20';
+            label = 'Overdue';
+          } else {
+            badgeClass = 'bg-amber-955/60 text-amber-400 border border-amber-500/20';
+            label = 'Pending';
+          }
+        } else if (due === 0) {
+          badgeClass = 'bg-white/5 text-white/50 border border-white/10';
+          label = 'No Bill';
+        }
+
+        tbodyBalances.innerHTML += `
+          <tr class="app-table-row border-b border-white/5 hover:bg-white/5 transition-colors duration-150">
+            <td class="px-6 py-4 text-sm font-bold text-white">${s.name}</td>
+            <td class="px-6 py-4 text-xs text-white/80"><span class="px-2 py-0.5 rounded bg-white/5 text-school-gold border border-white/10 font-bold">${s.class}</span></td>
+            <td class="px-6 py-4 text-sm font-semibold text-white/80">$${due.toLocaleString()}</td>
+            <td class="px-6 py-4 text-sm font-semibold text-green-400">$${paid.toLocaleString()}</td>
+            <td class="px-6 py-4 text-sm font-bold text-red-400">$${balance.toLocaleString()}</td>
+            <td class="px-6 py-4 text-xs"><span class="px-2.5 py-0.5 rounded-full font-bold ${badgeClass}">${label}</span></td>
+            <td class="px-6 py-4 text-xs text-white/60 no-print flex gap-2 justify-center">
+              <button class="px-2.5 py-1 bg-school-red hover:bg-school-accent text-white border border-red-500/20 rounded-md text-[9px] font-bold tracking-widest uppercase transition-all" onclick="triggerFeesRecord('${s.id}')">PAY BALANCE</button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+  }
+
+  // 2. RENDER FEE INVOICES SHEET
+  const tbodyInvoices = document.getElementById('fee-invoices-tbody');
+  if (tbodyInvoices) {
+    tbodyInvoices.innerHTML = '';
+    if (feeRecords.length === 0) {
+      tbodyInvoices.innerHTML = `<tr><td colspan="8" class="px-6 py-8 text-center text-sm text-white/40 italic">No bill invoices raised yet.</td></tr>`;
+    } else {
+      feeRecords.forEach(r => {
+        const s = students.find(stud => stud.id === r.studentId) || { name: 'Purged Student', class: '--' };
+        
+        let badgeClass = 'bg-red-955/60 text-red-400 border border-red-500/20';
+        if (r.status === 'Paid') badgeClass = 'bg-green-955/60 text-green-400 border border-green-500/20';
+        else if (r.status === 'Pending') badgeClass = 'bg-amber-955/60 text-amber-400 border border-amber-500/20';
+
+        tbodyInvoices.innerHTML += `
+          <tr class="app-table-row border-b border-white/5 hover:bg-white/5 transition-colors duration-150 text-xs">
+            <td class="px-6 py-3 font-mono text-school-cyan font-bold">${r.id}</td>
+            <td class="px-6 py-3 font-bold text-white">${s.name}</td>
+            <td class="px-6 py-3 font-bold text-school-gold">${s.class}</td>
+            <td class="px-6 py-3 text-white/90">${r.feeType}</td>
+            <td class="px-6 py-3 font-semibold text-white">$${r.amountDue.toLocaleString()}</td>
+            <td class="px-6 py-3 text-white/70 font-mono">${r.dueDate}</td>
+            <td class="px-6 py-3"><span class="px-2 py-0.5 rounded font-bold text-[10px] ${badgeClass}">${r.status}</span></td>
+            <td class="px-6 py-3 text-center no-print">
+              <button class="text-red-400 hover:text-red-600 font-bold" onclick="deleteInvoice('${r.id}')"><i class="fa-solid fa-trash"></i></button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+  }
+
+  // 3. RENDER TRANSACTIONS SHEET
+  const tbodyPayments = document.getElementById('fee-payments-tbody');
+  if (tbodyPayments) {
+    tbodyPayments.innerHTML = '';
+    if (paymentsList.length === 0) {
+      tbodyPayments.innerHTML = `<tr><td colspan="8" class="px-6 py-8 text-center text-sm text-white/40 italic">No payments logged in the ledger yet.</td></tr>`;
+    } else {
+      paymentsList.forEach(p => {
+        const s = students.find(stud => stud.id === p.studentId) || { name: 'Purged Student', class: '--' };
+        tbodyPayments.innerHTML += `
+          <tr class="app-table-row border-b border-white/5 hover:bg-white/5 transition-colors duration-150 text-xs">
+            <td class="px-6 py-3 font-mono text-school-cyan font-bold">${p.receiptNo}</td>
+            <td class="px-6 py-3 font-bold text-white">${s.name}</td>
+            <td class="px-6 py-3 font-bold text-school-gold">${s.class}</td>
+            <td class="px-6 py-3 text-white/40 font-mono">${p.feeRecordId}</td>
+            <td class="px-6 py-3 font-bold text-green-400">$${p.amountPaid.toLocaleString()}</td>
+            <td class="px-6 py-3 text-white/70 font-mono">${p.date}</td>
+            <td class="px-6 py-3 text-white/80"><span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 font-bold text-[10px] uppercase">${p.method}</span></td>
+            <td class="px-6 py-3 text-center no-print flex justify-center gap-2">
+              <button class="text-school-gold hover:text-white transition-all text-xs" onclick="printReceipt('${p.receiptNo}')" title="Print Receipt"><i class="fa-solid fa-receipt"></i></button>
+              <button class="text-red-400 hover:text-red-600 transition-all text-xs" onclick="deletePayment('${p.receiptNo}')" title="Purge Transaction"><i class="fa-solid fa-trash-can"></i></button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+  }
 
   // Load accounting card metrics
   const totalCollEl = document.getElementById('fees-total-collected');
@@ -1651,12 +2558,80 @@ function renderFees() {
   if (totalCollEl) totalCollEl.innerText = `$${colSum.toLocaleString()}`;
   if (totalPendEl) totalPendEl.innerText = `$${pendSum.toLocaleString()}`;
   if (totalOverEl) totalOverEl.innerText = `$${overSum.toLocaleString()}`;
+
+  // Keep old fees summary synchronized for backwards compatibility
+  syncFeesSummaryList();
 }
 
 function triggerFeesRecord(studId) {
   const payStudentEl = document.getElementById('pay-student');
-  if (payStudentEl) payStudentEl.value = studId;
+  if (payStudentEl) {
+    payStudentEl.value = studId;
+    filterOutstandingInvoices();
+  }
+  
+  // Default date
+  const dateInput = document.getElementById('pay-date');
+  if (dateInput) {
+    dateInput.value = new Date().toISOString().slice(0, 10);
+  }
+
   openModal('modal-add-payment');
+}
+
+function saveFeeForm(event) {
+  event.preventDefault();
+  const form = document.getElementById('fee-form');
+  if (!validateForm(form)) return;
+
+  const studentId = document.getElementById('fee-student').value;
+  const feeType = document.getElementById('fee-type').value;
+  const amountDue = parseInt(document.getElementById('fee-amount').value) || 0;
+  const dueDate = document.getElementById('fee-due-date').value;
+  const academicYear = document.getElementById('fee-academic-year').value.trim();
+
+  const nextId = `FEE-${studentId.slice(3)}-${feeType.slice(0, 3).toUpperCase()}-${Date.now().toString().slice(-4)}`;
+
+  feeRecords.push({
+    id: nextId,
+    studentId,
+    feeType,
+    amountDue,
+    dueDate,
+    academicYear,
+    status: 'Pending'
+  });
+
+  saveAllToLocalStorage();
+  closeModal('modal-add-fee');
+  form.reset();
+  renderFees();
+  showToast("Bill invoice generated successfully", "success");
+}
+
+function filterOutstandingInvoices() {
+  const studId = document.getElementById('pay-student').value;
+  const payInvoiceSelect = document.getElementById('pay-invoice');
+  if (!payInvoiceSelect) return;
+
+  // Filter outstanding feeRecords for this student
+  const studentInvoices = feeRecords.filter(r => r.studentId === studId);
+  let optionsHtml = '';
+
+  studentInvoices.forEach(r => {
+    const rPaid = paymentsList.filter(p => p.feeRecordId === r.id).reduce((sum, p) => sum + p.amountPaid, 0);
+    const balance = r.amountDue - rPaid;
+
+    if (balance > 0) {
+      optionsHtml += `<option value="${r.id}">${r.feeType} [${r.id}] - Balance Due: $${balance} (Due: ${r.dueDate})</option>`;
+    }
+  });
+
+  if (optionsHtml === '') {
+    payInvoiceSelect.innerHTML = `<option value="">-- No Outstanding Invoices Found --</option>`;
+  } else {
+    payInvoiceSelect.innerHTML = optionsHtml;
+  }
 }
 
 function savePaymentForm(event) {
@@ -1664,24 +2639,159 @@ function savePaymentForm(event) {
   const form = document.getElementById('payment-form');
   if (!validateForm(form)) return;
 
-  const studId = document.getElementById('pay-student').value;
-  const payAmt = parseInt(document.getElementById('pay-amount').value) || 0;
+  const studentId = document.getElementById('pay-student').value;
+  const feeRecordId = document.getElementById('pay-invoice').value;
+  const amountPaid = parseInt(document.getElementById('pay-amount').value) || 0;
+  const date = document.getElementById('pay-date').value;
+  const method = document.getElementById('pay-method').value;
+  const notes = document.getElementById('pay-notes').value.trim();
 
-  const index = fees.findIndex(f => f.studentId === studId);
-  if (index > -1) {
-    const baseDue = fees[index].amountDue;
-    const prePaid = fees[index].amountPaid;
-    const capped = Math.min(baseDue, prePaid + payAmt);
-    fees[index].amountPaid = capped;
-    showToast(`Transaction of $${payAmt.toLocaleString()} logged in ledger`, "success");
-  } else {
-    fees.push({ studentId: studId, amountDue: 1500, amountPaid: Math.min(1500, payAmt) });
-    showToast("Fees balance account registered", "success");
+  if (!feeRecordId) {
+    showToast("Must select an outstanding billing invoice.", "error");
+    document.getElementById('pay-invoice').classList.add('border-red-500');
+    return;
   }
+
+  // Capping validation check
+  const r = feeRecords.find(inv => inv.id === feeRecordId);
+  if (!r) return;
+
+  const rPaid = paymentsList.filter(p => p.feeRecordId === r.id).reduce((sum, p) => sum + p.amountPaid, 0);
+  const remaining = r.amountDue - rPaid;
+
+  if (amountPaid > remaining) {
+    showToast(`Payment of $${amountPaid} exceeds remaining invoice balance of $${remaining}.`, "error");
+    document.getElementById('pay-amount').classList.add('border-red-500');
+    return;
+  }
+
+  // Generate Receipt No
+  const receiptNo = `RCP-${Date.now().toString().slice(-6)}`;
+
+  paymentsList.push({
+    receiptNo,
+    studentId,
+    feeRecordId,
+    amountPaid,
+    date,
+    method,
+    notes
+  });
 
   saveAllToLocalStorage();
   closeModal('modal-add-payment');
+  form.reset();
   renderFees();
+  showToast(`Logged payment transaction of $${amountPaid.toLocaleString()}`, "success");
+
+  // Automatically trigger printable receipt popup
+  printReceipt(receiptNo);
+}
+
+function deleteInvoice(id) {
+  if (confirm("Raising invoices removal will permanently purge all recorded transaction logs against this invoice. Are you sure?")) {
+    feeRecords = feeRecords.filter(r => r.id !== id);
+    paymentsList = paymentsList.filter(p => p.feeRecordId !== id);
+    
+    saveAllToLocalStorage();
+    renderFees();
+    showToast("Invoice and transaction histories purged", "error");
+  }
+}
+
+function deletePayment(receiptNo) {
+  if (confirm("Are you sure you want to revert this logged payment transaction?")) {
+    paymentsList = paymentsList.filter(p => p.receiptNo !== receiptNo);
+    
+    saveAllToLocalStorage();
+    renderFees();
+    showToast("Payment transaction reverted successfully", "error");
+  }
+}
+
+function printReceipt(receiptNo) {
+  const pay = paymentsList.find(p => p.receiptNo === receiptNo);
+  if (!pay) return;
+
+  const s = students.find(stud => stud.id === pay.studentId) || { name: 'Mohamed Ali', class: 'Grade 10-A' };
+  const r = feeRecords.find(inv => inv.id === pay.feeRecordId) || { feeType: 'Tuition Fee', amountDue: 1000, academicYear: '2025-2026' };
+
+  const contentDiv = document.getElementById('printable-receipt-content');
+  if (!contentDiv) return;
+
+  const rPaidTotal = paymentsList.filter(p => p.feeRecordId === r.id).reduce((sum, p) => sum + p.amountPaid, 0);
+  const remaining = r.amountDue - rPaidTotal;
+
+  contentDiv.innerHTML = `
+    <div style="text-align: center; border-bottom: 2px dashed #000; padding-bottom: 15px; margin-bottom: 15px;">
+      <h2 style="margin: 0; font-size: 16px; font-weight: bold; text-transform: uppercase;">ABAARSO SCHOOL</h2>
+      <p style="margin: 4px 0 0; font-size: 10px; opacity: 0.8;">Hargeisa, Somaliland | info@abaarso.edu</p>
+      <h3 style="margin: 10px 0 0; font-size: 12px; letter-spacing: 2px; font-weight: bold;">OFFICIAL PAYMENT RECEIPT</h3>
+    </div>
+    
+    <div style="margin-bottom: 12px; display: grid; grid-template-cols: 1fr; gap: 4px;">
+      <div><strong>Receipt No:</strong> <span style="font-family: monospace;">${pay.receiptNo}</span></div>
+      <div><strong>Payment Date:</strong> ${pay.date}</div>
+      <div><strong>Student Name:</strong> ${s.name} (${s.id})</div>
+      <div><strong>Class Section:</strong> ${s.class}</div>
+    </div>
+    
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0; border-bottom: 1px solid #000;">
+      <thead>
+        <tr style="border-bottom: 1px solid #000; font-weight: bold;">
+          <th style="text-align: left; padding: 4px 0;">Description</th>
+          <th style="text-align: right; padding: 4px 0;">Paid Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding: 6px 0;">${r.feeType} - Academic Year ${r.academicYear}<br><span style="font-size: 9px; opacity: 0.7;">Invoice Ref: ${r.id}</span></td>
+          <td style="text-align: right; padding: 6px 0; font-weight: bold;">$${pay.amountPaid.toLocaleString()}</td>
+        </tr>
+      </tbody>
+    </table>
+    
+    <div style="margin-top: 10px; text-align: right; line-height: 1.6;">
+      <div><strong>Total Paid in Cash/Bank:</strong> $${pay.amountPaid.toLocaleString()}</div>
+      <div><strong>Outstanding Balance:</strong> $${remaining.toLocaleString()}</div>
+      <div><strong>Payment Method:</strong> ${pay.method}</div>
+    </div>
+    
+    ${pay.notes ? `<div style="margin-top: 15px; font-style: italic; border-left: 2px solid #000; padding-left: 8px;"><strong>Note:</strong> ${pay.notes}</div>` : ''}
+    
+    <div style="margin-top: 35px; border-top: 1px solid #000; padding-top: 5px; text-align: center; font-size: 9px; opacity: 0.8;">
+      Thank you for your payment. This is a computer-generated transaction record.
+      <br><strong>Verified by Registrar office</strong>
+    </div>
+  `;
+
+  openModal('modal-print-receipt');
+}
+
+function printReceiptContents() {
+  const content = document.getElementById('printable-receipt-content').innerHTML;
+  const printWin = window.open('', '', 'width=600,height=600');
+  printWin.document.write(`
+    <html>
+      <head>
+        <title>Print Payment Receipt</title>
+        <style>
+          body { font-family: 'Courier New', Courier, monospace; padding: 25px; color: #000; background: #fff; }
+          @media print { body { padding: 0; } }
+        </style>
+      </head>
+      <body>
+        ${content}
+        <script>
+          window.onload = function() {
+            window.print();
+            window.close();
+          }
+        </script>
+      </body>
+    </html>
+  `);
+  printWin.document.close();
 }
 
 /* ==========================================================================
@@ -1714,17 +2824,22 @@ function renderAnnouncements() {
     let badgeClass = 'bg-white/5 text-white border border-white/10';
     if (ann.category === 'Academic') badgeClass = 'bg-blue-955/60 text-blue-300 border border-blue-500/20';
     else if (ann.category === 'Event') badgeClass = 'bg-purple-955/60 text-purple-300 border border-purple-500/20';
+    else if (ann.category === 'Urgent') badgeClass = 'bg-red-500 text-white font-extrabold shadow-[0_0_12px_rgba(239,68,68,0.55)] border-none animate-pulse';
+
+    const audienceLabel = ann.audience === 'All' ? 'All Roles' : (ann.audience || 'All');
 
     container.innerHTML += `
       <div class="glass p-6 shadow-2xl transition-all ${pinClass} relative group">
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-3">
             <span class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${badgeClass}">${ann.category}</span>
+            <span class="px-2 py-0.5 rounded bg-white/5 text-white/60 border border-white/10 text-[9px] font-bold">Audience: ${audienceLabel}</span>
             <span class="text-[10px] text-white/40 font-semibold"><i class="fa-regular fa-clock"></i> ${ann.date}</span>
           </div>
-          <div class="flex gap-2.5 no-print opacity-40 group-hover:opacity-100 transition-opacity">
-            <button class="${pinIconColor} text-xs transition-colors cursor-pointer" onclick="togglePinNotice('${ann.id}')"><i class="fa-solid fa-thumbtack"></i></button>
-            <button class="text-red-400 hover:text-red-600 text-xs transition-colors cursor-pointer" onclick="deleteNotice('${ann.id}')"><i class="fa-solid fa-trash"></i></button>
+          <div class="flex gap-3 no-print opacity-40 group-hover:opacity-100 transition-opacity">
+            <button class="${pinIconColor} text-xs transition-colors cursor-pointer" onclick="togglePinNotice('${ann.id}')" title="Pin to top"><i class="fa-solid fa-thumbtack"></i></button>
+            <button class="text-school-cyan hover:text-white text-xs transition-colors cursor-pointer" onclick="editNotice('${ann.id}')" title="Edit notice"><i class="fa-solid fa-pen-to-square"></i></button>
+            <button class="text-red-400 hover:text-red-600 text-xs transition-colors cursor-pointer" onclick="deleteNotice('${ann.id}')" title="Remove notice"><i class="fa-solid fa-trash"></i></button>
           </div>
         </div>
         <h3 class="font-bold text-white text-base font-headings mb-2">${ann.title}</h3>
@@ -1739,18 +2854,47 @@ function saveAnnouncementForm(event) {
   const form = document.getElementById('announcement-form');
   if (!validateForm(form)) return;
 
+  const id = document.getElementById('ann-edit-id').value;
   const title = document.getElementById('ann-title').value.trim();
   const date = document.getElementById('ann-date').value;
   const category = document.getElementById('ann-category').value;
+  const audience = document.getElementById('ann-audience').value;
+  const pinned = document.getElementById('ann-pinned').checked;
   const message = document.getElementById('ann-message').value.trim();
 
-  const nextId = 'ANN' + String(announcements.length + 1).padStart(3, '0');
-  announcements.unshift({ id: nextId, title, date, category, message, pinned: false });
+  if (id) {
+    const idx = announcements.findIndex(ann => ann.id === id);
+    if (idx > -1) {
+      announcements[idx] = { id, title, date, category, audience, pinned, message };
+      showToast("Notice updated successfully", "success");
+    }
+  } else {
+    const nextId = 'ANN' + String(announcements.length + 1).padStart(3, '0');
+    announcements.unshift({ id: nextId, title, date, category, audience, pinned, message });
+    showToast("New notice published successfully", "success");
+  }
 
   saveAllToLocalStorage();
   form.reset();
+  document.getElementById('ann-edit-id').value = '';
+  document.getElementById('ann-submit-btn').innerHTML = `<i class="fa-solid fa-paper-plane mr-1"></i> Publish Notice`;
   renderAnnouncements();
-  showToast("New notice published", "success");
+}
+
+function editNotice(id) {
+  const ann = announcements.find(a => a.id === id);
+  if (!ann) return;
+
+  document.getElementById('ann-edit-id').value = ann.id;
+  document.getElementById('ann-title').value = ann.title;
+  document.getElementById('ann-date').value = ann.date;
+  document.getElementById('ann-category').value = ann.category || 'General';
+  document.getElementById('ann-audience').value = ann.audience || 'All';
+  document.getElementById('ann-pinned').checked = ann.pinned || false;
+  document.getElementById('ann-message').value = ann.message;
+
+  document.getElementById('ann-submit-btn').innerHTML = `<i class="fa-solid fa-save mr-1"></i> Update Notice`;
+  showToast("Notice loaded for editing", "info");
 }
 
 function togglePinNotice(id) {
@@ -2073,21 +3217,21 @@ function showToast(message, type = 'success') {
   if (!container) return;
   
   const toast = document.createElement('div');
-  toast.className = `toast toast-${type}`;
+  toast.className = `toast toast-${type} p-4 flex items-center gap-3 rounded-xl border border-white/10 shadow-2xl`;
   
   let icon = 'fa-circle-check text-green-400';
   if (type === 'error') icon = 'fa-circle-exclamation text-red-400';
-  if (type === 'info') icon = 'fa-circle-info text-blue-400';
+  if (type === 'info') icon = 'fa-circle-info text-school-cyan';
 
   toast.innerHTML = `
     <i class="fa-solid ${icon} text-lg shrink-0"></i>
-    <div class="text-xs font-bold leading-tight">${message}</div>
+    <div class="text-xs font-bold text-white/90 leading-tight">${message}</div>
   `;
 
   container.appendChild(toast);
 
   setTimeout(() => {
-    toast.style.transform = 'translateY(-20px) scale(0.9)';
+    toast.style.transform = 'translateX(120%)';
     toast.style.opacity = '0';
     setTimeout(() => toast.remove(), 300);
   }, 3500);
@@ -2515,7 +3659,7 @@ function renderAttendanceRecords() {
   const pageData = filtered.slice(start, end);
   
   if (pageData.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="7" class="px-6 py-6 text-center text-xs text-white/50 italic">No attendance log history found matching filters.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="8" class="px-6 py-6 text-center text-xs text-white/50 italic">No attendance log history found matching filters.</td></tr>`;
   } else {
     pageData.forEach(r => {
       let pillClass = 'bg-white/5 text-white border border-white/10';
@@ -2544,10 +3688,92 @@ function renderAttendanceRecords() {
           <td class="px-6 py-4 text-xs"><span class="px-2.5 py-0.5 rounded-full font-bold ${pillClass}">${statusLabel}</span></td>
           <td class="px-6 py-4 text-xs text-white/60">${r.note || '--'}</td>
           <td class="px-6 py-4 text-xs text-white/50 font-semibold">${r.markedBy}</td>
+          <td class="px-6 py-4 text-xs text-white/60 no-print text-center flex justify-center gap-2">
+            <button class="text-school-cyan hover:text-white transition-all text-xs font-bold cursor-pointer" onclick="editAttendanceMark('${r.id}')"><i class="fa-solid fa-pen"></i></button>
+            <button class="text-red-400 hover:text-red-600 transition-all text-xs font-bold ml-2 cursor-pointer" onclick="deleteAttendanceMark('${r.id}')"><i class="fa-solid fa-trash"></i></button>
+          </td>
         </tr>
       `;
     });
   }
+}
+
+function editAttendanceMark(id) {
+  const r = attendance.find(mark => String(mark.id) === String(id));
+  if (!r) return;
+
+  document.getElementById('att-edit-id').value = r.id;
+  document.getElementById('att-edit-student').value = `${r.studentName} (${r.studentId})`;
+  document.getElementById('att-edit-date-sub').value = `${r.date} · ${r.subject}`;
+  document.getElementById('att-edit-status').value = r.status;
+  document.getElementById('att-edit-note').value = r.note || '';
+
+  openModal('modal-edit-attendance');
+}
+
+function saveEditAttendanceForm(event) {
+  event.preventDefault();
+  const id = document.getElementById('att-edit-id').value;
+  const status = document.getElementById('att-edit-status').value;
+  const note = document.getElementById('att-edit-note').value.trim();
+
+  const idx = attendance.findIndex(mark => String(mark.id) === String(id));
+  if (idx > -1) {
+    attendance[idx].status = status;
+    attendance[idx].note = note;
+    
+    saveAllToLocalStorage();
+    closeModal('modal-edit-attendance');
+    renderAttendanceRecords();
+    showToast("Attendance mark updated successfully", "success");
+  }
+}
+
+function deleteAttendanceMark(id) {
+  const r = attendance.find(mark => String(mark.id) === String(id));
+  if (!r) return;
+
+  showiOSConfirmSheet(`Delete attendance mark for ${r.studentName} on ${r.date}?`, () => {
+    attendance = attendance.filter(mark => String(mark.id) !== String(id));
+    saveAllToLocalStorage();
+    renderAttendanceRecords();
+    showToast("Attendance mark removed", "error");
+  });
+}
+
+function purgeSessionAttendance() {
+  const search = document.getElementById('att-rec-search').value.toLowerCase();
+  const cls = document.getElementById('att-rec-class').value;
+  const status = document.getElementById('att-rec-status').value;
+  const from = document.getElementById('att-rec-from').value;
+  const to = document.getElementById('att-rec-to').value;
+
+  const toDelete = attendance.filter(r => {
+    const matchesSearch = r.studentName.toLowerCase().includes(search) || r.studentId.toLowerCase().includes(search);
+    const matchesClass = cls === '' || r.class === cls;
+    const matchesStatus = status === '' || r.status === status;
+    
+    let matchesFrom = true;
+    if (from) matchesFrom = r.date >= from;
+    
+    let matchesTo = true;
+    if (to) matchesTo = r.date <= to;
+    
+    return matchesSearch && matchesClass && matchesStatus && matchesFrom && matchesTo;
+  });
+
+  if (toDelete.length === 0) {
+    showToast("No attendance marks match the current filters to delete.", "error");
+    return;
+  }
+
+  showiOSConfirmSheet(`Are you sure you want to delete all ${toDelete.length} attendance marks matching current filters?`, () => {
+    const deleteIds = toDelete.map(d => d.id);
+    attendance = attendance.filter(r => !deleteIds.includes(r.id));
+    saveAllToLocalStorage();
+    renderAttendanceRecords();
+    showToast(`Deleted ${toDelete.length} attendance records`, "error");
+  });
   
   document.getElementById('att-rec-pagination-info').innerText = `Showing ${total > 0 ? start + 1 : 0}-${end} of ${total} entries`;
   
@@ -3062,7 +4288,6 @@ function showTeacherSection(sectionId) {
   if (mainEl) {
     // Hide all sections first
     mainEl.innerHTML = '';
-    mainEl.classList.remove('animate-section');
   }
 
   // Update active links in teacher sidebar
@@ -3076,21 +4301,6 @@ function showTeacherSection(sectionId) {
       }
     });
   }
-
-  // Update active links in mobile tab bar
-  const tabbarEl = document.getElementById('teacher-mobile-tabbar');
-  if (tabbarEl) {
-    tabbarEl.querySelectorAll('.mobile-tab-item').forEach(btn => {
-      if (btn.getAttribute('data-tab') === sectionId) {
-        btn.classList.add('active');
-      } else {
-        btn.classList.remove('active');
-      }
-    });
-  }
-
-  // Close sidebar drawer
-  closeSidebar();
 
   // Update page heading title
   const currentLang = settings.language || 'en';
@@ -3111,11 +4321,6 @@ function showTeacherSection(sectionId) {
     renderTeacherAnnouncements();
   } else if (sectionId === 'profile') {
     renderTeacherProfile();
-  }
-
-  if (mainEl) {
-    void mainEl.offsetWidth; // trigger reflow
-    mainEl.classList.add('animate-section');
   }
 }
 
@@ -4079,7 +5284,6 @@ function showStudentSection(sectionId) {
   const mainEl = document.getElementById('student-main');
   if (mainEl) {
     mainEl.innerHTML = '';
-    mainEl.classList.remove('animate-section');
   }
 
   // Update links in student sidebar
@@ -4093,21 +5297,6 @@ function showStudentSection(sectionId) {
       }
     });
   }
-
-  // Update active links in mobile tab bar
-  const tabbarEl = document.getElementById('student-mobile-tabbar');
-  if (tabbarEl) {
-    tabbarEl.querySelectorAll('.mobile-tab-item').forEach(btn => {
-      if (btn.getAttribute('data-tab') === sectionId) {
-        btn.classList.add('active');
-      } else {
-        btn.classList.remove('active');
-      }
-    });
-  }
-
-  // Close sidebar drawer
-  closeSidebar();
 
   // Update page heading title
   const currentLang = settings.language || 'en';
@@ -4128,11 +5317,6 @@ function showStudentSection(sectionId) {
     renderStudentAnnouncements();
   } else if (sectionId === 'profile') {
     renderStudentProfile();
-  }
-
-  if (mainEl) {
-    void mainEl.offsetWidth; // trigger reflow
-    mainEl.classList.add('animate-section');
   }
 }
 
@@ -4834,4 +6018,569 @@ function getGradeFromScore(score) {
   if (score >= 70) return 'C';
   if (score >= 60) return 'D';
   return 'F';
+}
+
+/* ==========================================================================
+   === PRINTED REPORTS, CSV EXPORTERS, COPY TO CLIPBOARD UTILITIES ===
+   ========================================================================== */
+
+// Unified Export to CSV Trigger
+function exportToCSV(csvContent, filename) {
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.setAttribute("href", url);
+  link.setAttribute("download", filename);
+  link.style.visibility = 'hidden';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  showToast(`${filename} exported successfully`, "success");
+}
+
+// Unified Copy to Clipboard Trigger
+function copyToClipboard(text, successMsg) {
+  navigator.clipboard.writeText(text).then(() => {
+    showToast(successMsg, "info");
+  }).catch(err => {
+    console.error("Clipboard copy failed: ", err);
+    showToast("Clipboard copy failed", "error");
+  });
+}
+
+// Unified Print Window Generator
+function printReport(title, htmlContent) {
+  const printWin = window.open('', '', 'width=900,height=700');
+  if (!printWin) {
+    showToast("Pop-up blocker is enabled. Please allow popups for printing.", "error");
+    return;
+  }
+
+  printWin.document.write(`
+    <html>
+      <head>
+        <title>Print Report - ${title}</title>
+        <style>
+          body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: #000;
+            background: #fff;
+            padding: 40px;
+            line-height: 1.5;
+          }
+          table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 12px;
+          }
+          th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+          }
+          th {
+            background-color: #f5f5f5 !important;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 10px;
+            letter-spacing: 0.5px;
+          }
+          tr:nth-child(even) {
+            background-color: #fafafa;
+          }
+          @media print {
+            body { padding: 0; }
+            tr:nth-child(even) { background-color: #fafafa !important; }
+            th { background-color: #f5f5f5 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+          }
+        </style>
+      </head>
+      <body>
+        <div style="text-align: center; border-bottom: 3px double #000; padding-bottom: 20px; margin-bottom: 25px;">
+          <h1 style="margin: 0; font-family: 'Georgia', serif; font-size: 28px; color: ${settings.primaryColor || '#8B0000'}; text-transform: uppercase; letter-spacing: 1px;">${settings.name || 'Abaarso School'}</h1>
+          <p style="margin: 5px 0 0; font-style: italic; font-size: 13px; opacity: 0.8;">${settings.tagline || 'Imagine · Innovate · Inspire'}</p>
+          <p style="margin: 4px 0 0; font-size: 11px; opacity: 0.7;">${settings.location || 'Sha\'ab Area, Hargeisa, Somaliland'} | Phone: ${settings.phone || '528629'} | Email: ${settings.email || 'info@abaarso.edu'}</p>
+          <hr style="margin: 15px 0; border: none; border-top: 1px solid #ddd;">
+          <h2 style="margin: 0; font-size: 16px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; color: #111;">${title}</h2>
+          <p style="margin: 6px 0 0; font-size: 10px; opacity: 0.6;">Report Generated: ${new Date().toLocaleString()} | Registrar Operator</p>
+        </div>
+
+        ${htmlContent}
+
+        <div style="margin-top: 60px; display: flex; justify-content: space-between; font-size: 11px;">
+          <div style="text-align: center; width: 220px;">
+            <p style="margin: 0 0 50px 0; opacity: 0.7;">PREPARED BY</p>
+            <div style="border-top: 1px solid #000; padding-top: 5px;"><strong>Registrar Officer</strong></div>
+          </div>
+          <div style="text-align: center; width: 220px;">
+            <p style="margin: 0 0 50px 0; opacity: 0.7;">AUTHORIZED SIGNATURE</p>
+            <div style="border-top: 1px solid #000; padding-top: 5px;"><strong>Office of the Headmaster</strong></div>
+          </div>
+        </div>
+
+        <script>
+          window.onload = function() {
+            window.print();
+            window.close();
+          }
+        </script>
+      </body>
+    </html>
+  `);
+  printWin.document.close();
+}
+
+// ---------------- 1. STUDENTS REPORT ----------------
+function printStudentReport() {
+  let tableHtml = `
+    <table>
+      <thead>
+        <tr>
+          <th>Student ID</th>
+          <th>Full Name</th>
+          <th>Class</th>
+          <th>Gender</th>
+          <th>Date of Birth</th>
+          <th>Parent Phone</th>
+          <th>Enrollment Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+  `;
+  students.forEach(s => {
+    tableHtml += `
+      <tr>
+        <td style="font-family: monospace; font-weight: bold;">${s.id}</td>
+        <td><strong>${s.name}</strong></td>
+        <td>${s.class}</td>
+        <td>${s.gender}</td>
+        <td>${s.dob || '--'}</td>
+        <td>${s.phone}</td>
+        <td>${s.enrollmentDate || '--'}</td>
+        <td>${s.status}</td>
+      </tr>
+    `;
+  });
+  tableHtml += `</tbody></table>`;
+  printReport("Official Enrolled Students Directory", tableHtml);
+}
+
+function exportStudentsCSV() {
+  const headers = ['Student ID', 'Full Name', 'Age', 'DOB', 'Gender', 'Class', 'Parent Name', 'Parent Phone', 'Enrollment Date', 'Status'];
+  let rows = [headers.join(",")];
+  students.forEach(s => {
+    rows.push([s.id, s.name, s.age, s.dob || '', s.gender, s.class, s.parentName, s.phone, s.enrollmentDate || '', s.status].map(v => `"${v}"`).join(","));
+  });
+  exportToCSV(rows.join("\n"), `Abaarso_Students_Ledger_${new Date().toISOString().slice(0, 10)}.csv`);
+}
+
+function copyStudentsTable() {
+  let text = "Student ID\tFull Name\tClass\tGender\tParent Phone\tStatus\n";
+  students.forEach(s => {
+    text += `${s.id}\t${s.name}\t${s.class}\t${s.gender}\t${s.phone}\t${s.status}\n`;
+  });
+  copyToClipboard(text, "Students roster copied to clipboard");
+}
+
+// ---------------- 2. TEACHERS REPORT ----------------
+function printTeacherReport() {
+  let tableHtml = `
+    <table>
+      <thead>
+        <tr>
+          <th>Employee ID</th>
+          <th>Full Name</th>
+          <th>Subjects Certifications</th>
+          <th>Assigned Classes</th>
+          <th>Phone</th>
+          <th>Salary</th>
+          <th>Joining Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+  `;
+  teachers.forEach(t => {
+    const subs = (t.subjects || [t.subject]).join(", ");
+    const clss = (t.classes || []).length > 0 ? t.classes.join(", ") : 'None';
+    tableHtml += `
+      <tr>
+        <td style="font-family: monospace; font-weight: bold;">${t.id}</td>
+        <td><strong>${t.name}</strong></td>
+        <td>${subs}</td>
+        <td>${clss}</td>
+        <td>${t.phone}</td>
+        <td>$${(t.salary || 0).toLocaleString()}</td>
+        <td>${t.joiningDate}</td>
+        <td>${t.status}</td>
+      </tr>
+    `;
+  });
+  tableHtml += `</tbody></table>`;
+  printReport("Official Academic Faculty Directory", tableHtml);
+}
+
+function exportTeachersCSV() {
+  const headers = ['Employee ID', 'Full Name', 'Certifications', 'Assigned Classes', 'Phone', 'Email', 'Salary', 'Experience', 'Qualification', 'Status'];
+  let rows = [headers.join(",")];
+  teachers.forEach(t => {
+    const subs = (t.subjects || [t.subject]).join(" | ");
+    const clss = (t.classes || []).join(" | ");
+    rows.push([t.id, t.name, subs, clss, t.phone, t.email, t.salary || 0, t.experience, t.qualification, t.status].map(v => `"${v}"`).join(","));
+  });
+  exportToCSV(rows.join("\n"), `Abaarso_Faculty_Registry_${new Date().toISOString().slice(0, 10)}.csv`);
+}
+
+function copyTeachersTable() {
+  let text = "Employee ID\tFull Name\tCertifications\tClasses\tPhone\tSalary\tStatus\n";
+  teachers.forEach(t => {
+    const subs = (t.subjects || [t.subject]).join(", ");
+    const clss = (t.classes || []).join(", ");
+    text += `${t.id}\t${t.name}\t${subs}\t${clss}\t${t.phone}\t$${t.salary || 0}\t${t.status}\n`;
+  });
+  copyToClipboard(text, "Teachers roster copied to clipboard");
+}
+
+// ---------------- 3. ATTENDANCE REPORT ----------------
+function printAttendanceReport() {
+  let tableHtml = `
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Student Name</th>
+          <th>Class</th>
+          <th>Subject</th>
+          <th>Status</th>
+          <th>Reason / Note</th>
+          <th>Marked By</th>
+        </tr>
+      </thead>
+      <tbody>
+  `;
+  attendance.forEach(a => {
+    const s = students.find(stud => stud.id === a.studentId) || { name: 'Purged Student', class: '--' };
+    tableHtml += `
+      <tr>
+        <td style="font-family: monospace;">${a.date}</td>
+        <td><strong>${s.name}</strong></td>
+        <td>${s.class}</td>
+        <td>${a.subject}</td>
+        <td style="text-transform: uppercase; font-weight: bold; color: ${a.status === 'present' ? 'green' : (a.status === 'absent' ? 'red' : 'orange')};">${a.status}</td>
+        <td>${a.notes || '--'}</td>
+        <td>${a.markedBy || 'Registrar'}</td>
+      </tr>
+    `;
+  });
+  tableHtml += `</tbody></table>`;
+  printReport("Official Institutional Attendance Logs", tableHtml);
+}
+
+function exportAttendanceCSV() {
+  const headers = ['Log ID', 'Date', 'Student ID', 'Student Name', 'Class', 'Subject', 'Status', 'Notes', 'Marked By'];
+  let rows = [headers.join(",")];
+  attendance.forEach(a => {
+    const s = students.find(stud => stud.id === a.studentId) || { name: 'Purged Student', class: '--' };
+    rows.push([a.id, a.date, a.studentId, s.name, s.class, a.subject, a.status, a.notes || '', a.markedBy || 'Registrar'].map(v => `"${v}"`).join(","));
+  });
+  exportToCSV(rows.join("\n"), `Abaarso_Attendance_Logs_${new Date().toISOString().slice(0, 10)}.csv`);
+}
+
+function copyAttendanceTable() {
+  let text = "Date\tStudent\tClass\tSubject\tStatus\tNotes\tMarked By\n";
+  attendance.forEach(a => {
+    const s = students.find(stud => stud.id === a.studentId) || { name: 'Purged Student', class: '--' };
+    text += `${a.date}\t${s.name}\t${s.class}\t${a.subject}\t${a.status}\t${a.notes || '--'}\t${a.markedBy || 'Registrar'}\n`;
+  });
+  copyToClipboard(text, "Attendance log registry copied to clipboard");
+}
+
+// ---------------- 4. CLASSES REPORT ----------------
+function printClassesReport() {
+  let tableHtml = `
+    <table>
+      <thead>
+        <tr>
+          <th>Class ID</th>
+          <th>Section Name</th>
+          <th>Grade Level</th>
+          <th>Classroom</th>
+          <th>Capacity (Enrolled/Max)</th>
+          <th>Scheduled Weekdays</th>
+          <th>Primary Advisor</th>
+        </tr>
+      </thead>
+      <tbody>
+  `;
+  classes.forEach(c => {
+    const t = teachers.find(teach => teach.id === c.teacherId) || { name: 'Unassigned Advisor' };
+    const enrolled = students.filter(s => s.class === c.name).length;
+    const schedule = (c.schedule || []).join(", ");
+    tableHtml += `
+      <tr>
+        <td style="font-family: monospace; font-weight: bold;">${c.id}</td>
+        <td><strong>${c.name}</strong></td>
+        <td>Grade ${c.gradeLevel || '--'}</td>
+        <td>${c.room}</td>
+        <td style="font-weight: bold;">${enrolled} / ${c.maxStudents || 30}</td>
+        <td>${schedule}</td>
+        <td>${t.name}</td>
+      </tr>
+    `;
+  });
+  tableHtml += `</tbody></table>`;
+  printReport("Official School Class Sections Directory", tableHtml);
+}
+
+function exportClassesCSV() {
+  const headers = ['Class ID', 'Section Name', 'Grade Level', 'Classroom', 'Max Capacity', 'Current Enrolled', 'Advisor ID', 'Advisor Name'];
+  let rows = [headers.join(",")];
+  classes.forEach(c => {
+    const t = teachers.find(teach => teach.id === c.teacherId) || { name: 'Unassigned Advisor' };
+    const enrolled = students.filter(s => s.class === c.name).length;
+    rows.push([c.id, c.name, c.gradeLevel || '', c.room, c.maxStudents || 30, enrolled, c.teacherId || '', t.name].map(v => `"${v}"`).join(","));
+  });
+  exportToCSV(rows.join("\n"), `Abaarso_Classes_List_${new Date().toISOString().slice(0, 10)}.csv`);
+}
+
+function copyClassesTable() {
+  let text = "Class ID\tSection Name\tGrade\tRoom\tCapacity\tSchedule\tAdvisor\n";
+  classes.forEach(c => {
+    const t = teachers.find(teach => teach.id === c.teacherId) || { name: 'Unassigned Advisor' };
+    const enrolled = students.filter(s => s.class === c.name).length;
+    const schedule = (c.schedule || []).join(", ");
+    text += `${c.id}\t${c.name}\tGrade ${c.gradeLevel || '--'}\t${c.room}\t${enrolled}/${c.maxStudents || 30}\t${schedule}\t${t.name}\n`;
+  });
+  copyToClipboard(text, "Classes registry copied to clipboard");
+}
+
+// ---------------- 5. EXAMS REPORT ----------------
+function printExamsReport() {
+  let tableHtml = `
+    <table>
+      <thead>
+        <tr>
+          <th>Exam ID</th>
+          <th>Exam Title</th>
+          <th>Subject</th>
+          <th>Class Section</th>
+          <th>Scheduled Date</th>
+          <th>Start Time</th>
+          <th>Duration</th>
+          <th>Total Marks</th>
+          <th>Passing Marks</th>
+          <th>Room</th>
+        </tr>
+      </thead>
+      <tbody>
+  `;
+  exams.forEach(ex => {
+    tableHtml += `
+      <tr>
+        <td style="font-family: monospace; font-weight: bold;">${ex.id}</td>
+        <td><strong>${ex.title || `${ex.subject} Assessment`}</strong></td>
+        <td>${ex.subject}</td>
+        <td>${ex.class || '--'}</td>
+        <td style="font-mono">${ex.date}</td>
+        <td>${ex.time}</td>
+        <td>${ex.duration || 90} mins</td>
+        <td>${ex.totalMarks || 100}</td>
+        <td>${ex.passingMarks || 50}</td>
+        <td>${ex.room}</td>
+      </tr>
+    `;
+  });
+  tableHtml += `</tbody></table>`;
+  printReport("Official Examination Schedules Bulletin", tableHtml);
+}
+
+function exportExamsCSV() {
+  const headers = ['Exam ID', 'Exam Title', 'Subject', 'Class Section', 'Date', 'Time', 'Duration', 'Total Marks', 'Passing Marks', 'Room'];
+  let rows = [headers.join(",")];
+  exams.forEach(ex => {
+    rows.push([ex.id, ex.title || '', ex.subject, ex.class || '', ex.date, ex.time, ex.duration || 90, ex.totalMarks || 100, ex.passingMarks || 50, ex.room].map(v => `"${v}"`).join(","));
+  });
+  exportToCSV(rows.join("\n"), `Abaarso_Exams_Schedules_${new Date().toISOString().slice(0, 10)}.csv`);
+}
+
+function copyExamsTable() {
+  let text = "Exam ID\tExam Title\tSubject\tClass\tDate\tTime\tDuration\tMarks (Total/Pass)\tRoom\n";
+  exams.forEach(ex => {
+    text += `${ex.id}\t${ex.title || ''}\t${ex.subject}\t${ex.class || ''}\t${ex.date}\t${ex.time}\t${ex.duration || 90} mins\t${ex.totalMarks || 100}/${ex.passingMarks || 50}\t${ex.room}\n`;
+  });
+  copyToClipboard(text, "Exams schedule copied to clipboard");
+}
+
+// ---------------- EXAMS RESULTS REPORT ----------------
+function printExamsResultsReport() {
+  let tableHtml = `
+    <table>
+      <thead>
+        <tr>
+          <th>Student Name</th>
+          <th>Class</th>
+          <th>Subject</th>
+          <th>Score Obtained</th>
+          <th>Percentage</th>
+          <th>Letter Grade</th>
+          <th>GPA Grade</th>
+        </tr>
+      </thead>
+      <tbody>
+  `;
+  results.forEach(r => {
+    const s = students.find(stud => stud.id === r.studentId) || { name: 'Deleted Student', class: '--' };
+    const ex = exams.find(e => e.id === r.examId) || { totalMarks: 100 };
+    const percentage = Math.round((r.score / ex.totalMarks) * 100);
+    const grade = autoCalculateGrade(percentage);
+    const gpa = calculateGPA(grade);
+    
+    tableHtml += `
+      <tr>
+        <td><strong>${s.name}</strong></td>
+        <td>${s.class}</td>
+        <td>${r.subject}</td>
+        <td>${r.score} / ${ex.totalMarks}</td>
+        <td>${percentage}%</td>
+        <td style="font-weight: bold;">${grade}</td>
+        <td>${gpa.toFixed(1)}</td>
+      </tr>
+    `;
+  });
+  tableHtml += `</tbody></table>`;
+  printReport("Official Institutional Examination Results Ledger", tableHtml);
+}
+
+function copyExamsResultsTable() {
+  let text = "Student Name\tClass\tSubject\tScore\tPercentage\tGrade\tGPA\n";
+  results.forEach(r => {
+    const s = students.find(stud => stud.id === r.studentId) || { name: 'Deleted Student', class: '--' };
+    const ex = exams.find(e => e.id === r.examId) || { totalMarks: 100 };
+    const percentage = Math.round((r.score / ex.totalMarks) * 100);
+    const grade = autoCalculateGrade(percentage);
+    const gpa = calculateGPA(grade);
+    text += `${s.name}\t${s.class}\t${r.subject}\t${r.score}/${ex.totalMarks}\t${percentage}%\t${grade}\t${gpa.toFixed(1)}\n`;
+  });
+  copyToClipboard(text, "Exams results copied to clipboard");
+}
+
+// ---------------- 6. FEES REPORT ----------------
+function printFeesReport() {
+  let tableHtml = `
+    <table>
+      <thead>
+        <tr>
+          <th>Student Name</th>
+          <th>Class</th>
+          <th>Total Billed</th>
+          <th>Total Collected</th>
+          <th>Outstanding Balance</th>
+          <th>Status Rate</th>
+        </tr>
+      </thead>
+      <tbody>
+  `;
+  students.forEach(s => {
+    const sInvoices = feeRecords.filter(r => r.studentId === s.id);
+    const due = sInvoices.reduce((sum, r) => sum + r.amountDue, 0);
+    
+    const sPayments = paymentsList.filter(p => p.studentId === s.id);
+    const paid = sPayments.reduce((sum, p) => sum + p.amountPaid, 0);
+    
+    const balance = due - paid;
+    const status = balance <= 0 ? 'PAID' : 'OUTSTANDING';
+
+    tableHtml += `
+      <tr>
+        <td><strong>${s.name}</strong></td>
+        <td>${s.class}</td>
+        <td>$${due.toLocaleString()}</td>
+        <td style="color: green;">$${paid.toLocaleString()}</td>
+        <td style="color: ${balance > 0 ? 'red' : 'black'}; font-weight: bold;">$${balance.toLocaleString()}</td>
+        <td style="font-weight: bold; color: ${balance <= 0 ? 'green' : 'orange'};">${status}</td>
+      </tr>
+    `;
+  });
+  tableHtml += `</tbody></table>`;
+  printReport("Official Fees Balances Accounts Ledger", tableHtml);
+}
+
+function exportFeesCSV() {
+  const headers = ['Student ID', 'Student Name', 'Class', 'Total Billed Due', 'Total Logged Paid', 'Outstanding Balance'];
+  let rows = [headers.join(",")];
+  students.forEach(s => {
+    const sInvoices = feeRecords.filter(r => r.studentId === s.id);
+    const due = sInvoices.reduce((sum, r) => sum + r.amountDue, 0);
+    
+    const sPayments = paymentsList.filter(p => p.studentId === s.id);
+    const paid = sPayments.reduce((sum, p) => sum + p.amountPaid, 0);
+    
+    const balance = due - paid;
+    rows.push([s.id, s.name, s.class, due, paid, balance].map(v => `"${v}"`).join(","));
+  });
+  exportToCSV(rows.join("\n"), `Abaarso_Fees_Balances_Ledger_${new Date().toISOString().slice(0, 10)}.csv`);
+}
+
+function copyFeesTable() {
+  let text = "Student Name\tClass\tBilled Due\tLogged Paid\tOutstanding Balance\n";
+  students.forEach(s => {
+    const sInvoices = feeRecords.filter(r => r.studentId === s.id);
+    const due = sInvoices.reduce((sum, r) => sum + r.amountDue, 0);
+    
+    const sPayments = paymentsList.filter(p => p.studentId === s.id);
+    const paid = sPayments.reduce((sum, p) => sum + p.amountPaid, 0);
+    
+    const balance = due - paid;
+    text += `${s.name}\t${s.class}\t$${due}\t$${paid}\t$${balance}\n`;
+  });
+  copyToClipboard(text, "Fees balance summary copied to clipboard");
+}
+
+// ---------------- 7. USER MANAGEMENT REPORT ----------------
+function printUserLogsReport() {
+  let tableHtml = `
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email Address</th>
+          <th>User Role</th>
+          <th>Status</th>
+          <th>Last Login Session</th>
+        </tr>
+      </thead>
+      <tbody>
+  `;
+  users.forEach(u => {
+    tableHtml += `
+      <tr>
+        <td><strong>${u.name}</strong></td>
+        <td>${u.email}</td>
+        <td><span style="font-weight: bold; text-transform: uppercase;">${u.role}</span></td>
+        <td>${u.status}</td>
+        <td style="font-family: monospace;">${u.lastLogin || '--'}</td>
+      </tr>
+    `;
+  });
+  tableHtml += `</tbody></table>`;
+  printReport("Official System User Access Logs", tableHtml);
+}
+
+function exportUsersCSV() {
+  const headers = ['User ID', 'Full Name', 'Email', 'Role', 'Status', 'Last Login Session'];
+  let rows = [headers.join(",")];
+  users.forEach(u => {
+    rows.push([u.id, u.name, u.email, u.role, u.status, u.lastLogin || ''].map(v => `"${v}"`).join(","));
+  });
+  exportToCSV(rows.join("\n"), `Abaarso_User_Management_Ledger_${new Date().toISOString().slice(0, 10)}.csv`);
+}
+
+function copyUsersTable() {
+  let text = "Full Name\tEmail\tUser Role\tStatus\tLast Login\n";
+  users.forEach(u => {
+    text += `${u.name}\t${u.email}\t${u.role}\t${u.status}\t${u.lastLogin || '--'}\n`;
+  });
+  copyToClipboard(text, "User management accounts registry copied to clipboard");
 }
